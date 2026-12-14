@@ -46,9 +46,12 @@ func normalize(state: Dictionary,game_id := "snowstorm") -> Dictionary:
 	return state
 func execute(uid: int,peer: int,method: String,params: Dictionary) -> Dictionary:
 	if not enabled:return {"error":"native_minigames_not_enabled"}
+	if not current(uid,peer):return {"error":"native_minigame_session_required"}
+	if method == "games.list":
+		var storage := await ensure_storage()
+		return storage if storage.has("error") else {"games":["snowstorm","battleball","lido"]}
 	if method not in ["games.snowstorm","games.battleball","games.lido"]:return {"error":"minigame_authority_pending"}
 	var game_id := method.get_slice(".",1)
-	if not current(uid,peer):return {"error":"native_minigame_session_required"}
 	if JSON.stringify(params).to_utf8_buffer().size() > 4096:return {"error":"minigame_request_too_large"}
 	if params.has("action") and (not params.action is String or str(params.action).length() > 16):return {"error":"snowstorm_invalid_action"}
 	if game_id == "snowstorm":

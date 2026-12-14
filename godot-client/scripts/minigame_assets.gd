@@ -10,10 +10,19 @@ var avatars: Dictionary = {}
 var atlas: Texture2D
 var necks: Dictionary = {}
 
+static func asset_directory(kind: String) -> String:
+	return Assets.external("res://../Pack Habboworld/nitro.habboworld.be/assets/"+kind)
+
+static func can_load(kind: String) -> bool:
+	var directory_path := asset_directory(kind)
+	var data: Variant = Assets.json_file(directory_path.path_join("manifest.json"))
+	if kind == "snowstorm":return data is Dictionary and data.has("snst_tree1") and FileAccess.file_exists(directory_path.path_join("snst_tree1.png"))
+	return data is Dictionary and data.get("atlas") is String and FileAccess.file_exists(directory_path.path_join(str(data.atlas)))
+
 func configure(owner_game, kind: String) -> void:
 	release()
 	game = owner_game
-	directory = preload("res://scripts/nitro_assets.gd").external("res://../Pack Habboworld/nitro.habboworld.be/assets/"+kind)
+	directory = asset_directory(kind)
 	var parsed = Assets.json_file(directory.path_join("manifest.json"))
 	manifest = parsed if parsed is Dictionary else {}
 	if manifest.has("atlas"): atlas = image(str(manifest.atlas))

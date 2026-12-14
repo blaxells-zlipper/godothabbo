@@ -1,4 +1,5 @@
 extends Node
+const FloorEditor = preload("res://scripts/room_floor_editor.gd")
 const Ui = preload("res://scripts/ui_lifecycle.gd")
 ## Native game windows. All mutations go through the authoritative server.
 var game
@@ -207,129 +208,157 @@ func show_rooms() -> void:
 	search_rooms("myworld_view","")
 
 func show_native_rooms() -> void:
-	var content := window("rooms","Navegador",Vector2i(420,440),true)
+	var content := window("rooms","Navegador",Vector2i(505,480),true)
 	var tabs := row(content)
-	var scope := ButtonGroup.new()
-	for entry in [["Mis salas","mine",1.0],["Ocupadas","busy",0.8]]:
-		var tab := button(tabs,entry[0],func():pass)
+	var scopes := ButtonGroup.new()
+	var all_rooms := button(tabs,"Todas las salas",func():pass)
+	var my_rooms := button(tabs,"Mis salas",func():pass)
+	for tab in [all_rooms,my_rooms]:
 		tab.toggle_mode = true
-		tab.button_group = scope
-		tab.set_meta("scope",entry[1])
+		tab.button_group = scopes
 		tab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		tab.size_flags_stretch_ratio = entry[2]
-		if entry[1] == "busy":tab.set_pressed_no_signal(true)
-	var create := button(tabs,"+",show_create_room)
-	create.custom_minimum_size.x = 40
-	create.tooltip_text = "Crear sala"
+	all_rooms.set_pressed_no_signal(true)
+	var create := button(tabs,"Crear sala",show_create_room)
 	create.disabled = true
 
-	var search_bar := row(content)
+	var search_row := row(content)
 	var filter := OptionButton.new()
-	for label in ["Todo","Nombre de sala","Propietario","Etiqueta","Grupo","Salas oficiales"]:
-		filter.add_item(label)
-	search_bar.add_child(filter)
-	var search := input(search_bar,"Buscar por sala o propietario")
+	var filters := ["any","name","owner","tag","group","official"]
+	for choice in ["Todo","Nombre","Propietario","Etiqueta","Grupo","Oficiales"]:
+		filter.add_item(choice)
+	search_row.add_child(filter)
+	var search := input(search_row,"Buscar salas…")
 	search.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	search.max_length = 64
-	var submit := button(search_bar,"⌕",func():pass)
-	submit.tooltip_text = "Buscar salas"
+	var submit := button(search_row,"Buscar",func():pass)
 
 	var header := row(content)
-	var fold := button(header,"▼  Salas ocupadas",func():pass)
-	fold.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	fold.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var layout := button(header,"▦",func():pass)
+	var caption := note(header,"")
+	caption.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var layout := button(header,"Miniaturas",func():pass)
 	layout.toggle_mode = true
-	layout.tooltip_text = "Alternar entre lista y miniaturas"
+	layout.tooltip_text = "Cambiar entre lista y miniaturas"
 	var feedback := note(content,"Cargando salas…")
+
 	var rooms := Tree.new()
+	rooms.name = "RoomDirectory"
 	rooms.hide_root = true
-	rooms.columns = 3
+	rooms.columns = 4
+	rooms.set_column_titles_visible(true)
+	rooms.set_column_title(0,"En sala")
+	rooms.set_column_title(1,"Sala")
+	rooms.set_column_title(2,"Propietario")
 	rooms.set_column_expand(0,false)
-	rooms.set_column_custom_minimum_width(0,36)
+	rooms.set_column_custom_minimum_width(0,52)
 	rooms.set_column_expand(2,false)
-	rooms.set_column_custom_minimum_width(2,46)
+	rooms.set_column_custom_minimum_width(2,102)
+	rooms.set_column_expand(3,false)
+	rooms.set_column_custom_minimum_width(3,44)
 	rooms.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	content.add_child(rooms)
 	views.rooms = rooms
+
 	var tiles := list(content)
+	tiles.name = "RoomThumbnails"
 	tiles.max_columns = 3
-	tiles.fixed_column_width = 114
+	tiles.fixed_column_width = 120
 	tiles.fixed_icon_size = Vector2i(80,49)
 	tiles.icon_mode = ItemList.ICON_MODE_TOP
 	tiles.max_text_lines = 2
 	tiles.hide()
 
-	var result: Dictionary = await game.cms.native.request("rooms.list")
-	if not Ui.current(content):return
-	if result.has("error"):
-		feedback.text = "No se pudieron cargar las salas."
-		button(content,"Reintentar",show_native_rooms)
-		return
-	create.disabled = not result.get("canManage",false)
-	var view := {"expanded":true,"searched":false}
+	var footer := row(content)
+	var more := button(footer,"Ver más salas",func():pass)
+	more.hide()
+	var games := button(footer,"Juegos",game.minigames.show_launcher)
+	games.hide()
+	var directory := {"request":0,"rooms":[],"next":0,"filter":"any","query":""}
+	var placeholder := hotel_art("thumbnail_placeholder.png")
 	var populate := func():
-		var selected := scope.get_pressed_button()
-		var mode := str(selected.get_meta("scope")) if selected != null else "busy"
-		var query := search.text.strip_edges().to_lower()
-		var searching: bool = view.searched and (not query.is_empty() or filter.selected == 5)
 		rooms.clear()
 		tiles.clear()
 		var root := rooms.create_item()
-		var count := 0
-		for room in result.rooms:
-			if not searching:
-				if mode == "mine" and int(room.owner_id) != int(game.self_id):continue
-				if mode == "busy" and int(room.get("users",0)) == 0:continue
+		var sorted: Array = directory.rooms.duplicate()
+		sorted.sort_custom(func(first,second):
+			var online_first := int(first.get("users",0))
+			var online_second := int(second.get("users",0))
+			if online_first != online_second:return online_first > online_second
+			return str(first.name).naturalnocasecmp_to(str(second.name)) < 0)
+		for room in sorted:
 			var name := str(room.name)
 			var owner := str(room.owner_name)
-			var tags := str(room.get("tags",""))
-			var guild := str(room.get("guild_name",""))
-			var fields := [name+" "+owner+" "+tags+" "+guild,name,owner,tags,guild,name]
-			if searching and filter.selected == 5 and not room.get("official",false):continue
-			if searching and not query.is_empty() and not query in fields[filter.selected].to_lower():continue
-			count += 1
-			var occupancy := int(room.get("users",0))
-			var occupancy_ratio := float(occupancy)/maxf(1.0,float(room.get("users_max",1)))
+			var people := int(room.get("users",0))
 			var item := rooms.create_item(root)
-			item.set_text(0,str(occupancy))
+			item.set_text(0,str(people))
 			item.set_text_alignment(0,HORIZONTAL_ALIGNMENT_CENTER)
-			item.set_custom_bg_color(0,Color("74584a") if occupancy_ratio >= .92 else (Color("736137") if occupancy_ratio >= .5 else (Color("405935") if occupancy > 0 else Color("354141"))))
+			var occupancy := float(people)/maxf(1.0,float(room.get("users_max",1)))
+			item.set_custom_bg_color(0,Color("784c39") if occupancy >= .9 else Color("405935") if people > 0 else Color("354141"))
 			item.set_text(1,name)
-			item.set_tooltip_text(1,owner)
+			item.set_tooltip_text(1,name)
+			item.set_text(2,owner)
+			item.set_tooltip_text(2,owner)
 			item.set_metadata(1,room)
-			item.set_selectable(0,false)
-			item.set_selectable(2,false)
-			var door := str(room.state)
-			if door in ["locked","password","invisible"]:
-				item.set_icon(2,hotel_art("room_"+door+".png"))
-			item.add_button(2,hotel_art("info.png"),0,false,"Información de la sala")
+			for column in [0,2,3]:item.set_selectable(column,false)
+			var access := str(room.state)
+			if access in ["locked","password","invisible"]:
+				item.set_icon(3,hotel_art("room_"+access+".png"))
+			item.add_button(3,hotel_art("info.png"),0,false,"Información de la sala")
 			if layout.button_pressed:
-				var at := tiles.add_item("%d · %s" % [occupancy,name],hotel_art("thumbnail_placeholder.png"))
+				var preview: Texture2D = game.camera_windows.original_texture("thumbnail/%d.png" % int(room.id))
+				var at := tiles.add_item("%s · %d" % [name,people],preview if preview != null else placeholder)
 				tiles.set_item_metadata(at,room)
-				tiles.set_item_tooltip(at,owner)
-		var title := "Resultados de búsqueda" if searching else ("Mis salas" if mode == "mine" else "Salas ocupadas")
-		fold.text = ("%s  %s" % ["▼" if view.expanded else "▶",title])
-		feedback.text = "No hay salas que coincidan."
-		feedback.visible = view.expanded and count == 0
-		rooms.visible = view.expanded and count > 0 and not layout.button_pressed
-		tiles.visible = view.expanded and count > 0 and layout.button_pressed
-	submit.pressed.connect(func():view.searched = true;view.expanded = true;populate.call())
-	search.text_submitted.connect(func(_query):submit.pressed.emit())
-	for tab in scope.get_buttons():
-		tab.pressed.connect(func():view.searched = false;view.expanded = true;search.clear();populate.call())
-	fold.pressed.connect(func():view.expanded = not view.expanded;populate.call())
+				tiles.set_item_tooltip(at,name+" · "+owner)
+		var has_rows := not sorted.is_empty()
+		rooms.visible = has_rows and not layout.button_pressed
+		tiles.visible = has_rows and layout.button_pressed
+		layout.text = "Lista" if layout.button_pressed else "Miniaturas"
+		feedback.text = "Aún no tienes salas." if my_rooms.button_pressed and str(directory.query).is_empty() and directory.filter == "any" else "No hay salas que coincidan."
+		feedback.visible = not has_rows
+		more.visible = int(directory.next) > 0
+		caption.text = "%d sala" % sorted.size() if sorted.size() == 1 else "%d salas" % sorted.size()
+
+	var load_rooms := func(append: bool):
+		directory.request += 1
+		var request := int(directory.request)
+		if not append:
+			directory.filter = filters[filter.selected]
+			directory.query = search.text.strip_edges()
+			directory.rooms.clear()
+			directory.next = 0
+			populate.call()
+		feedback.text = "Cargando salas…"
+		feedback.visible = true
+		more.disabled = true
+		var params := {"scope":"mine" if my_rooms.button_pressed else "all","filter":directory.filter,"query":directory.query,"afterRoomId":int(directory.next) if append else 0}
+		var result: Dictionary = await game.cms.native.request("rooms.list",params)
+		if not Ui.current(content) or int(directory.request) != request:return
+		more.disabled = false
+		if result.has("error"):
+			feedback.text = "No se pudieron cargar las salas. Pulsa Buscar para reintentar."
+			return
+		create.disabled = not result.get("canManage",false)
+		directory.rooms.append_array(result.rooms)
+		directory.next = int(result.get("nextRoomId",0))
+		populate.call()
+
+	submit.pressed.connect(load_rooms.bind(false))
+	search.text_submitted.connect(func(_query):load_rooms.call(false))
+	all_rooms.pressed.connect(load_rooms.bind(false))
+	my_rooms.pressed.connect(load_rooms.bind(false))
+	more.pressed.connect(load_rooms.bind(true))
 	layout.toggled.connect(func(_active):populate.call())
 	rooms.item_mouse_selected.connect(func(_position,mouse_button):
-		if mouse_button != MOUSE_BUTTON_LEFT:return
 		var item := rooms.get_selected()
-		if item != null:visit_navigator_room(item.get_metadata(1)))
-	tiles.item_clicked.connect(func(index,_position,mouse_button):
-		var data: Dictionary = tiles.get_item_metadata(index)
-		if mouse_button == MOUSE_BUTTON_LEFT:visit_navigator_room(data)
-		elif mouse_button == MOUSE_BUTTON_RIGHT:show_navigator_info(data))
+		if mouse_button == MOUSE_BUTTON_LEFT and item != null:visit_navigator_room(item.get_metadata(1)))
 	rooms.button_clicked.connect(func(item,_column,_id,_mouse_button):show_navigator_info(item.get_metadata(1)))
-	populate.call()
+	tiles.item_clicked.connect(func(index,_position,mouse_button):
+		var room: Dictionary = tiles.get_item_metadata(index)
+		if mouse_button == MOUSE_BUTTON_LEFT:visit_navigator_room(room)
+		elif mouse_button == MOUSE_BUTTON_RIGHT:show_navigator_info(room))
+	await load_rooms.call(false)
+	if not Ui.current(content):return
+	var available: Array = await game.minigames.available_games()
+	if Ui.current(content):games.visible = not available.is_empty()
 
 func visit_navigator_room(data: Dictionary) -> void:
 	if str(data.state) == "password" and int(data.owner_id) != int(game.self_id):
@@ -1632,7 +1661,14 @@ func show_settings() -> void:
 	if game.net.online: button(hotel,"Ajustes de la sala",func():game.net.send(3129,[game.current_room]))
 
 func show_native_room_preferences() -> void:
-	var content := window("settings","Ajustes",Vector2i(324,362),true)
+	var body := window("settings","Ajustes",Vector2i(343,555 if owns_current_room() else 511),true)
+	var scroll := ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	body.add_child(scroll)
+	var content := VBoxContainer.new()
+	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(content)
 	var feedback := note(content,"Cargando ajustes…")
 	var result: Dictionary = await game.cms.native.request("profile.preferences")
 	if not Ui.current(content):return
@@ -1704,6 +1740,56 @@ func show_native_room_preferences() -> void:
 			quieter.modulate.a = .6 if value >= 50 else 1.0
 			louder.modulate.a = 1.0 if value >= 50 else .6
 			timer.start())
+	if owns_current_room():await room_owner_tools(content)
+
+func owns_current_room() -> bool:
+	return game.native_room.active and int(game.room.get("ownerId",0)) == int(game.self_id)
+
+func room_owner_tools(content: VBoxContainer) -> void:
+	var id: int = game.current_room
+	var generation: int = game.native_room.generation
+	content.add_child(HSeparator.new())
+	note(content,"Tu sala")
+	var portrait := TextureRect.new()
+	portrait.custom_minimum_size = Vector2(84,72)
+	portrait.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	portrait.texture = hotel_art("thumbnail_placeholder.png")
+	content.add_child(portrait)
+	var status := Label.new()
+	status.hide()
+	button(content,"Capturar miniatura",func():
+		if not owns_current_room() or game.native_room.generation != generation:return
+		status.show()
+		await game.camera_windows.capture_view("thumbnail",content,status)
+		if Ui.current(content) and game.native_room.generation == generation:await update_room_thumbnail(portrait,id,generation))
+	button(content,"Ajustes de la sala",func():
+		if owns_current_room() and game.native_room.generation == generation:game.native_room.edit(id))
+	button(content,"Abrir el editor de planos",func():
+		if owns_current_room() and game.native_room.generation == generation:show_floor_editor(id,generation))
+	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	content.add_child(status)
+	await update_room_thumbnail(portrait,id,generation)
+
+func update_room_thumbnail(portrait: TextureRect, id: int, generation: int) -> void:
+	var result: Dictionary = await game.cms.native.request("camera.thumbnail")
+	if not Ui.current(portrait) or game.native_room.generation != generation:return
+	var image: Texture2D = game.camera_windows.photo_texture(result)
+	if image == null:image = game.camera_windows.original_texture("thumbnail/%d.png" % id)
+	if image != null:portrait.texture = image
+
+func show_floor_editor(id: int, generation: int) -> void:
+	var content := window("room_floor","Editor de planos",Vector2i(570,510),true)
+	var status := note(content,"Cargando plano…")
+	var result: Dictionary = await game.cms.native.request("rooms.floor.read",{"roomId":id})
+	if not Ui.current(content) or game.native_room.generation != generation:return
+	if result.has("error"):
+		status.text = FloorEditor.error_message(str(result.error))
+		return
+	Ui.retire(status)
+	var editor := FloorEditor.new()
+	editor.populate(content,game,result)
 
 static func style_hotel_checkbox(control: CheckBox) -> void:
 	var background := StyleBoxEmpty.new()

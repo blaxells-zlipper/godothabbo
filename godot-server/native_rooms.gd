@@ -53,9 +53,11 @@ var gifts
 var item_use
 var clothing
 var command_adapter
+var floor_editor
 
 func _init(connection, ids: Array = [], server_scope := "main", can_manage := false) -> void:
 	database = connection; scope = server_scope; management = can_manage; catalog = Catalog.new(database,scope)
+	floor_editor = preload("res://room_floor_editor.gd").new(self)
 	inventory = Inventory.new(self)
 	vending = Vending.new(self); runtime.interactions = vending
 	handitems = HandItems.new(self)
@@ -110,6 +112,8 @@ func decorate(item: Dictionary,constructed := false) -> Dictionary:
 
 func execute(uid: int, peer: int, method: String, params: Dictionary) -> Dictionary:
 	if not enabled(): return {"error":"native_rooms_not_enabled"}
+	if method in ["rooms.floor.read","rooms.floor.save"]:
+		return await floor_editor.execute(uid,peer,method,params) if management else {"error":"native_room_management_not_enabled"}
 	if method=="rooms.look":return room_games.look(uid,peer,params)
 	if method.begins_with("rooms.music.") and music!=null:return await music.execute(uid,peer,method,params)
 	if method=="rooms.timer":return await wired.runtime_host.game_timers.click(uid,peer,params) if wired!=null and wired.enabled else {"error":"native_wired_not_enabled"}
@@ -172,16 +176,33 @@ func execute(uid: int, peer: int, method: String, params: Dictionary) -> Diction
 			if command_adapter==null or command_adapter.commands.plugins==null:return {"error":"native_room_sale_unavailable"}
 			return await command_adapter.commands.plugins.room_sale.listed(listed_room_predicate(),params.get("afterRoomId",0))
 		"rooms.list":
-			var statement := "SELECT r.id,r.name,r.description,r.owner_id,r.owner_name,r.state,r.users_max,r.tags,COALESCE(g.name,'') AS guild_name,EXISTS(SELECT 1 FROM navigator_publics n WHERE n.room_id=r.id AND n.visible='1') AS official FROM rooms r LEFT JOIN guilds g ON g.id=r.guild_id WHERE (%s) AND (r.state<>'invisible' OR r.owner_id=%d) ORDER BY r.id LIMIT 200" % [listed_room_predicate(),uid]
-			var result: Dictionary = await database.query(statement)
-			if result.has("error"):return {"error":"database_unavailable"}
-			for room in result.rows:
-				var active: Dictionary = runtime.rooms.get(int(room.id),{})
-				var players: Dictionary = active.get("actors",{})
-				room.users = players.values().filter(func(actor):return int(actor.get("unit_type",1)) == 1 and not actor.get("core_invisible",false)).size()
-				room.official = int(room.official) == 1
-			return {"rooms":result.rows,"backend":"godot","canManage":management}
+			return await list_rooms(uid,params)
 	return {"error":"unknown_room_method"}
+
+func list_rooms(uid: int, params: Dictionary) -> Dictionary:
+	const FILTERS := {"any":"CONCAT_WS(' ',r.name,r.owner_name,r.tags,g.name)","name":"r.name","owner":"r.owner_name","tag":"r.tags","group":"g.name","official":"r.name"}
+	const OFFICIAL := "EXISTS(SELECT 1 FROM navigator_publics n WHERE n.room_id=r.id AND n.visible='1')"
+	var mode: Variant = params.get("scope","all")
+	var filter: Variant = params.get("filter","any")
+	var query: Variant = params.get("query","")
+	var after: Variant = params.get("afterRoomId",0)
+	if mode not in ["all","mine"] or not FILTERS.has(filter) or not query is String or query.length() > 64 or not Catalog.integer(after) or int(after) < 0:
+		return {"error":"invalid_room_search"}
+	var conditions := "(%s) AND (r.state<>'invisible' OR r.owner_id=%d) AND r.id>%d" % [listed_room_predicate(),uid,int(after)]
+	if mode == "mine":conditions += " AND r.owner_id=%d" % uid
+	if filter == "official":conditions += " AND "+OFFICIAL
+	if not query.strip_edges().is_empty():conditions += " AND LOCATE(LOWER(%s),LOWER(%s))>0" % [Mysql.sql_text(query.strip_edges()),FILTERS[filter]]
+	var statement := "SELECT r.id,r.name,r.description,r.owner_id,r.owner_name,r.state,r.users_max,r.tags,COALESCE(g.name,'') AS guild_name,%s AS official FROM rooms r LEFT JOIN guilds g ON g.id=r.guild_id WHERE %s ORDER BY r.id LIMIT 201" % [OFFICIAL,conditions]
+	var result: Dictionary = await database.query(statement)
+	if result.has("error"):return {"error":"database_unavailable"}
+	var rows: Array = result.rows.slice(0,200)
+	for room in rows:
+		var active: Dictionary = runtime.rooms.get(int(room.id),{})
+		var players: Dictionary = active.get("actors",{})
+		room.users = players.values().filter(func(actor):return int(actor.get("unit_type",1)) == 1 and not actor.get("core_invisible",false)).size()
+		room.official = int(room.official) == 1
+	var next := int(rows.back().id) if result.rows.size() > 200 else 0
+	return {"rooms":rows,"backend":"godot","canManage":management,"nextRoomId":next}
 
 func listed_room_predicate() -> String:
 	var predicate := "0" if allowed.is_empty() else "r.id IN (%s)" % ",".join(allowed.map(func(id):return str(id)))

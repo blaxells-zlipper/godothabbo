@@ -93,10 +93,11 @@ func pay(method: String,photo: String,origin: WeakRef) -> void:
 		return
 	if Ui.current(panel):game.services.note(panel,reason(result))
 
-func capture_view(kind: String,panel: VBoxContainer) -> void:
+func capture_view(kind: String,panel: VBoxContainer,status_label: Label = null) -> void:
 	if busy or int(game.current_room)<=0 or not game.native_room.active:return
+	var status := status_label if status_label != null else feedback
 	if DisplayServer.get_name()=="headless":
-		feedback.text="La captura necesita una ventana de juego visible."
+		if Ui.current(status):status.text="La captura necesita una ventana de juego visible."
 		return
 	var room: int = game.current_room
 	var generation := session_generation
@@ -109,7 +110,7 @@ func capture_view(kind: String,panel: VBoxContainer) -> void:
 	image=prepare_image(image,kind)
 	if image==null:
 		busy=false;update_buttons()
-		if Ui.current(panel):feedback.text="No se pudo capturar la sala."
+		if Ui.current(panel) and Ui.current(status):status.text="No se pudo capturar la sala."
 		return
 	game.audio.play(Assets.external(SHUTTER))
 	var result := await upload(image.save_png_to_buffer(),kind,room)
@@ -119,7 +120,7 @@ func capture_view(kind: String,panel: VBoxContainer) -> void:
 		preview=ImageTexture.create_from_image(image);capture_id=str(result.captureId);capture_room=room
 		if Ui.current(display):display.texture=preview
 	update_buttons()
-	if Ui.current(panel):feedback.text=reason(result) if result.has("error") else ("Miniatura guardada." if kind=="thumbnail" else "Foto lista para comprar o publicar.")
+	if Ui.current(panel) and Ui.current(status):status.text=reason(result) if result.has("error") else ("Miniatura guardada." if kind=="thumbnail" else "Foto lista para comprar o publicar.")
 
 func room_image() -> Image:
 	var hud := game.ui as CanvasLayer

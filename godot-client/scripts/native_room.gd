@@ -95,7 +95,7 @@ func apply_open(result: Dictionary) -> void:
 	game.native_chat.room_changed()
 	game.native_trade.reset(true)
 	game.current_room = room_id; game.connected_room = room_id
-	game.room = {"id":room_id,"name":result.name,"items":result.furniture,"heightmap":result.heightmap}
+	game.room = {"id":room_id,"name":result.name,"ownerId":int(result.get("ownerId",0)),"items":result.furniture,"heightmap":result.heightmap}
 	game.hud.set_room_chat(true)
 	game.floor_layer.floor_id = str(result.floor); game.floor_layer.wall_id = str(result.wall)
 	game.floor_layer.landscape_id = str(result.get("landscape","default"))
@@ -475,6 +475,9 @@ func receive(topic: String, data: Dictionary) -> void:
 	if not active or int(data.get("roomId",0)) != room_id or int(data.get("revision",0)) <= revision: return
 	revision = int(data.revision)
 	match topic:
+		"rooms.floor":
+			game.room.heightmap = str(data.heightmap)
+			game.parse_heightmap(game.room.heightmap)
 		"rooms.highscores":
 			for entry in data.get("items",[]):
 				var id := int(entry.itemId)

@@ -2,6 +2,21 @@
 
 Cliente y servidor nativos de Godot para las salas clásicas de Hitty. Al iniciar sesión o crear una cuenta se abre el navegador de salas. El hotel incluye chat, catálogo, inventario, amigos, Wired, juegos de sala y la ruta de recompensas de introducción.
 
+## Avance de la conversión de web a Godot
+
+**Avance general estimado del hotel clásico: 70–75 %.** El cliente y el servidor de juego se ejecutan en Godot. MySQL guarda las cuentas, salas y demás datos.
+
+| Área | Avance estimado | Qué cubre |
+| --- | ---: | --- |
+| Servidor y funciones principales | 75–85 % | Acceso, salas, chat, catálogo, inventario y amigos. |
+| Diseño e interfaz | 55–65 % | El HUD, el navegador y los ajustes ya están en Godot. Quedan ventanas y detalles visuales por igualar. |
+| Movimiento y cámara | 80–90 % | El avatar camina en las ocho direcciones. Falta pulir casos y escenas específicas. |
+| Animaciones y efectos | 60–70 % | Hay animaciones de avatar y efectos. Quedan variantes y transiciones por convertir. |
+| Tipografía | 60–70 % | Quedan tamaños, espaciados y alineaciones por ajustar. |
+| Wired y funciones avanzadas | 40–55 % | Hay una base jugable y aún faltan opciones y comportamientos de la web. |
+
+El 100 % representa la equivalencia funcional y visual con el clásico web. Los porcentajes son estimaciones y el MMO queda fuera de esta conversión.
+
 ## Abrir en Windows
 
 Usa Godot 4.7 o posterior de 64 bits, una base MySQL 8 con el esquema de Hitty y una copia local del paquete de recursos. Arranca MySQL antes de iniciar Godot. La ruta de recompensas comparte las tablas de la versión web de Hitty `hitty_volt_progress`, `hitty_volt_track_rights` y `hitty_volt_premium_baseline`.

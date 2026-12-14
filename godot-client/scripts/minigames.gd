@@ -1,6 +1,8 @@
 extends Node
 ## Native windows; the existing game services own rules, matchmaking and scores.
 const GameAssets = preload("res://scripts/minigame_assets.gd")
+const GAME_LABELS := {"snowstorm":"SnowStorm","battleball":"BattleBall","lido":"Lido Diving"}
+const Ui = preload("res://scripts/ui_lifecycle.gd")
 var game
 var kind := ""
 var window: Window
@@ -68,17 +70,21 @@ static func native_error(error: String) -> String:
 	if error == "database_commit_uncertain":return "No se confirmó la acción. Actualiza la partida antes de repetirla."
 	return "No se pudo completar la acción. Comprueba la conexión e inténtalo de nuevo."
 
+func available_games() -> Array:
+	var result: Dictionary = await game.cms.native.request("games.list")
+	return result.get("games",[]).filter(func(id):return GAME_LABELS.has(id) and GameAssets.can_load(str(id)))
+
 func show_launcher() -> void:
-	var native_mode: bool = game.native_room.enabled or game.cms.native.online
-	if native_mode and not game.cms.native.online:game.show_connect();return
-	if not native_mode and not game.services.online(): return
-	var content = game.services.window("games","Juegos",Vector2i(440,320))
-	game.services.note(content,"Elige un juego. Tu sala permanece abierta al regresar.")
-	var available: Array = [["BattleBall","battleball"],["SnowStorm","snowstorm"],["Lido Diving","lido"]]
-	for entry in available:
-		game.services.button(content,entry[0],func():
-			game.services.windows.games.queue_free()
-			open(entry[1]))
+	if not game.cms.native.online:game.show_connect();return
+	var content: VBoxContainer = game.services.window("games","Juegos",Vector2i(350,245),true)
+	var feedback: Label = game.services.note(content,"Cargando juegos…")
+	var available := await available_games()
+	if not Ui.current(content):return
+	feedback.text = "Los juegos no están disponibles en esta instalación." if available.is_empty() else "Elige un juego."
+	for id in available:
+		game.services.button(content,GAME_LABELS[id],func():
+			Ui.retire(content.get_window())
+			open(str(id)))
 
 func label(parent: Node, text := "") -> Label:
 	var item := Label.new(); item.text = text

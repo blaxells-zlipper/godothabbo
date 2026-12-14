@@ -278,6 +278,7 @@ func _ready() -> void:
 
 func enter_native_hotel(identity: Dictionary) -> void:
 	clear_room()
+	status.text = ""
 	offline = false
 	self_id = int(identity.userId)
 	connected_room = 0

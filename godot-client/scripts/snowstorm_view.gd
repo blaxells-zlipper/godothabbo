@@ -1,4 +1,5 @@
 extends Control
+const HUD_FONT = preload("res://assets/Ubuntu-b.ttf")
 var controller
 var art
 var tracks: Dictionary = {}
@@ -283,7 +284,7 @@ func ui_image(file: String, rect: Rect2, alpha := 1.0) -> void:
 	if texture != null: draw_texture_rect(texture,rect,false,Color(1,1,1,alpha))
 
 func ui_text(text: String, position: Vector2, width: float, font_size: int, outline := Color("155775")) -> void:
-	var font: Font = controller.game.hud.bold
+	var font: Font = HUD_FONT
 	var x := position.x+(width-font.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,font_size).x)/2
 	for offset in [Vector2(-1,0),Vector2(1,0),Vector2(0,-1),Vector2(0,1)]: draw_string(font,Vector2(x,position.y)+offset,text,HORIZONTAL_ALIGNMENT_LEFT,-1,font_size,outline)
 	draw_string(font,Vector2(x,position.y),text,HORIZONTAL_ALIGNMENT_LEFT,-1,font_size,Color.WHITE)
