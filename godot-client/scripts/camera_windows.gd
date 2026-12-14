@@ -3,8 +3,8 @@ extends Node
 const Ui = preload("res://scripts/ui_lifecycle.gd")
 const Assets = preload("res://scripts/nitro_assets.gd")
 const MAX_BYTES := 256 * 1024
-const SHUTTER := "res://../Pack Habboworld/cdm.habboworld.be/assets/sounds/camera_shutter.mp3"
-const ORIGINAL_IMAGES := "res://../Pack Habboworld/cdm.habboworld.be/assets/camera"
+const SHUTTER := "res://../Pack Habbo/cdm.habbo.be/assets/sounds/camera_shutter.mp3"
+const ORIGINAL_IMAGES := "res://../Pack Habbo/cdm.habbo.be/assets/camera"
 var game
 var capture_id := ""
 var capture_room := 0
@@ -278,7 +278,7 @@ func original_photo(data: String) -> Texture2D:
 static func original_name(data: String) -> String:
 	var decoded := photo_metadata(data)
 	var pattern := RegEx.new()
-	pattern.compile("^https?://(?:cdm\\.habboworld\\.be|127\\.0\\.0\\.1(?::[0-9]{1,5})?)/assets/camera/([0-9]{1,10}_[0-9]{1,12}\\.png)$")
+	pattern.compile("^https?://(?:cdm\\.habbo(?:world)?\\.be|127\\.0\\.0\\.1(?::[0-9]{1,5})?)/assets/camera/([0-9]{1,10}_[0-9]{1,12}\\.png)$")
 	var matched := pattern.search(str(decoded.get("w","")))
 	return matched.get_string(1) if matched!=null else ""
 static func photo_metadata(data: String) -> Dictionary:

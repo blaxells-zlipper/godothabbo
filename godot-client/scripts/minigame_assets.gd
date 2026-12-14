@@ -11,7 +11,7 @@ var atlas: Texture2D
 var necks: Dictionary = {}
 
 static func asset_directory(kind: String) -> String:
-	return Assets.external("res://../Pack Habboworld/nitro.habboworld.be/assets/"+kind)
+	return Assets.external("res://../Pack Habbo/nitro.habbo.be/assets/"+kind)
 
 static func can_load(kind: String) -> bool:
 	var directory_path := asset_directory(kind)

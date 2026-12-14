@@ -9,13 +9,17 @@ $Godot = (Resolve-Path -LiteralPath $Godot).Path
 $Config = (Resolve-Path -LiteralPath $Config).Path
 $settings = Get-Content -LiteralPath $Config -Raw | ConvertFrom-Json
 $port = if ($settings.port) { [int]$settings.port } else { 2110 }
+if (-not $Content -and -not $env:HITTY_CLASSIC_ASSETS) {
+    $defaultContent = Join-Path $PSScriptRoot 'Pack Habbo'
+    if (Test-Path -LiteralPath $defaultContent -PathType Container) { $Content = $defaultContent }
+}
 if ($Content) {
     $env:HITTY_CLASSIC_CONTENT = (Resolve-Path -LiteralPath $Content).Path
-    $env:HITTY_CLASSIC_ASSETS = Join-Path $env:HITTY_CLASSIC_CONTENT 'cdm.habboworld.be/assets'
+    $env:HITTY_CLASSIC_ASSETS = Join-Path $env:HITTY_CLASSIC_CONTENT 'cdm.habbo.be/assets'
 }
 if (-not $env:HITTY_CLASSIC_ASSETS) { $env:HITTY_CLASSIC_ASSETS = Join-Path $PSScriptRoot 'classic-assets' }
 if (-not (Test-Path -LiteralPath (Join-Path $env:HITTY_CLASSIC_ASSETS 'figure'))) {
-    throw 'Indica el paquete local con -Content o la carpeta Nitro con HITTY_CLASSIC_ASSETS.'
+    throw 'Extrae Pack Habbo junto al lanzador o indica su ruta con -Content.'
 }
 $serverPath = Join-Path $PSScriptRoot 'godot-server'
 $clientPath = Join-Path $PSScriptRoot 'godot-client'

@@ -107,4 +107,4 @@ func show_settings(game) -> void:
 		var slider := HSlider.new(); slider.min_value = 0; slider.max_value = 1; slider.step = .01; slider.value = levels[pair[0]]
 		content.add_child(slider); var bus: String = pair[0]
 		slider.value_changed.connect(func(value):set_level(bus,value))
-	game.services.button(content,"Probar sonido",func():play(Assets.external("res://../Pack Habboworld/cdm.habboworld.be/assets/sounds/credits.mp3")))
+	game.services.button(content,"Probar sonido",func():play(Assets.external("res://../Pack Habbo/cdm.habbo.be/assets/sounds/credits.mp3")))

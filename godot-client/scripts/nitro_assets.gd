@@ -46,10 +46,13 @@ func furniture_classname(item: Dictionary) -> String:
 
 func _init() -> void:
 	var configured_root := OS.get_environment("HITTY_CLASSIC_ASSETS")
-	root = configured_root if not configured_root.is_empty() else external("res://").path_join(ProjectSettings.get_setting("hitty/asset_root"))
+	var pack_root := external("res://../Pack Habbo/cdm.habbo.be/assets")
+	root = configured_root if not configured_root.is_empty() else pack_root
+	if configured_root.is_empty() and not DirAccess.dir_exists_absolute(pack_root):
+		root = external("res://").path_join(ProjectSettings.get_setting("hitty/asset_root"))
 
 static func external(path: String) -> String:
-	const PACK_PREFIX := "res://../Pack Habboworld/"
+	const PACK_PREFIX := "res://../Pack Habbo/"
 	if path.begins_with(PACK_PREFIX):
 		var original_content := OS.get_environment("HITTY_CLASSIC_CONTENT")
 		if not original_content.is_empty():return original_content.path_join(path.trim_prefix(PACK_PREFIX))

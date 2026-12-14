@@ -4,7 +4,7 @@ extends Node
 const Assets = preload("res://scripts/nitro_assets.gd")
 const Trax = preload("res://scripts/trax_sequence.gd")
 const Ui = preload("res://scripts/ui_lifecycle.gd")
-const SAMPLE_ROOT := "res://../Pack Habboworld/cdm.habboworld.be/dcr/hof_furni/mp3"
+const SAMPLE_ROOT := "res://../Pack Habbo/cdm.habbo.be/dcr/hof_furni/mp3"
 var game
 var backend
 var room_id := 0

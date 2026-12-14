@@ -6,6 +6,7 @@
 *.lib
 /build/
 /classic-assets/
+/Pack Habbo/
 /server.local.json
 /godot-server/native_auth/vendor/godot-cpp/
 /godot-server/native_auth/vendor/lexbor-2.4/
