@@ -1,8 +1,6 @@
-# Hitty Clásico
+# Qué es?
 
-Versión de escritorio del hotel clásico. Al iniciar sesión o crear una cuenta, entras directamente al navegador de salas. Puedes visitar y crear salas, chatear, usar el catálogo y el inventario, añadir amigos y jugar a SnowStorm, BattleBall y Lido Diving.
-
-El cliente y el servidor de juego corren en Godot con GDScript. MySQL guarda las cuentas y las salas. Para jugar en el mismo equipo, el lanzador inicia el servidor local y abre el cliente.
+Habbo hecho nativamente en Godot.
 
 ## Instalar y abrir en Windows 11
 
@@ -16,7 +14,6 @@ El cliente y el servidor de juego corren en Godot con GDScript. MySQL guarda las
 
 El cliente carga los recursos locales de `Pack Habbo/cdm.habbo.be/assets` y `Pack Habbo/nitro.habbo.be/assets`. Si guardaste el paquete en otra carpeta, indica su ruta con `-Content`.
 
-`schema.sql` crea solo las tablas. Las cuentas, las salas y los catálogos empiezan vacíos. Para probar un hotel clásico con contenido, carga aparte la configuración y los catálogos de tu instalación.
 
 ## Avance de la conversión de web a Godot
 
