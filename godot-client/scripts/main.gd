@@ -31,7 +31,7 @@ var status := Label.new()
 var status_seen := ""
 var status_remaining := 0.0
 var status_width := -1.0
-var runtime_title := "Hitty · Godot"
+var runtime_title := "Hitty Clásico"
 var title := Label.new()
 var chat: LineEdit
 var hud = preload("res://scripts/hud.gd").new()
@@ -180,8 +180,6 @@ func _ready() -> void:
 	Engine.max_fps = 60
 	var build_id := str(ProjectSettings.get_setting("hitty/build_id",""))
 	if not build_id.is_empty():runtime_title += " · "+build_id
-	elif OS.has_feature("editor"):runtime_title += " · Desarrollo"
-	get_window().set_deferred("title",runtime_title)
 	if DisplayServer.get_name() != "headless":
 		# Pace at one 60 Hz limit. Blocking on a second limiter can drop a
 		# slightly late OpenGL frame to the following monitor refresh (30 Hz).
@@ -908,7 +906,7 @@ func _process(delta: float) -> void:
 	if frame_ticks > 1:
 		frame_ticks = 0
 		hud.queue_redraw()
-		get_window().title = "%s | %d FPS | %s" % [runtime_title,Engine.get_frames_per_second(),"Online" if net.online or native_room.active else "Vista local"]
+		get_window().title = "%s | %d FPS | %s" % [runtime_title,Engine.get_frames_per_second(),"En línea" if cms.session_active else "Vista local"]
 	if right_walk and (not Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT) or get_viewport().gui_get_hovered_control() != null):right_walk = false
 	if right_walk and not drag:
 		right_walk_clock += delta
