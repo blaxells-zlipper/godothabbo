@@ -1,0 +1,53 @@
+{
+  "scope": "Original installed bank command aliases, permission keys and source hashes.",
+  "commands": [
+    {
+      "class": "BankDepositCommand",
+      "qualified_class": "com.furnibuilder.bank.commands.BankDepositCommand",
+      "permission": "cmd_bank_deposit",
+      "aliases": [
+        "bankdeposit"
+      ],
+      "text_key": "bank.cmd_bank_deposit.keys",
+      "alias_origin": "original_database",
+      "archive": "Pack Habboworld/Arcturus EMU 3.5.4 FR 2025/plugins/Bank.jar",
+      "archive_sha256": "29ba8cf0266531dad617c58dfb5d5fa8120a8fe31bd7fa9642b5aa43928154e3",
+      "source": ".local-hotel/build/godot-migration/all-plugin-sources/Bank/com/furnibuilder/bank/commands/BankDepositCommand.java",
+      "source_sha256": "a86b981c1a4cfe4b3e5479f4cb23e79c81ac3a678d6ec4e25f4c08a1e416d97c",
+      "registration_source": ".local-hotel/build/godot-migration/all-plugin-sources/Bank/com/furnibuilder/bank/Bank.java",
+      "registration_line": 93
+    },
+    {
+      "class": "BankWithdrawCommand",
+      "qualified_class": "com.furnibuilder.bank.commands.BankWithdrawCommand",
+      "permission": "cmd_bank_withdraw",
+      "aliases": [
+        "bankwithdraw"
+      ],
+      "text_key": "bank.cmd_bank_withdraw.keys",
+      "alias_origin": "original_database",
+      "archive": "Pack Habboworld/Arcturus EMU 3.5.4 FR 2025/plugins/Bank.jar",
+      "archive_sha256": "29ba8cf0266531dad617c58dfb5d5fa8120a8fe31bd7fa9642b5aa43928154e3",
+      "source": ".local-hotel/build/godot-migration/all-plugin-sources/Bank/com/furnibuilder/bank/commands/BankWithdrawCommand.java",
+      "source_sha256": "0767992a9928e8d340dcab73c5529b44de4dabe475ea9ae2f99fe299299a968e",
+      "registration_source": ".local-hotel/build/godot-migration/all-plugin-sources/Bank/com/furnibuilder/bank/Bank.java",
+      "registration_line": 94
+    },
+    {
+      "class": "BankBalanceCommand",
+      "qualified_class": "com.furnibuilder.bank.commands.BankBalanceCommand",
+      "permission": "cmd_bank_balance",
+      "aliases": [
+        "bankbalance"
+      ],
+      "text_key": "bank.cmd_bank_balance.keys",
+      "alias_origin": "original_database",
+      "archive": "Pack Habboworld/Arcturus EMU 3.5.4 FR 2025/plugins/Bank.jar",
+      "archive_sha256": "29ba8cf0266531dad617c58dfb5d5fa8120a8fe31bd7fa9642b5aa43928154e3",
+      "source": ".local-hotel/build/godot-migration/all-plugin-sources/Bank/com/furnibuilder/bank/commands/BankBalanceCommand.java",
+      "source_sha256": "2bb31b0e8c8b16ac1403cdf3cc7c6b1277d3101979dbb8a0ea5021568e103f72",
+      "registration_source": ".local-hotel/build/godot-migration/all-plugin-sources/Bank/com/furnibuilder/bank/Bank.java",
+      "registration_line": 95
+    }
+  ]
+}

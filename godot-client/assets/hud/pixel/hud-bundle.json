@@ -1,0 +1,82 @@
+{
+  "wallet-panel": {
+    "path": "panels/wallet-panel.png",
+    "margin": 7,
+    "hollow": false
+  },
+  "chat-panel": {
+    "path": "panels/chat-panel.png",
+    "margin": 7,
+    "hollow": false
+  },
+  "portrait-panel": {
+    "path": "panels/portrait-panel.png",
+    "margin": 7,
+    "hollow": true
+  },
+  "chat-field": {
+    "path": "panels/chat-field.png",
+    "margin": 7,
+    "hollow": false
+  },
+  "wallet-balance": {
+    "path": "panels/wallet-balance.png",
+    "margin": 7,
+    "hollow": false
+  },
+  "level-plate": {
+    "path": "panels/level-plate.png",
+    "margin": 7,
+    "hollow": false
+  },
+  "button-well": {
+    "path": "buttons/button-well.png",
+    "margin": 7,
+    "hollow": false
+  },
+  "icon-coin": {
+    "path": "icons/icon-coin.png",
+    "margin": 0,
+    "hollow": false
+  },
+  "icon-diamond": {
+    "path": "icons/icon-diamond.png",
+    "margin": 0,
+    "hollow": false
+  },
+  "icon-chat": {
+    "path": "icons/icon-chat.png",
+    "margin": 0,
+    "hollow": false
+  },
+  "icon-emoji": {
+    "path": "icons/icon-emoji.png",
+    "margin": 0,
+    "hollow": false
+  },
+  "icon-backpack": {
+    "path": "icons/icon-backpack.png",
+    "margin": 0,
+    "hollow": false
+  },
+  "icon-home": {
+    "path": "icons/icon-home.png",
+    "margin": 0,
+    "hollow": false
+  },
+  "icon-party": {
+    "path": "icons/icon-party.png",
+    "margin": 0,
+    "hollow": false
+  },
+  "icon-settings": {
+    "path": "icons/icon-settings.png",
+    "margin": 0,
+    "hollow": false
+  },
+  "icon-trophy": {
+    "path": "icons/icon-trophy.png",
+    "margin": 0,
+    "hollow": false
+  }
+}

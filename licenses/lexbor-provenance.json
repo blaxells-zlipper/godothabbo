@@ -1,0 +1,15 @@
+{
+  "upstream": "https://github.com/lexbor/lexbor",
+  "version": "2.4.0",
+  "commit": "e01ece21c216a1ef0147cefcd77782d2d25d7d4a",
+  "archive": "https://codeload.github.com/lexbor/lexbor/zip/e01ece21c216a1ef0147cefcd77782d2d25d7d4a",
+  "archive_sha256": "76cb8d3fd90c13d96c4fe4230ef14994ef370b9407097a4e166003abe583f196",
+  "license": "lexbor-2.4/LICENSE",
+  "purpose": "Native HTML tree builder. Version2.4 retains traditional select tree rules. Installed Jsoup character placement/HTML namespaces are restored by disclosed local patches; entity compatibility and text traversal belong to bot_text.gd. No Java runtime dependency.",
+  "patches": [
+    "source/lexbor/html/tree.c: character insertion ignores foster flag, as installed Jsoup",
+    "source/lexbor/html/tree/insertion_mode/in_body.c: math/svg use HTML namespace, as installed Jsoup",
+    "source/lexbor/html/tree/insertion_mode/in_select.c: ignore template tags in select, as installed Jsoup"
+  ],
+  "rejected_candidate": "Unmodified2.7 tree/entity behavior differs from the installed Jsoup; never accepted as parity."
+}

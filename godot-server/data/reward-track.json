@@ -1,0 +1,551 @@
+{
+  "instant_points": 25,
+  "boost": 1.5,
+  "credits": 25,
+  "diamonds": 0,
+  "tasks": [
+    {
+      "name": "Habla con otros usuarios",
+      "action": "chat_with_someone",
+      "levels": [
+        {
+          "target": 5,
+          "points": 10,
+          "premium": false
+        },
+        {
+          "target": 25,
+          "points": 20,
+          "premium": false
+        },
+        {
+          "target": 100,
+          "points": 40,
+          "premium": false
+        }
+      ]
+    },
+    {
+      "name": "Visita salas de otros usuarios",
+      "action": "enter_other_users_room",
+      "levels": [
+        {
+          "target": 1,
+          "points": 10,
+          "premium": false
+        },
+        {
+          "target": 5,
+          "points": 20,
+          "premium": false
+        },
+        {
+          "target": 10,
+          "points": 40,
+          "premium": false
+        }
+      ]
+    },
+    {
+      "name": "Coloca muebles",
+      "action": "place_item",
+      "levels": [
+        {
+          "target": 1,
+          "points": 10,
+          "premium": false
+        },
+        {
+          "target": 5,
+          "points": 20,
+          "premium": false
+        },
+        {
+          "target": 15,
+          "points": 40,
+          "premium": false
+        }
+      ]
+    },
+    {
+      "name": "Da respeto",
+      "action": "give_respect",
+      "levels": [
+        {
+          "target": 1,
+          "points": 10,
+          "premium": false
+        },
+        {
+          "target": 3,
+          "points": 20,
+          "premium": false
+        },
+        {
+          "target": 5,
+          "points": 40,
+          "premium": false
+        }
+      ]
+    },
+    {
+      "name": "Compra muebles en el catálogo",
+      "action": "buy_from_catalogue",
+      "levels": [
+        {
+          "target": 1,
+          "points": 10,
+          "premium": false
+        },
+        {
+          "target": 5,
+          "points": 20,
+          "premium": false
+        },
+        {
+          "target": 20,
+          "points": 40,
+          "premium": false
+        }
+      ]
+    },
+    {
+      "name": "Cambia tu misión",
+      "action": "change_motto",
+      "levels": [
+        {
+          "target": 1,
+          "points": 10,
+          "premium": false
+        }
+      ]
+    },
+    {
+      "name": "Cambia de atuendo",
+      "action": "change_figure",
+      "levels": [
+        {
+          "target": 1,
+          "points": 10,
+          "premium": false
+        }
+      ]
+    },
+    {
+      "name": "Cierra un candado de amistad",
+      "action": "friend_furni_locked",
+      "levels": [
+        {
+          "target": 1,
+          "points": 10,
+          "premium": false
+        }
+      ]
+    },
+    {
+      "name": "Crea una sala",
+      "action": "create_room",
+      "levels": [
+        {
+          "target": 1,
+          "points": 10,
+          "premium": false
+        }
+      ]
+    },
+    {
+      "name": "Baila en una sala",
+      "action": "dance",
+      "levels": [
+        {
+          "target": 1,
+          "points": 10,
+          "premium": false
+        },
+        {
+          "target": 5,
+          "points": 20,
+          "premium": false
+        },
+        {
+          "target": 20,
+          "points": 40,
+          "premium": false
+        }
+      ]
+    },
+    {
+      "name": "Alimenta mascotas",
+      "action": "pet_eat",
+      "levels": [
+        {
+          "target": 1,
+          "points": 10,
+          "premium": false
+        },
+        {
+          "target": 5,
+          "points": 20,
+          "premium": false
+        },
+        {
+          "target": 20,
+          "points": 40,
+          "premium": false
+        }
+      ]
+    },
+    {
+      "name": "Sigue a un amigo",
+      "action": "follow_friend",
+      "levels": [
+        {
+          "target": 1,
+          "points": 10,
+          "premium": false
+        },
+        {
+          "target": 5,
+          "points": 20,
+          "premium": false
+        },
+        {
+          "target": 20,
+          "points": 40,
+          "premium": false
+        }
+      ]
+    },
+    {
+      "name": "Nada",
+      "action": "swim",
+      "levels": [
+        {
+          "target": 1,
+          "points": 10,
+          "premium": false
+        },
+        {
+          "target": 5,
+          "points": 20,
+          "premium": false
+        },
+        {
+          "target": 20,
+          "points": 40,
+          "premium": false
+        }
+      ]
+    },
+    {
+      "name": "Encuentra un objeto de mano",
+      "action": "find_hand_item",
+      "levels": [
+        {
+          "target": 1,
+          "points": 10,
+          "premium": false
+        },
+        {
+          "target": 5,
+          "points": 20,
+          "premium": false
+        },
+        {
+          "target": 20,
+          "points": 40,
+          "premium": false
+        }
+      ]
+    },
+    {
+      "name": "Sube de nivel a una mascota",
+      "action": "pet_level",
+      "levels": [
+        {
+          "target": 1,
+          "points": 10,
+          "premium": false
+        },
+        {
+          "target": 5,
+          "points": 20,
+          "premium": false
+        },
+        {
+          "target": 20,
+          "points": 40,
+          "premium": false
+        }
+      ]
+    },
+    {
+      "name": "Envía una solicitud de amistad",
+      "action": "request_friend",
+      "levels": [
+        {
+          "target": 1,
+          "points": 10,
+          "premium": false
+        },
+        {
+          "target": 5,
+          "points": 20,
+          "premium": false
+        },
+        {
+          "target": 20,
+          "points": 40,
+          "premium": false
+        }
+      ]
+    },
+    {
+      "name": "Mueve muebles",
+      "action": "move_item",
+      "levels": [
+        {
+          "target": 1,
+          "points": 10,
+          "premium": false
+        },
+        {
+          "target": 5,
+          "points": 20,
+          "premium": false
+        },
+        {
+          "target": 20,
+          "points": 40,
+          "premium": false
+        }
+      ]
+    },
+    {
+      "name": "Acaricia mascotas",
+      "action": "pet_respect",
+      "levels": [
+        {
+          "target": 1,
+          "points": 10,
+          "premium": false
+        },
+        {
+          "target": 5,
+          "points": 20,
+          "premium": false
+        },
+        {
+          "target": 20,
+          "points": 40,
+          "premium": false
+        }
+      ]
+    },
+    {
+      "name": "Publica una fotografía",
+      "action": "publish_picture",
+      "levels": [
+        {
+          "target": 1,
+          "points": 10,
+          "premium": false
+        }
+      ]
+    },
+    {
+      "name": "Recupera el respeto diario",
+      "action": "replenish_respect",
+      "levels": [
+        {
+          "target": 1,
+          "points": 10,
+          "premium": false
+        }
+      ]
+    },
+    {
+      "name": "Gira muebles",
+      "action": "rotate_item",
+      "levels": [
+        {
+          "target": 1,
+          "points": 10,
+          "premium": false
+        },
+        {
+          "target": 5,
+          "points": 20,
+          "premium": false
+        },
+        {
+          "target": 20,
+          "points": 40,
+          "premium": false
+        }
+      ]
+    },
+    {
+      "name": "Envía una invitación",
+      "action": "send_messenger_invite",
+      "levels": [
+        {
+          "target": 1,
+          "points": 10,
+          "premium": false
+        },
+        {
+          "target": 5,
+          "points": 20,
+          "premium": false
+        },
+        {
+          "target": 20,
+          "points": 40,
+          "premium": false
+        }
+      ]
+    },
+    {
+      "name": "Envía un mensaje privado",
+      "action": "send_messenger_message",
+      "levels": [
+        {
+          "target": 1,
+          "points": 10,
+          "premium": false
+        },
+        {
+          "target": 5,
+          "points": 20,
+          "premium": false
+        },
+        {
+          "target": 20,
+          "points": 40,
+          "premium": false
+        }
+      ]
+    },
+    {
+      "name": "Configura una relación",
+      "action": "set_relationship_status",
+      "levels": [
+        {
+          "target": 1,
+          "points": 10,
+          "premium": false
+        }
+      ]
+    },
+    {
+      "name": "Cambia el estado de un mueble",
+      "action": "switch_item_state",
+      "levels": [
+        {
+          "target": 1,
+          "points": 10,
+          "premium": false
+        },
+        {
+          "target": 5,
+          "points": 20,
+          "premium": false
+        },
+        {
+          "target": 20,
+          "points": 40,
+          "premium": false
+        }
+      ]
+    },
+    {
+      "name": "Usa un Habboicono",
+      "action": "use_habbicon",
+      "levels": [
+        {
+          "target": 1,
+          "points": 10,
+          "premium": false
+        },
+        {
+          "target": 5,
+          "points": 20,
+          "premium": false
+        },
+        {
+          "target": 20,
+          "points": 40,
+          "premium": false
+        }
+      ]
+    },
+    {
+      "name": "Usa un teletransporte",
+      "action": "teleport",
+      "levels": [
+        {
+          "target": 1,
+          "points": 10,
+          "premium": false
+        },
+        {
+          "target": 5,
+          "points": 20,
+          "premium": false
+        },
+        {
+          "target": 20,
+          "points": 40,
+          "premium": false
+        }
+      ]
+    },
+    {
+      "name": "Saluda",
+      "action": "wave",
+      "levels": [
+        {
+          "target": 1,
+          "points": 10,
+          "premium": false
+        },
+        {
+          "target": 5,
+          "points": 20,
+          "premium": false
+        },
+        {
+          "target": 20,
+          "points": 40,
+          "premium": false
+        }
+      ]
+    },
+    {
+      "name": "Equipa una placa",
+      "action": "wear_badge",
+      "levels": [
+        {
+          "target": 1,
+          "points": 10,
+          "premium": false
+        }
+      ]
+    }
+  ],
+  "prizes": [
+    {
+      "id": "track_champ",
+      "points": 50,
+      "badge": "ACH_RewardTracksCompleted1",
+      "premium": false
+    },
+    {
+      "id": "track_champ_premium",
+      "points": 200,
+      "badge": "ACH_RewardTracksCompleted2",
+      "premium": true
+    }
+  ]
+}

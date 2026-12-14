@@ -1,0 +1,22 @@
+{
+  "commands": [
+    {
+      "class": "InCommand",
+      "permission": "cmd_in",
+      "aliases": [
+        "bleu"
+      ],
+      "plugin": "CustomChats",
+      "source_sha256": "42def88cbf931f57793d23b92a732014f90182bf1422d65d3927282e60a1dd96"
+    },
+    {
+      "class": "OffCommand",
+      "permission": "cmd_off",
+      "aliases": [
+        "jaune"
+      ],
+      "plugin": "CustomChats",
+      "source_sha256": "afbc89ffb44d52523c4fc4af29a931ff7fe04a39b678ff8bfc0ababeb319f6d1"
+    }
+  ]
+}

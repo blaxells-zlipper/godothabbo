@@ -1,0 +1,53 @@
+{
+  "scope": "Original installed CloseRoom/WallsToggle plugin aliases, permission keys and source hashes.",
+  "commands": [
+    {
+      "class": "CloseRoomCommand",
+      "qualified_class": "com.furnibuilder.closeroom.commands.CloseRoomCommand",
+      "permission": "cmd_closeroom",
+      "aliases": [
+        "closeroom"
+      ],
+      "text_key": "closeroom.cmd_closeroom.keys",
+      "alias_origin": "original_database",
+      "archive": "Pack Habboworld/Arcturus EMU 3.5.4 FR 2025/plugins/CloseRoom.jar",
+      "archive_sha256": "fffe179026b8e3520bbef834f6d9c7f91d699d825571f0a1690a8e0299b98046",
+      "source": ".local-hotel/build/godot-migration/all-plugin-sources/CloseRoom/com/furnibuilder/closeroom/commands/CloseRoomCommand.java",
+      "source_sha256": "6f19f7778765279b3a3f30882f4dad2215653c2c4d7d62bace5954e1ec75fbe6",
+      "registration_source": ".local-hotel/build/godot-migration/all-plugin-sources/CloseRoom/com/furnibuilder/closeroom/CloseRoom.java",
+      "registration_line": 69
+    },
+    {
+      "class": "OpenRoomCommand",
+      "qualified_class": "com.furnibuilder.closeroom.commands.OpenRoomCommand",
+      "permission": "cmd_openroom",
+      "aliases": [
+        "openroom"
+      ],
+      "text_key": "closeroom.cmd_openroom.keys",
+      "alias_origin": "original_database",
+      "archive": "Pack Habboworld/Arcturus EMU 3.5.4 FR 2025/plugins/CloseRoom.jar",
+      "archive_sha256": "fffe179026b8e3520bbef834f6d9c7f91d699d825571f0a1690a8e0299b98046",
+      "source": ".local-hotel/build/godot-migration/all-plugin-sources/CloseRoom/com/furnibuilder/closeroom/commands/OpenRoomCommand.java",
+      "source_sha256": "29d138f5d3a7e4b857d10fee7f3d165d764f5ad807a648ace6a5dd9280fec221",
+      "registration_source": ".local-hotel/build/godot-migration/all-plugin-sources/CloseRoom/com/furnibuilder/closeroom/CloseRoom.java",
+      "registration_line": 70
+    },
+    {
+      "class": "WallsCommand",
+      "qualified_class": "com.furnibuilder.wallstoggle.commands.WallsCommand",
+      "permission": "cmd_walls",
+      "aliases": [
+        "walls"
+      ],
+      "text_key": "walls.cmd_walls.keys",
+      "alias_origin": "original_database",
+      "archive": "Pack Habboworld/Arcturus EMU 3.5.4 FR 2025/plugins/WallsToggle.jar",
+      "archive_sha256": "b5896a615403ffe0c9c86aa3720b682bee48dd844c4061ed7ac26bc93ea2beea",
+      "source": ".local-hotel/build/godot-migration/all-plugin-sources/WallsToggle/com/furnibuilder/wallstoggle/commands/WallsCommand.java",
+      "source_sha256": "717eec9bac7bcbbd347156eff49d5c35b37bd09ab3036824b74521af2e610193",
+      "registration_source": ".local-hotel/build/godot-migration/all-plugin-sources/WallsToggle/com/furnibuilder/wallstoggle/WallsToggle.java",
+      "registration_line": 64
+    }
+  ]
+}

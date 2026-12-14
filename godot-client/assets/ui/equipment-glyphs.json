@@ -1,0 +1,14 @@
+{
+  "head": "<path d=\"M6 24V12H8V8H12V5H20V8H24V12H26V24H21V17H19V27H13V17H11V24Z\" fill=\"#8da8b6\"/><path d=\"M9 12H23V15H9M14 7V14M18 7V14\" stroke=\"#dbe8ee\"/><path d=\"M14 19H18V25H14Z\" fill=\"#243c49\"/>",
+  "chest": "<path d=\"M3 9L10 5H22L29 9L25 17L22 15V27H10V15L7 17Z\" fill=\"#6893ae\"/><path d=\"M12 5V10H20V5M11 14H21M16 11V25\" stroke=\"#c9dae3\"/>",
+  "pants": "<path d=\"M8 4H24V14L26 28H18L16 18L14 28H6L8 14Z\" fill=\"#90a2b1\"/><path d=\"M8 9H24M16 9V17M10 15L8 26M22 15L24 26\" stroke=\"#d2e0e8\"/>",
+  "hands": "<path d=\"M6 11V7H10V3H14V7H18V10H22V16H27V23L22 29H11L5 23V11Z\" fill=\"#a08455\"/><path d=\"M10 9V18M14 9V18M18 12V19M8 24H22\" stroke=\"#e4c492\"/>",
+  "boots": "<path d=\"M4 4H13V20H16V27H2V20H4ZM19 4H28V20H30V27H17V20H19Z\" fill=\"#8e7251\"/><path d=\"M5 9H12M5 14H12M20 9H27M20 14H27M3 24H14M18 24H29\" stroke=\"#d7b888\"/>",
+  "weapon": "<path d=\"M25 2L29 6L14 22L10 18Z\" fill=\"#b9d7e6\"/><path d=\"M6 16L17 27L20 24L9 13Z\" fill=\"#d9ad4a\"/><path d=\"M3 26L9 20L13 24L7 30Z\" fill=\"#9b683c\"/><path d=\"M14 18L26 5\" stroke=\"#eff9ff\"/>",
+  "ring": "<path d=\"M10 11H22L27 16V24L22 29H10L5 24V16ZM11 17V23H21V17Z\" fill=\"#d9ac47\" fill-rule=\"evenodd\"/><path d=\"M10 7L16 2L22 7L16 14Z\" fill=\"#5ec2ec\"/><path d=\"M10 15H22M8 21V24M23 21V24\" stroke=\"#fff0ae\"/>",
+  "pendant": "<path d=\"M4 3V9L8 15L13 19M28 3V9L24 15L19 19\" fill=\"none\" stroke=\"#d8ac50\" stroke-width=\"3\"/><path d=\"M16 15L25 23L16 31L7 23Z\" fill=\"#d9ad4a\"/><path d=\"M16 19L21 23L16 27L11 23Z\" fill=\"#71c1df\"/>",
+  "appearance": "<path d=\"M7 11V7L11 3H21L25 7V11\" fill=\"#80583b\"/><path d=\"M8 10H24V21L20 26H12L8 21Z\" fill=\"#e8be8c\"/><path d=\"M11 14H14M18 14H21M13 21H19\" stroke=\"#152633\"/><path d=\"M25 23L29 19M26 27H31M24 28V32\" stroke=\"#ffe064\"/>",
+  "palette": "<path d=\"M16 3C5 3 2 12 3 19S12 30 17 27C20 25 14 21 18 19S29 23 29 14S24 3 16 3Z\" fill=\"#d6b27d\"/><path d=\"M10 8H14V12H10Z\" fill=\"#ee6352\"/><path d=\"M20 7H24V11H20Z\" fill=\"#61a9ef\"/><path d=\"M6 16H10V20H6Z\" fill=\"#77cb65\"/><path d=\"M15 13H19V17H15Z\" fill=\"#ffe15a\"/>",
+  "comb": "<path d=\"M3 7H29V13H27V25H24V13H21V25H18V13H15V25H12V13H9V25H6V13H3Z\" fill=\"#e7be59\"/><path d=\"M5 9H27\" stroke=\"#fff1ad\"/>",
+  "pokemon": "<circle cx=\"16\" cy=\"16\" r=\"13\" fill=\"#f2edd2\"/><path d=\"M3 16a13 13 0 0 1 26 0Z\" fill=\"#c74532\"/><path d=\"M3 16h26\" fill=\"none\"/><circle cx=\"16\" cy=\"16\" r=\"4\" fill=\"#fff2b4\"/>"
+}

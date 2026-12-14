@@ -1,0 +1,13 @@
+config_version=5
+
+[application]
+config/name="Hitty Clásico servidor"
+run/main_loop_type="HittyNativeServer"
+run/main_scene="res://scenes/server.tscn"
+run/flush_stdout_on_print=true
+
+[debug]
+gdscript/warnings/inference_on_variant=0
+
+[rendering]
+renderer/rendering_method="gl_compatibility"

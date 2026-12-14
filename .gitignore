@@ -1,0 +1,12 @@
+.godot/
+*.log
+*.tmp
+*.pdb
+*.exp
+*.lib
+/build/
+/classic-assets/
+/server.local.json
+/godot-server/native_auth/vendor/godot-cpp/
+/godot-server/native_auth/vendor/lexbor-2.4/
+*.import

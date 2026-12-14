@@ -1,0 +1,55 @@
+{
+  "scope": "Original installed building-mode aliases, permission keys and source hashes.",
+  "commands": [
+    {
+      "class": "BuildHeightCommand",
+      "qualified_class": "com.furnibuilder.buildheight.commands.BuildHeightCommand",
+      "permission": "cmd_buildheight",
+      "aliases": [
+        "buildheight",
+        "bh"
+      ],
+      "text_key": "building.cmd_buildheight.keys",
+      "alias_origin": "original_database",
+      "archive": "Pack Habboworld/Arcturus EMU 3.5.4 FR 2025/plugins/BuildHeight.jar",
+      "archive_sha256": "b54ac72291d99f90ce177153998c2f046cc67ed3c8c060598998606c0f36fdeb",
+      "source": ".local-hotel/build/godot-migration/all-plugin-sources/BuildHeight/com/furnibuilder/buildheight/commands/BuildHeightCommand.java",
+      "source_sha256": "4ab6bed190da64c5b0535fd15ece8335a54b52d05e0f54fdc9e0fd4938089604",
+      "registration_source": ".local-hotel/build/godot-migration/all-plugin-sources/BuildHeight/com/furnibuilder/buildheight/BuildHeight.java",
+      "registration_line": 69
+    },
+    {
+      "class": "SetRotationCommand",
+      "qualified_class": "com.furnibuilder.setrotation.commands.SetRotationCommand",
+      "permission": "cmd_setrotation",
+      "aliases": [
+        "setrotation",
+        "sr"
+      ],
+      "text_key": "building.cmd_setrotation.keys",
+      "alias_origin": "original_database",
+      "archive": "Pack Habboworld/Arcturus EMU 3.5.4 FR 2025/plugins/SetRotation.jar",
+      "archive_sha256": "7dcd5f992485b739bb838f31989d609b17986bcad354d2df23ee315024cdf8e9",
+      "source": ".local-hotel/build/godot-migration/all-plugin-sources/SetRotation/com/furnibuilder/setrotation/commands/SetRotationCommand.java",
+      "source_sha256": "f54608f780fd9092a270373f4a148661e4aa792bf8c58f38d796a4a0d73c5696",
+      "registration_source": ".local-hotel/build/godot-migration/all-plugin-sources/SetRotation/com/furnibuilder/setrotation/SetRotation.java",
+      "registration_line": 66
+    },
+    {
+      "class": "SetStateCommand",
+      "qualified_class": "com.furnibuilder.setstate.SetStateCommand",
+      "permission": "cmd_setstate",
+      "aliases": [
+        "setstate"
+      ],
+      "text_key": "setstate.cmd_setstate.keys",
+      "alias_origin": "original_database",
+      "archive": "Pack Habboworld/Arcturus EMU 3.5.4 FR 2025/plugins/SetState.jar",
+      "archive_sha256": "c0c2feb289dc25522dea19ac4d34184c92e546e0289fc95c6cb4603f615feb67",
+      "source": ".local-hotel/build/godot-migration/all-plugin-sources/SetState/com/furnibuilder/setstate/SetStateCommand.java",
+      "source_sha256": "52b153243618dbba3ac037534b83760395d4895614deb1d4e43ac1c9cd026976",
+      "registration_source": ".local-hotel/build/godot-migration/all-plugin-sources/SetState/com/furnibuilder/setstate/SetState.java",
+      "registration_line": 57
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+--- a/source/lexbor/html/tree/insertion_mode/in_body.c
++++ b/source/lexbor/html/tree/insertion_mode/in_body.c
+@@ -1539,7 +1539,8 @@
+ 
+     tree->before_append_attr = lxb_html_tree_adjust_attributes_mathml;
+ 
+-    element = lxb_html_tree_insert_foreign_element(tree, token, LXB_NS_MATH);
++    /* Installed Jsoup treats math/svg as generic HTML elements. */
++    element = lxb_html_tree_insert_foreign_element(tree, token, LXB_NS_HTML);
+     if (element == NULL) {
+         tree->before_append_attr = NULL;
+         tree->status = LXB_STATUS_ERROR_MEMORY_ALLOCATION;
+@@ -1570,7 +1571,7 @@
+ 
+     tree->before_append_attr = lxb_html_tree_adjust_attributes_svg;
+ 
+-    element = lxb_html_tree_insert_foreign_element(tree, token, LXB_NS_SVG);
++    element = lxb_html_tree_insert_foreign_element(tree, token, LXB_NS_HTML);
+     if (element == NULL) {
+         tree->before_append_attr = NULL;
+         tree->status = LXB_STATUS_ERROR_MEMORY_ALLOCATION;
+--- a/source/lexbor/html/tree/insertion_mode/in_select.c
++++ b/source/lexbor/html/tree/insertion_mode/in_select.c
+@@ -291,9 +291,6 @@
+             case LXB_TAG_SELECT:
+                 return lxb_html_tree_insertion_mode_in_select_select_closed(tree,
+                                                                             token);
+-            case LXB_TAG_TEMPLATE:
+-                return lxb_html_tree_insertion_mode_in_select_st_open_closed(tree,
+-                                                                             token);
+             default:
+                 return lxb_html_tree_insertion_mode_in_select_anything_else_closed(tree,
+                                                                                    token);
+@@ -328,7 +325,6 @@
+             return lxb_html_tree_insertion_mode_in_select_ikt(tree, token);
+ 
+         case LXB_TAG_SCRIPT:
+-        case LXB_TAG_TEMPLATE:
+             return lxb_html_tree_insertion_mode_in_select_st_open_closed(tree,
+                                                                          token);
+         case LXB_TAG__END_OF_FILE:
+--- a/source/lexbor/html/tree.c
++++ b/source/lexbor/html/tree.c
+@@ -704,7 +704,14 @@
+         *ret_node = NULL;
+     }
+ 
++    /* Hitty compatibility: installed Jsoup HtmlTreeBuilder.insert(Character)
++     * appends to currentElement even while element foster insertion is active.
++     * Preserve reconstruction's foster flag, changing character placement only.
++     */
++    bool hitty_foster = tree->foster_parenting;
++    tree->foster_parenting = false;
+     pos = lxb_html_tree_appropriate_place_inserting_node(tree, NULL, &ipos);
++    tree->foster_parenting = hitty_foster;
+     if (pos == NULL) {
+         return LXB_STATUS_ERROR;
+     }

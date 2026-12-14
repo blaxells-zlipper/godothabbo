@@ -1,0 +1,327 @@
+{
+  "source_sha256": "8d92a3b6c6400dc59309a4b1092cda09f9a2a97041592ae0164cffd9bb6c700a",
+  "core": [
+    {
+      "type": 0,
+      "name": "NORMAL",
+      "permission": "",
+      "overridable": true,
+      "triggers_talking_furniture": true
+    },
+    {
+      "type": 1,
+      "name": "ALERT",
+      "permission": "",
+      "overridable": true,
+      "triggers_talking_furniture": true
+    },
+    {
+      "type": 2,
+      "name": "BOT",
+      "permission": "",
+      "overridable": true,
+      "triggers_talking_furniture": true
+    },
+    {
+      "type": 3,
+      "name": "RED",
+      "permission": "",
+      "overridable": true,
+      "triggers_talking_furniture": true
+    },
+    {
+      "type": 4,
+      "name": "BLUE",
+      "permission": "",
+      "overridable": true,
+      "triggers_talking_furniture": true
+    },
+    {
+      "type": 5,
+      "name": "YELLOW",
+      "permission": "",
+      "overridable": true,
+      "triggers_talking_furniture": true
+    },
+    {
+      "type": 6,
+      "name": "GREEN",
+      "permission": "",
+      "overridable": true,
+      "triggers_talking_furniture": true
+    },
+    {
+      "type": 7,
+      "name": "BLACK",
+      "permission": "",
+      "overridable": true,
+      "triggers_talking_furniture": true
+    },
+    {
+      "type": 8,
+      "name": "FORTUNE_TELLER",
+      "permission": "",
+      "overridable": false,
+      "triggers_talking_furniture": false
+    },
+    {
+      "type": 9,
+      "name": "ZOMBIE_ARM",
+      "permission": "",
+      "overridable": true,
+      "triggers_talking_furniture": false
+    },
+    {
+      "type": 10,
+      "name": "SKELETON",
+      "permission": "",
+      "overridable": true,
+      "triggers_talking_furniture": false
+    },
+    {
+      "type": 11,
+      "name": "LIGHT_BLUE",
+      "permission": "",
+      "overridable": true,
+      "triggers_talking_furniture": true
+    },
+    {
+      "type": 12,
+      "name": "PINK",
+      "permission": "",
+      "overridable": true,
+      "triggers_talking_furniture": true
+    },
+    {
+      "type": 13,
+      "name": "PURPLE",
+      "permission": "",
+      "overridable": true,
+      "triggers_talking_furniture": true
+    },
+    {
+      "type": 14,
+      "name": "DARK_YELLOW",
+      "permission": "",
+      "overridable": true,
+      "triggers_talking_furniture": true
+    },
+    {
+      "type": 15,
+      "name": "DARK_BLUE",
+      "permission": "",
+      "overridable": true,
+      "triggers_talking_furniture": true
+    },
+    {
+      "type": 16,
+      "name": "HEARTS",
+      "permission": "",
+      "overridable": true,
+      "triggers_talking_furniture": true
+    },
+    {
+      "type": 17,
+      "name": "ROSES",
+      "permission": "",
+      "overridable": true,
+      "triggers_talking_furniture": true
+    },
+    {
+      "type": 18,
+      "name": "UNUSED",
+      "permission": "",
+      "overridable": true,
+      "triggers_talking_furniture": true
+    },
+    {
+      "type": 19,
+      "name": "PIG",
+      "permission": "",
+      "overridable": true,
+      "triggers_talking_furniture": true
+    },
+    {
+      "type": 20,
+      "name": "DOG",
+      "permission": "",
+      "overridable": true,
+      "triggers_talking_furniture": true
+    },
+    {
+      "type": 21,
+      "name": "BLAZE_IT",
+      "permission": "",
+      "overridable": true,
+      "triggers_talking_furniture": true
+    },
+    {
+      "type": 22,
+      "name": "DRAGON",
+      "permission": "",
+      "overridable": true,
+      "triggers_talking_furniture": true
+    },
+    {
+      "type": 23,
+      "name": "STAFF",
+      "permission": "",
+      "overridable": false,
+      "triggers_talking_furniture": true
+    },
+    {
+      "type": 24,
+      "name": "BATS",
+      "permission": "",
+      "overridable": true,
+      "triggers_talking_furniture": false
+    },
+    {
+      "type": 25,
+      "name": "MESSENGER",
+      "permission": "",
+      "overridable": true,
+      "triggers_talking_furniture": false
+    },
+    {
+      "type": 26,
+      "name": "STEAMPUNK",
+      "permission": "",
+      "overridable": true,
+      "triggers_talking_furniture": false
+    },
+    {
+      "type": 27,
+      "name": "THUNDER",
+      "permission": "",
+      "overridable": true,
+      "triggers_talking_furniture": true
+    },
+    {
+      "type": 28,
+      "name": "PARROT",
+      "permission": "",
+      "overridable": false,
+      "triggers_talking_furniture": false
+    },
+    {
+      "type": 29,
+      "name": "PIRATE",
+      "permission": "",
+      "overridable": false,
+      "triggers_talking_furniture": false
+    },
+    {
+      "type": 30,
+      "name": "BOT_GUIDE",
+      "permission": "",
+      "overridable": true,
+      "triggers_talking_furniture": true
+    },
+    {
+      "type": 31,
+      "name": "BOT_RENTABLE",
+      "permission": "",
+      "overridable": true,
+      "triggers_talking_furniture": true
+    },
+    {
+      "type": 32,
+      "name": "SCARY_THING",
+      "permission": "",
+      "overridable": true,
+      "triggers_talking_furniture": false
+    },
+    {
+      "type": 33,
+      "name": "FRANK",
+      "permission": "",
+      "overridable": true,
+      "triggers_talking_furniture": false
+    },
+    {
+      "type": 34,
+      "name": "WIRED",
+      "permission": "",
+      "overridable": false,
+      "triggers_talking_furniture": true
+    },
+    {
+      "type": 35,
+      "name": "GOAT",
+      "permission": "",
+      "overridable": true,
+      "triggers_talking_furniture": false
+    },
+    {
+      "type": 36,
+      "name": "SANTA",
+      "permission": "",
+      "overridable": true,
+      "triggers_talking_furniture": false
+    },
+    {
+      "type": 37,
+      "name": "AMBASSADOR",
+      "permission": "acc_ambassador",
+      "overridable": false,
+      "triggers_talking_furniture": true
+    },
+    {
+      "type": 38,
+      "name": "RADIO",
+      "permission": "",
+      "overridable": true,
+      "triggers_talking_furniture": false
+    },
+    {
+      "type": 39,
+      "name": "UNKNOWN_39",
+      "permission": "",
+      "overridable": true,
+      "triggers_talking_furniture": false
+    },
+    {
+      "type": 40,
+      "name": "UNKNOWN_40",
+      "permission": "",
+      "overridable": true,
+      "triggers_talking_furniture": false
+    },
+    {
+      "type": 41,
+      "name": "UNKNOWN_41",
+      "permission": "",
+      "overridable": true,
+      "triggers_talking_furniture": false
+    },
+    {
+      "type": 42,
+      "name": "UNKNOWN_42",
+      "permission": "",
+      "overridable": true,
+      "triggers_talking_furniture": false
+    },
+    {
+      "type": 43,
+      "name": "UNKNOWN_43",
+      "permission": "",
+      "overridable": true,
+      "triggers_talking_furniture": false
+    },
+    {
+      "type": 44,
+      "name": "UNKNOWN_44",
+      "permission": "",
+      "overridable": true,
+      "triggers_talking_furniture": false
+    },
+    {
+      "type": 45,
+      "name": "UNKNOWN_45",
+      "permission": "",
+      "overridable": true,
+      "triggers_talking_furniture": false
+    }
+  ]
+}

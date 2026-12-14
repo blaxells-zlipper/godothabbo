@@ -1,0 +1,1183 @@
+{
+  "scope": "Original registration metadata only; an implementation must separately register authority and QA.",
+  "definitions": [
+    {
+      "interaction": "wf_trg_walks_on_furni",
+      "class": "WiredTriggerHabboWalkOnFurni",
+      "kind": "trigger",
+      "type": "WALKS_ON_FURNI",
+      "code": 1,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_trg_walks_off_furni",
+      "class": "WiredTriggerHabboWalkOffFurni",
+      "kind": "trigger",
+      "type": "WALKS_OFF_FURNI",
+      "code": 2,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_trg_enter_room",
+      "class": "WiredTriggerHabboEntersRoom",
+      "kind": "trigger",
+      "type": "ENTER_ROOM",
+      "code": 7,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_trg_says_something",
+      "class": "WiredTriggerHabboSaysKeyword",
+      "kind": "trigger",
+      "type": "SAY_SOMETHING",
+      "code": 0,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_trg_periodically",
+      "class": "WiredTriggerRepeater",
+      "kind": "trigger",
+      "type": "PERIODICALLY",
+      "code": 6,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_trg_period_long",
+      "class": "WiredTriggerRepeaterLong",
+      "kind": "trigger",
+      "type": "PERIODICALLY_LONG",
+      "code": 12,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_trg_state_changed",
+      "class": "WiredTriggerFurniStateToggled",
+      "kind": "trigger",
+      "type": "STATE_CHANGED",
+      "code": 4,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_trg_at_given_time",
+      "class": "WiredTriggerAtSetTime",
+      "kind": "trigger",
+      "type": "AT_GIVEN_TIME",
+      "code": 3,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_trg_at_time_long",
+      "class": "WiredTriggerAtTimeLong",
+      "kind": "trigger",
+      "type": "AT_GIVEN_TIME",
+      "code": 3,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_trg_collision",
+      "class": "WiredTriggerCollision",
+      "kind": "trigger",
+      "type": "COLLISION",
+      "code": 11,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_trg_game_starts",
+      "class": "WiredTriggerGameStarts",
+      "kind": "trigger",
+      "type": "GAME_STARTS",
+      "code": 8,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_trg_game_ends",
+      "class": "WiredTriggerGameEnds",
+      "kind": "trigger",
+      "type": "GAME_ENDS",
+      "code": 9,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_trg_bot_reached_stf",
+      "class": "WiredTriggerBotReachedFurni",
+      "kind": "trigger",
+      "type": "WALKS_ON_FURNI",
+      "code": 1,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_trg_bot_reached_avtr",
+      "class": "WiredTriggerBotReachedHabbo",
+      "kind": "trigger",
+      "type": "BOT_REACHED_AVTR",
+      "code": 14,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_trg_score_achieved",
+      "class": "WiredTriggerScoreAchieved",
+      "kind": "trigger",
+      "type": "SCORE_ACHIEVED",
+      "code": 10,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_trg_game_team_win",
+      "class": "WiredTriggerTeamWins",
+      "kind": "trigger",
+      "type": "CUSTOM",
+      "code": 13,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_trg_game_team_lose",
+      "class": "WiredTriggerTeamLoses",
+      "kind": "trigger",
+      "type": "CUSTOM",
+      "code": 13,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_toggle_state",
+      "class": "WiredEffectToggleFurni",
+      "kind": "effect",
+      "type": "TOGGLE_STATE",
+      "code": 0,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_reset_timers",
+      "class": "WiredEffectResetTimers",
+      "kind": "effect",
+      "type": "RESET_TIMERS",
+      "code": 1,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_match_to_sshot",
+      "class": "WiredEffectMatchFurni",
+      "kind": "effect",
+      "type": "MATCH_SSHOT",
+      "code": 3,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_move_rotate",
+      "class": "WiredEffectMoveRotateFurni",
+      "kind": "effect",
+      "type": "MOVE_ROTATE",
+      "code": 4,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_give_score",
+      "class": "WiredEffectGiveScore",
+      "kind": "effect",
+      "type": "SHOW_MESSAGE",
+      "code": 7,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_show_message",
+      "class": "WiredEffectWhisper",
+      "kind": "effect",
+      "type": "SHOW_MESSAGE",
+      "code": 7,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_teleport_to",
+      "class": "WiredEffectTeleport",
+      "kind": "effect",
+      "type": "TELEPORT",
+      "code": 8,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_join_team",
+      "class": "WiredEffectJoinTeam",
+      "kind": "effect",
+      "type": "JOIN_TEAM",
+      "code": 9,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_leave_team",
+      "class": "WiredEffectLeaveTeam",
+      "kind": "effect",
+      "type": "LEAVE_TEAM",
+      "code": 10,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_chase",
+      "class": "WiredEffectMoveFurniTowards",
+      "kind": "effect",
+      "type": "CHASE",
+      "code": 11,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_flee",
+      "class": "WiredEffectMoveFurniAway",
+      "kind": "effect",
+      "type": "FLEE",
+      "code": 12,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_move_to_dir",
+      "class": "WiredEffectChangeFurniDirection",
+      "kind": "effect",
+      "type": "MOVE_DIRECTION",
+      "code": 13,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_give_score_tm",
+      "class": "WiredEffectGiveScoreToTeam",
+      "kind": "effect",
+      "type": "GIVE_SCORE_TEAM",
+      "code": 14,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_toggle_to_rnd",
+      "class": "WiredEffectToggleRandom",
+      "kind": "effect",
+      "type": "TOGGLE_RANDOM",
+      "code": 15,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_move_furni_to",
+      "class": "WiredEffectMoveFurniTo",
+      "kind": "effect",
+      "type": "MOVE_FURNI_TO",
+      "code": 16,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_give_reward",
+      "class": "WiredEffectGiveReward",
+      "kind": "effect",
+      "type": "GIVE_REWARD",
+      "code": 17,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_call_stacks",
+      "class": "WiredEffectTriggerStacks",
+      "kind": "effect",
+      "type": "CALL_STACKS",
+      "code": 18,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_kick_user",
+      "class": "WiredEffectKickHabbo",
+      "kind": "effect",
+      "type": "KICK_USER",
+      "code": 19,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_mute_triggerer",
+      "class": "WiredEffectMuteHabbo",
+      "kind": "effect",
+      "type": "MUTE_TRIGGER",
+      "code": 20,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_bot_teleport",
+      "class": "WiredEffectBotTeleport",
+      "kind": "effect",
+      "type": "BOT_TELEPORT",
+      "code": 21,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_bot_move",
+      "class": "WiredEffectBotWalkToFurni",
+      "kind": "effect",
+      "type": "BOT_MOVE",
+      "code": 22,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_bot_talk",
+      "class": "WiredEffectBotTalk",
+      "kind": "effect",
+      "type": "BOT_TALK",
+      "code": 23,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_bot_give_handitem",
+      "class": "WiredEffectBotGiveHandItem",
+      "kind": "effect",
+      "type": "BOT_GIVE_HANDITEM",
+      "code": 24,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_bot_follow_avatar",
+      "class": "WiredEffectBotFollowHabbo",
+      "kind": "effect",
+      "type": "BOT_FOLLOW_AVATAR",
+      "code": 25,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_bot_clothes",
+      "class": "WiredEffectBotClothes",
+      "kind": "effect",
+      "type": "BOT_CLOTHES",
+      "code": 26,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_bot_talk_to_avatar",
+      "class": "WiredEffectBotTalkToHabbo",
+      "kind": "effect",
+      "type": "BOT_TALK_TO_AVATAR",
+      "code": 27,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_give_respect",
+      "class": "WiredEffectGiveRespect",
+      "kind": "effect",
+      "type": "SHOW_MESSAGE",
+      "code": 7,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_alert",
+      "class": "WiredEffectAlert",
+      "kind": "effect",
+      "type": "SHOW_MESSAGE",
+      "code": 7,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_give_handitem",
+      "class": "WiredEffectGiveHandItem",
+      "kind": "effect",
+      "type": "SHOW_MESSAGE",
+      "code": 7,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_give_effect",
+      "class": "WiredEffectGiveEffect",
+      "kind": "effect",
+      "type": "SHOW_MESSAGE",
+      "code": 7,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_cnd_has_furni_on",
+      "class": "WiredConditionFurniHaveFurni",
+      "kind": "condition",
+      "type": "FURNI_HAS_FURNI",
+      "code": 7,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_cnd_furnis_hv_avtrs",
+      "class": "WiredConditionFurniHaveHabbo",
+      "kind": "condition",
+      "type": "FURNI_HAVE_HABBO",
+      "code": 1,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_cnd_stuff_is",
+      "class": "WiredConditionFurniTypeMatch",
+      "kind": "condition",
+      "type": "STUFF_IS",
+      "code": 8,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_cnd_actor_in_group",
+      "class": "WiredConditionGroupMember",
+      "kind": "condition",
+      "type": "ACTOR_IN_GROUP",
+      "code": 10,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_cnd_user_count_in",
+      "class": "WiredConditionHabboCount",
+      "kind": "condition",
+      "type": "USER_COUNT",
+      "code": 5,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_cnd_wearing_effect",
+      "class": "WiredConditionHabboHasEffect",
+      "kind": "condition",
+      "type": "ACTOR_WEARS_EFFECT",
+      "code": 12,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_cnd_wearing_badge",
+      "class": "WiredConditionHabboWearsBadge",
+      "kind": "condition",
+      "type": "ACTOR_WEARS_BADGE",
+      "code": 11,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_cnd_time_less_than",
+      "class": "WiredConditionLessTimeElapsed",
+      "kind": "condition",
+      "type": "TIME_LESS_THAN",
+      "code": 4,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_cnd_match_snapshot",
+      "class": "WiredConditionMatchStatePosition",
+      "kind": "condition",
+      "type": "MATCH_SSHOT",
+      "code": 0,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_cnd_time_more_than",
+      "class": "WiredConditionMoreTimeElapsed",
+      "kind": "condition",
+      "type": "TIME_MORE_THAN",
+      "code": 3,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_cnd_not_furni_on",
+      "class": "WiredConditionNotFurniHaveFurni",
+      "kind": "condition",
+      "type": "NOT_FURNI_HAVE_FURNI",
+      "code": 18,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_cnd_not_hv_avtrs",
+      "class": "WiredConditionNotFurniHaveHabbo",
+      "kind": "condition",
+      "type": "NOT_FURNI_HAVE_HABBO",
+      "code": 14,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_cnd_not_stuff_is",
+      "class": "WiredConditionNotFurniTypeMatch",
+      "kind": "condition",
+      "type": "NOT_STUFF_IS",
+      "code": 19,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_cnd_not_user_count",
+      "class": "WiredConditionNotHabboCount",
+      "kind": "condition",
+      "type": "NOT_USER_COUNT",
+      "code": 16,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_cnd_not_wearing_fx",
+      "class": "WiredConditionNotHabboHasEffect",
+      "kind": "condition",
+      "type": "NOT_ACTOR_WEARS_EFFECT",
+      "code": 23,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_cnd_not_wearing_b",
+      "class": "WiredConditionNotHabboWearsBadge",
+      "kind": "condition",
+      "type": "NOT_ACTOR_WEARS_BADGE",
+      "code": 22,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_cnd_not_in_group",
+      "class": "WiredConditionNotInGroup",
+      "kind": "condition",
+      "type": "NOT_ACTOR_IN_GROUP",
+      "code": 21,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_cnd_not_in_team",
+      "class": "WiredConditionNotInTeam",
+      "kind": "condition",
+      "type": "NOT_ACTOR_IN_TEAM",
+      "code": 17,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_cnd_not_match_snap",
+      "class": "WiredConditionNotMatchStatePosition",
+      "kind": "condition",
+      "type": "NOT_MATCH_SSHOT",
+      "code": 13,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_cnd_not_trggrer_on",
+      "class": "WiredConditionNotTriggerOnFurni",
+      "kind": "condition",
+      "type": "NOT_ACTOR_ON_FURNI",
+      "code": 15,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_cnd_actor_in_team",
+      "class": "WiredConditionTeamMember",
+      "kind": "condition",
+      "type": "ACTOR_IN_TEAM",
+      "code": 6,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_cnd_trggrer_on_frn",
+      "class": "WiredConditionTriggerOnFurni",
+      "kind": "condition",
+      "type": "TRIGGER_ON_FURNI",
+      "code": 2,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_cnd_has_handitem",
+      "class": "WiredConditionHabboHasHandItem",
+      "kind": "condition",
+      "type": "ACTOR_HAS_HANDITEM",
+      "code": 25,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_cnd_date_rng_active",
+      "class": "WiredConditionDateRangeActive",
+      "kind": "condition",
+      "type": "DATE_RANGE",
+      "code": 24,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_xtra_random",
+      "class": "WiredExtraRandom",
+      "kind": "extra",
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_xtra_unseen",
+      "class": "WiredExtraUnseen",
+      "kind": "extra",
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_blob",
+      "class": "WiredBlob",
+      "kind": "effect",
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_xtra_or_eval",
+      "class": "WiredExtraOrEval",
+      "kind": "extra",
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_highscore",
+      "class": "InteractionWiredHighscore",
+      "kind": "effect",
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_custom_addhighscore",
+      "class": "WiredEffectAddHighscore",
+      "kind": "effect",
+      "type": "GIVE_SCORE",
+      "code": 6,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_close_dice",
+      "class": "WiredEffectCloseDice",
+      "kind": "effect",
+      "type": "TOGGLE_STATE",
+      "code": 0,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_dont_chase",
+      "class": "WiredEffectDontMoveFurniTowards",
+      "kind": "effect",
+      "type": "CHASE",
+      "code": 11,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_dont_chase_top",
+      "class": "WiredEffectTopDontMoveFurniTowards",
+      "kind": "effect",
+      "type": "CHASE",
+      "code": 11,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_teleport_red",
+      "class": "WiredEffectTeleportRed",
+      "kind": "effect",
+      "type": "TELEPORT",
+      "code": 8,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_teleport_blue",
+      "class": "WiredEffectTeleportBlue",
+      "kind": "effect",
+      "type": "TELEPORT",
+      "code": 8,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_teleport_green",
+      "class": "WiredEffectTeleportGreen",
+      "kind": "effect",
+      "type": "TELEPORT",
+      "code": 8,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_teleport_yellow",
+      "class": "WiredEffectTeleportYellow",
+      "kind": "effect",
+      "type": "TELEPORT",
+      "code": 8,
+      "operator": "AND"
+    },
+    {
+      "interaction": "customfootball",
+      "class": "InteractionCustomFootball",
+      "kind": "effect",
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_cnd_not_battlebz",
+      "class": "WiredConditionBattleBanzaiGameActive",
+      "kind": "condition",
+      "type": "ACTOR_IN_GROUP",
+      "code": 10,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_cnd_motto_contains",
+      "class": "WiredConditionMottoContains",
+      "kind": "condition",
+      "type": "ACTOR_WEARS_BADGE",
+      "code": 11,
+      "operator": "OR"
+    },
+    {
+      "interaction": "wf_cnd_not_battlebanzai",
+      "class": "WiredConditionNotBattleBanzaiGameActive",
+      "kind": "condition",
+      "type": "NOT_ACTOR_IN_GROUP",
+      "code": 21,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_cnd_freeze",
+      "class": "WiredConditionFreezeGameActive",
+      "kind": "condition",
+      "type": "ACTOR_IN_GROUP",
+      "code": 10,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_cnd_not_freeze",
+      "class": "WiredConditionNotFreezeGameActive",
+      "kind": "condition",
+      "type": "NOT_ACTOR_IN_GROUP",
+      "code": 21,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_cnd_habbo_has_rank",
+      "class": "WiredConditionHabboHasRank",
+      "kind": "condition",
+      "type": "ACTOR_WEARS_BADGE",
+      "code": 11,
+      "operator": "OR"
+    },
+    {
+      "interaction": "wf_cnd_habbo_not_rank",
+      "class": "WiredConditionHabboNotRank",
+      "kind": "condition",
+      "type": "ACTOR_WEARS_BADGE",
+      "code": 11,
+      "operator": "OR"
+    },
+    {
+      "interaction": "wf_cnd_not_habbo_has_diamonds",
+      "class": "WiredConditionNotHabboHasDiamonds",
+      "kind": "condition",
+      "type": "NOT_ACTOR_WEARS_EFFECT",
+      "code": 23,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_cnd_not_habbo_has_credits",
+      "class": "WiredConditionNotHabboHasCredits",
+      "kind": "condition",
+      "type": "NOT_ACTOR_WEARS_EFFECT",
+      "code": 23,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_cnd_not_habbo_has_duckets",
+      "class": "WiredConditionNotHabboHasDuckets",
+      "kind": "condition",
+      "type": "NOT_ACTOR_WEARS_EFFECT",
+      "code": 23,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_cnd_habbo_owns_badge",
+      "class": "WiredConditionHabboOwnsBadge",
+      "kind": "condition",
+      "type": "ACTOR_WEARS_BADGE",
+      "code": 11,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_cnd_not_habbo_owns_badge",
+      "class": "WiredConditionNotHabboOwnsBadge",
+      "kind": "condition",
+      "type": "NOT_ACTOR_WEARS_BADGE",
+      "code": 22,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_cnd_habbo_is_dancing",
+      "class": "WiredConditionHabboIsDancing",
+      "kind": "condition",
+      "type": "ACTOR_IN_GROUP",
+      "code": 10,
+      "operator": "OR"
+    },
+    {
+      "interaction": "wf_cnd_not_habbo_is_dancing",
+      "class": "WiredConditionNotHabboIsDancing",
+      "kind": "condition",
+      "type": "ACTOR_IN_GROUP",
+      "code": 10,
+      "operator": "OR"
+    },
+    {
+      "interaction": "wf_cnd_habbo_not_owns_furni",
+      "class": "WiredConditionHabboNotOwnsFurni",
+      "kind": "condition",
+      "type": "ACTOR_WEARS_BADGE",
+      "code": 11,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_cnd_habbo_owns_furni",
+      "class": "WiredConditionHabboOwnsFurni",
+      "kind": "condition",
+      "type": "ACTOR_WEARS_BADGE",
+      "code": 11,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_give_diamonds",
+      "class": "WiredEffectGiveDiamonds",
+      "kind": "effect",
+      "type": "SHOW_MESSAGE",
+      "code": 7,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_give_credits",
+      "class": "WiredEffectGiveCredits",
+      "kind": "effect",
+      "type": "SHOW_MESSAGE",
+      "code": 7,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_give_duckets",
+      "class": "WiredEffectGiveDuckets",
+      "kind": "effect",
+      "type": "SHOW_MESSAGE",
+      "code": 7,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_give_badge",
+      "class": "WiredEffectGiveBadge",
+      "kind": "effect",
+      "type": "SHOW_MESSAGE",
+      "code": 7,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_remove_badge",
+      "class": "WiredEffectRemoveBadge",
+      "kind": "effect",
+      "type": "SHOW_MESSAGE",
+      "code": 7,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_roller_speed",
+      "class": "WiredEffectRollerSpeed",
+      "kind": "effect",
+      "type": "SHOW_MESSAGE",
+      "code": 7,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_open_habbo_pages",
+      "class": "WiredEffectOpenHabboPages",
+      "kind": "effect",
+      "type": "SHOW_MESSAGE",
+      "code": 7,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_give_achievement",
+      "class": "WiredEffectGiveAchievement",
+      "kind": "effect",
+      "type": "SHOW_MESSAGE",
+      "code": 7,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_forward_user",
+      "class": "WiredEffectForwardToRoom",
+      "kind": "effect",
+      "type": "SHOW_MESSAGE",
+      "code": 7,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_remove_furni_inventory",
+      "class": "WiredEffectRemoveInventoryFurni",
+      "kind": "effect",
+      "type": "SHOW_MESSAGE",
+      "code": 7,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_send_bubble",
+      "class": "WiredEffectShowBubbleAlert",
+      "kind": "effect",
+      "type": "SHOW_MESSAGE",
+      "code": 7,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_freeze_habbo",
+      "class": "WiredEffectFreezeHabbo",
+      "kind": "effect",
+      "type": "SHOW_MESSAGE",
+      "code": 7,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_unfreeze_habbo",
+      "class": "WiredEffectUnFreezeHabbo",
+      "kind": "effect",
+      "type": "SHOW_MESSAGE",
+      "code": 7,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_toggle_moodlight",
+      "class": "WiredEffectToggleMoodlight",
+      "kind": "effect",
+      "type": "SHOW_MESSAGE",
+      "code": 7,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_raise_furni",
+      "class": "WiredEffectRaiseFurni",
+      "kind": "effect",
+      "type": "TELEPORT",
+      "code": 8,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_lower_furni",
+      "class": "WiredEffectLowerFurni",
+      "kind": "effect",
+      "type": "TELEPORT",
+      "code": 8,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_trg_says_command",
+      "class": "WiredTriggerHabboSaysCommand",
+      "kind": "trigger",
+      "type": "SAY_COMMAND",
+      "code": 0,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_trg_idles",
+      "class": "WiredTriggerHabboIdle",
+      "kind": "trigger",
+      "type": "IDLES",
+      "code": 11,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_trg_unidles",
+      "class": "WiredTriggerHabboUnidle",
+      "kind": "trigger",
+      "type": "UNIDLES",
+      "code": 11,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_trg_starts_dancing",
+      "class": "WiredTriggerHabboStartsDancing",
+      "kind": "trigger",
+      "type": "STARTS_DANCING",
+      "code": 11,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_trg_stops_dancing",
+      "class": "WiredTriggerHabboStopsDancing",
+      "kind": "trigger",
+      "type": "STOPS_DANCING",
+      "code": 11,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_trg_plus_walks_on_furni",
+      "class": "PlusWiredTriggerWalksOnFurni",
+      "kind": "trigger",
+      "type": "WALKS_ON_FURNI",
+      "code": 1,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_plus_match_furni_state",
+      "class": "PlusWiredEffectMatchFurniStatePosition",
+      "kind": "effect",
+      "type": "MATCH_SSHOT",
+      "code": 3,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_trg_double_click_furni",
+      "class": "WiredTriggerDoubleClickFurni",
+      "kind": "trigger",
+      "type": "CUSTOM",
+      "code": 13,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_give_enable",
+      "class": "WiredEffectGiveEnable",
+      "kind": "effect",
+      "type": "SHOW_MESSAGE",
+      "code": 7,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_end_game",
+      "class": "WiredEffectEndGame",
+      "kind": "effect",
+      "type": "LEAVE_TEAM",
+      "code": 10,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_execute_stack_custom",
+      "class": "WiredEffectExecuteStackCustom",
+      "kind": "effect",
+      "type": "CALL_STACKS",
+      "code": 18,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_make_fast_walk",
+      "class": "WiredEffectMakeFastWalk",
+      "kind": "effect",
+      "type": "SHOW_MESSAGE",
+      "code": 7,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_give_score_pp",
+      "class": "WiredEffectGiveScore",
+      "kind": "effect",
+      "type": "SHOW_MESSAGE",
+      "code": 7,
+      "operator": "AND"
+    },
+    {
+      "interaction": "slots_machine",
+      "class": "InteractionSlotMachine",
+      "kind": "effect",
+      "operator": "AND"
+    },
+    {
+      "interaction": "yt_jukebox",
+      "class": "InteractionYoutubeJukebox",
+      "kind": "effect",
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_give_experience",
+      "class": "WiredEffectGiveExperience",
+      "kind": "effect",
+      "type": "SHOW_MESSAGE",
+      "code": 7,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_move_furni_xyz",
+      "class": "WiredEffectMoveFurniXYZ",
+      "kind": "effect",
+      "type": "TOGGLE_STATE",
+      "code": 0,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_make_pet",
+      "class": "WiredEffectMakePet",
+      "kind": "effect",
+      "type": "SHOW_MESSAGE",
+      "code": 7,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_make_dance",
+      "class": "WiredEffectMakeDance",
+      "kind": "effect",
+      "type": "SHOW_MESSAGE",
+      "code": 7,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_cnd_not_date_rng_active",
+      "class": "WiredConditionNotDateRangeActive",
+      "kind": "condition",
+      "type": "DATE_RANGE",
+      "code": 24,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_reset_highscores",
+      "class": "WiredEffectResetHighscores",
+      "kind": "effect",
+      "type": "SHOW_MESSAGE",
+      "code": 7,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_roll_dice",
+      "class": "WiredEffectRollDice",
+      "kind": "effect",
+      "type": "TOGGLE_STATE",
+      "code": 0,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_show_message_room",
+      "class": "WiredEffectShowMessage",
+      "kind": "effect",
+      "type": "SHOW_MESSAGE",
+      "code": 7,
+      "operator": "AND"
+    },
+    {
+      "interaction": "credits_slotmachine",
+      "class": "CreditsSlotMachine",
+      "kind": "effect",
+      "operator": "AND"
+    },
+    {
+      "interaction": "diamonds_slotmachine",
+      "class": "DiamondsSlotMachine",
+      "kind": "effect",
+      "operator": "AND"
+    },
+    {
+      "interaction": "duckets_slotmachine",
+      "class": "DucketsSlotMachine",
+      "kind": "effect",
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_stop_counter",
+      "class": "WiredEffectStopCounter",
+      "kind": "effect",
+      "type": "TOGGLE_STATE",
+      "code": 0,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_tp_furni_to_habbo",
+      "class": "WiredEffectTeleportFurniToHabbo",
+      "kind": "effect",
+      "type": "TOGGLE_STATE",
+      "code": 0,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_toggle_state_random",
+      "class": "WiredEffectToggleFurniRandom",
+      "kind": "effect",
+      "type": "TOGGLE_STATE",
+      "code": 0,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_trg_user_exits_room",
+      "class": "WiredTriggerUserExitsRoom",
+      "kind": "trigger",
+      "type": "CUSTOM",
+      "code": 13,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_rotate_user",
+      "class": "WiredEffectRotateUser",
+      "kind": "effect",
+      "type": "SHOW_MESSAGE",
+      "code": 7,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_walk_to_furni",
+      "class": "WiredEffectWalkToFurni",
+      "kind": "effect",
+      "type": "TELEPORT",
+      "code": 8,
+      "operator": "AND"
+    },
+    {
+      "interaction": "wf_act_match_to_sshot_height",
+      "class": "WiredEffectMatchFurniAndHeightWired",
+      "kind": "effect",
+      "type": "MATCH_SSHOT",
+      "code": 3,
+      "operator": "AND"
+    }
+  ]
+}

@@ -1,0 +1,1240 @@
+{
+  "original_jar_sha256": "e5a329a1509dbef290d4d305921b778d1c3ff8ad3797cdebfff7d4d9702ee2ab",
+  "commands": [
+    {
+      "class": "AboutCommand",
+      "permission": null,
+      "aliases": [
+        "about",
+        "info",
+        "online",
+        "server"
+      ],
+      "source_sha256": "ff413f6fe4efbec43afad96a8d217dd0855fa0b2e83316add9f38b0ca75ff28f"
+    },
+    {
+      "class": "AlertCommand",
+      "permission": "cmd_alert",
+      "aliases": [
+        "alert",
+        "warning"
+      ],
+      "source_sha256": "444ff57fa7c4cdfcaa65bdebb97eee7bad1b52f64c083aae3a26cfbba85d22aa",
+      "alias_text_key": "commands.keys.cmd_alert"
+    },
+    {
+      "class": "AllowTradingCommand",
+      "permission": "cmd_allow_trading",
+      "aliases": [
+        "tradelock",
+        "blocktrading",
+        "disabletrade"
+      ],
+      "source_sha256": "86e6b34334cc17db811398de0db08a25630bfdb709a915063a90417a480582f0",
+      "alias_text_key": "commands.keys.cmd_allow_trading"
+    },
+    {
+      "class": "ArcturusCommand",
+      "permission": null,
+      "aliases": [
+        "arcturus",
+        "emulator"
+      ],
+      "source_sha256": "6ad7380a210f4e2b5429549a1ba31a6c3d17657956a3eec13ce3f4b98b894691"
+    },
+    {
+      "class": "BadgeCommand",
+      "permission": "cmd_badge",
+      "aliases": [
+        "badge",
+        "givebadge"
+      ],
+      "source_sha256": "6a7b71dfba0ce6b0b32a189e34c1f2a3606e74ca0718c29afd692209980bb202",
+      "alias_text_key": "commands.keys.cmd_badge"
+    },
+    {
+      "class": "BanCommand",
+      "permission": "cmd_ban",
+      "aliases": [
+        "ban"
+      ],
+      "source_sha256": "eab9c4d14a11d81373affd9b40e863c9c839d2d850f0865bc36aad645c5a62fb",
+      "alias_text_key": "commands.keys.cmd_ban"
+    },
+    {
+      "class": "BlockAlertCommand",
+      "permission": "cmd_blockalert",
+      "aliases": [
+        "blockalerts",
+        "blockalert",
+        "ignorealerts",
+        "ignore_alerts"
+      ],
+      "source_sha256": "40e8bd35e1fe6f0655bbab67ac8d1252d0e8d5ba50def1b27762100a69b355b8",
+      "alias_text_key": "commands.keys.cmd_blockalert"
+    },
+    {
+      "class": "BotsCommand",
+      "permission": "cmd_bots",
+      "aliases": [
+        "bots"
+      ],
+      "source_sha256": "5626527fcb8c77d196b63c83817e48c5ca180ae9048c7055735da7ed84cfd8c3",
+      "alias_text_key": "commands.keys.cmd_bots"
+    },
+    {
+      "class": "CalendarCommand",
+      "permission": "cmd_calendar",
+      "aliases": [
+        "calendar"
+      ],
+      "source_sha256": "0e98f0dfe48324d0f9d281021b65492701a894568ac0563d3ce2886c372dcac7",
+      "alias_text_key": "commands.keys.cmd_calendar"
+    },
+    {
+      "class": "ChangeNameCommand",
+      "permission": "cmd_changename",
+      "aliases": [
+        "changename",
+        "flagme",
+        "change_name",
+        "namechange"
+      ],
+      "source_sha256": "4d8cffc9f29ff163fc436aaa6a7121dcbcbad30c324dfa33bf1dcfa847df00b5",
+      "alias_text_key": "commands.keys.cmd_changename"
+    },
+    {
+      "class": "ChatTypeCommand",
+      "permission": "cmd_chatcolor",
+      "aliases": [
+        "chat",
+        "chatcolor"
+      ],
+      "source_sha256": "a561cf7d5617fd5238542d0e86626cddb87fd455525b9b6cfc14a4b1cc78b934",
+      "alias_text_key": "commands.keys.cmd_chatcolor"
+    },
+    {
+      "class": "CommandsCommand",
+      "permission": "cmd_commands",
+      "aliases": [
+        "commands",
+        "cmds"
+      ],
+      "source_sha256": "6c696cd81a3ebb6be9a637ae85e8072ac46910e44dff1b7c2bda876c7e7a6f95",
+      "alias_text_key": "commands.keys.cmd_commands"
+    },
+    {
+      "class": "ConnectCameraCommand",
+      "permission": "cmd_connect_camera",
+      "aliases": [
+        "connectcamera",
+        "connect_camera",
+        "cameraconnect"
+      ],
+      "source_sha256": "ac3238a195a0cc0f3415eacb0d426ae1e7e6078102d0b14792031610a7006f20",
+      "alias_text_key": "commands.keys.cmd_connect_camera"
+    },
+    {
+      "class": "ControlCommand",
+      "permission": "cmd_control",
+      "aliases": [
+        "control"
+      ],
+      "source_sha256": "1661a12e74b7c3a1b526245d66c009dcd9f4fcff8b7831d0226b289e497f71c5",
+      "alias_text_key": "commands.keys.cmd_control"
+    },
+    {
+      "class": "CoordsCommand",
+      "permission": "cmd_coords",
+      "aliases": [
+        "coords",
+        "cordinates",
+        "coordinates",
+        "position"
+      ],
+      "source_sha256": "220a9d5ba3f671e717da670874210f010fab0e21cb9f9af53ab72fb141e5434e",
+      "alias_text_key": "commands.keys.cmd_coords"
+    },
+    {
+      "class": "CreditsCommand",
+      "permission": "cmd_credits",
+      "aliases": [
+        "credits",
+        "coins"
+      ],
+      "source_sha256": "53c5dbf6b26221743f806a4eafd486df0d654255df16b187b745a535e67a18c5",
+      "alias_text_key": "commands.keys.cmd_credits"
+    },
+    {
+      "class": "DiagonalCommand",
+      "permission": "cmd_diagonal",
+      "aliases": [
+        "diagonal",
+        "disablediagonal",
+        "diagonally"
+      ],
+      "source_sha256": "5226bfcec67c3bd566a4d1ea83b89cbff55c25657fea34c6929bc9877e2d0e1d",
+      "alias_text_key": "commands.keys.cmd_diagonal"
+    },
+    {
+      "class": "DisconnectCommand",
+      "permission": "cmd_disconnect",
+      "aliases": [
+        "dc",
+        "disconnect",
+        "kill"
+      ],
+      "source_sha256": "297eb31c8496e0f652faf2c5f2fc3f0b81e669b63de8f2b77f9a003b5d782ce0",
+      "alias_text_key": "commands.keys.cmd_disconnect"
+    },
+    {
+      "class": "EjectAllCommand",
+      "permission": "cmd_ejectall",
+      "aliases": [
+        "ejectall",
+        "ejectfurni"
+      ],
+      "source_sha256": "15b6f14415f7509bf67772651c5d9f2a663d4d42b254be6be2920be8393c67d4",
+      "alias_text_key": "commands.keys.cmd_ejectall"
+    },
+    {
+      "class": "EmptyInventoryCommand",
+      "permission": "cmd_empty",
+      "aliases": [
+        "empty"
+      ],
+      "source_sha256": "2587f5139adba177c9c4e26ad1be325d3f9891584949327fc2897f75bbec7d2b",
+      "alias_text_key": "commands.keys.cmd_empty"
+    },
+    {
+      "class": "EmptyBotsInventoryCommand",
+      "permission": "cmd_empty_bots",
+      "aliases": [
+        "emptybots",
+        "empty_bots",
+        "deletebots"
+      ],
+      "source_sha256": "a08140b574ac54c808501faceadbb3213da6db5791e7c4c7cdaca05c1cf93692",
+      "alias_text_key": "commands.keys.cmd_empty_bots"
+    },
+    {
+      "class": "EmptyPetsInventoryCommand",
+      "permission": "cmd_empty_pets",
+      "aliases": [
+        "emptypets",
+        "empty_pets",
+        "deletepets"
+      ],
+      "source_sha256": "ee3744b3f549c2441801eac58d1ac7c81bf6dad2e4d5323d9eb58b77e3cd87fe",
+      "alias_text_key": "commands.keys.cmd_empty_pets"
+    },
+    {
+      "class": "EnableCommand",
+      "permission": "cmd_enable",
+      "aliases": [
+        "enable",
+        "effect"
+      ],
+      "source_sha256": "e8ace1df3f3ec3ec85d22774b9d43ff5b995db13ef7f2df7bd876fef5f168aba",
+      "alias_text_key": "commands.keys.cmd_enable"
+    },
+    {
+      "class": "EventCommand",
+      "permission": "cmd_event",
+      "aliases": [
+        "event",
+        "roomevent"
+      ],
+      "source_sha256": "15c99321ba2aa93f63d96517503b45f4b59753771002d866053c463672c9a685",
+      "alias_text_key": "commands.keys.cmd_event"
+    },
+    {
+      "class": "FacelessCommand",
+      "permission": "cmd_faceless",
+      "aliases": [
+        "faceless",
+        "face"
+      ],
+      "source_sha256": "e501f27e267cd80e3016d93196fb100413dd5dd1f9a084be6b3f3c78b64532a3",
+      "alias_text_key": "commands.keys.cmd_faceless"
+    },
+    {
+      "class": "FastwalkCommand",
+      "permission": "cmd_fastwalk",
+      "aliases": [
+        "fastwalk",
+        "supersonic"
+      ],
+      "source_sha256": "e74aec0f1d3940f3b95be368374a537d900a32857ca1c60189143d7442f22e53",
+      "alias_text_key": "commands.keys.cmd_fastwalk"
+    },
+    {
+      "class": "FilterWordCommand",
+      "permission": "cmd_filterword",
+      "aliases": [
+        "filter",
+        "banword",
+        "filterword"
+      ],
+      "source_sha256": "d6c730e9543105f8f332af84602dea1394e9071fa87b606145ee64cb406bda94",
+      "alias_text_key": "commands.keys.cmd_filterword"
+    },
+    {
+      "class": "FreezeBotsCommand",
+      "permission": "cmd_freeze_bots",
+      "aliases": [
+        "freeze_bot",
+        "freezebot",
+        "freezebots",
+        "freeze_bots"
+      ],
+      "source_sha256": "5a22d92c7093e8af1abf17e997df60a1e639756482e936f01ac8742c496f4f04",
+      "alias_text_key": "commands.keys.cmd_freeze_bots"
+    },
+    {
+      "class": "FreezeCommand",
+      "permission": "cmd_freeze",
+      "aliases": [
+        "freeze"
+      ],
+      "source_sha256": "4b3610147f86f452984d8ae76054ae95f2f4584f8f17d7e88948792b1be71479",
+      "alias_text_key": "commands.keys.cmd_freeze"
+    },
+    {
+      "class": "GiftCommand",
+      "permission": "cmd_gift",
+      "aliases": [
+        "gift"
+      ],
+      "source_sha256": "2f050968243861e18bb644b3cbd6723f557a5d70d85ac8e9ddf64503e9aa0e71",
+      "alias_text_key": "commands.keys.cmd_gift"
+    },
+    {
+      "class": "GiveRankCommand",
+      "permission": "cmd_give_rank",
+      "aliases": [
+        "giverank",
+        "setrank",
+        "give_rank",
+        "set_rank"
+      ],
+      "source_sha256": "9701c526793a2ec84edf78ee8ae721e2effa2f683b7e5235bacc5acabc41ddc0",
+      "alias_text_key": "commands.keys.cmd_give_rank"
+    },
+    {
+      "class": "HabnamCommand",
+      "permission": null,
+      "aliases": [
+        "habnam",
+        "gangnam"
+      ],
+      "source_sha256": "1b2f0b3488eac1bfbe3d56ea3c8ec257b84e013a1c2554573d458ef2ae8585f4"
+    },
+    {
+      "class": "HandItemCommand",
+      "permission": "cmd_hand_item",
+      "aliases": [
+        "handitem",
+        "item",
+        "hand"
+      ],
+      "source_sha256": "d28d16ce7f7080d90988a24e0b9adefa8ece14428f841cba20f770c2b3ed33c5",
+      "alias_text_key": "commands.keys.cmd_hand_item"
+    },
+    {
+      "class": "HappyHourCommand",
+      "permission": "cmd_happyhour",
+      "aliases": [
+        "happyhour",
+        "happy_hour"
+      ],
+      "source_sha256": "6bec8822dc82951e96cd6b17c9e820ab0af357c4c13e8e6114e61b407756ebf5",
+      "alias_text_key": "commands.keys.cmd_happyhour"
+    },
+    {
+      "class": "HideWiredCommand",
+      "permission": "cmd_hidewired",
+      "aliases": [
+        "hidewired",
+        "hidemywired",
+        "wiredbegone"
+      ],
+      "source_sha256": "b9e812a16fa07d672ed47bdfb912f4f50fe6bf8bd150806bf700607805ba401c",
+      "alias_text_key": "commands.keys.cmd_hidewired"
+    },
+    {
+      "class": "HotelAlertCommand",
+      "permission": "cmd_ha",
+      "aliases": [
+        "hotelalert",
+        "ha"
+      ],
+      "source_sha256": "15c45715a5c21b999a5997b5825317490ae21c59151abeccd0442c0b03be1ea3",
+      "alias_text_key": "commands.keys.cmd_ha"
+    },
+    {
+      "class": "HotelAlertLinkCommand",
+      "permission": "cmd_hal",
+      "aliases": [
+        "hal",
+        "halink"
+      ],
+      "source_sha256": "d90d9bb9df90cb857d9d242cc81066e86cfa3f385cc37eb8ec94159f710c0ac4",
+      "alias_text_key": "commands.keys.cmd_hal"
+    },
+    {
+      "class": "InvisibleCommand",
+      "permission": "cmd_invisible",
+      "aliases": [
+        "invisible",
+        "hideme"
+      ],
+      "source_sha256": "846d4b0b1d1c12e100b9b33c2b1a551ed3544c2c3908d9fab9e05c7a4f7acc3d",
+      "alias_text_key": "commands.keys.cmd_invisible"
+    },
+    {
+      "class": "IPBanCommand",
+      "permission": "cmd_ip_ban",
+      "aliases": [
+        "ipban",
+        "banip",
+        "ip_ban",
+        "ban_ip"
+      ],
+      "source_sha256": "fb01386f75cb911c8db718dff9f265c48e434314e3457400364cd11021418b80",
+      "alias_text_key": "commands.keys.cmd_ip_ban"
+    },
+    {
+      "class": "LayCommand",
+      "permission": null,
+      "aliases": [
+        "lay"
+      ],
+      "source_sha256": "108dbb10d14f984e6a7014495631d97c4e8beece3a93f085c79b65e7cf660d7a",
+      "alias_text_key": "commands.keys.cmd_lay"
+    },
+    {
+      "class": "MachineBanCommand",
+      "permission": "cmd_machine_ban",
+      "aliases": [
+        "machineban",
+        "banmachine",
+        "banmac",
+        "macban"
+      ],
+      "source_sha256": "8a9fc0bbbe13634b2d484681bbf118d5ce03ea261fe960f511a4386a20b9d296",
+      "alias_text_key": "commands.keys.cmd_machine_ban"
+    },
+    {
+      "class": "MassBadgeCommand",
+      "permission": "cmd_massbadge",
+      "aliases": [
+        "massbadge",
+        "hotelbadge"
+      ],
+      "source_sha256": "b91d4adfbe0bcb1a72bc03ac12dd5bfec5d8f8be172eb16d378d913ee5ea6e34",
+      "alias_text_key": "commands.keys.cmd_massbadge"
+    },
+    {
+      "class": "RoomBadgeCommand",
+      "permission": "cmd_roombadge",
+      "aliases": [
+        "roombadge"
+      ],
+      "source_sha256": "d203c5f4a5785b0c5fbf11f7d67345c7541d6148c81c3c519039e1dd51f4c344",
+      "alias_text_key": "commands.keys.cmd_roombadge"
+    },
+    {
+      "class": "MassCreditsCommand",
+      "permission": "cmd_masscredits",
+      "aliases": [
+        "mass_credits",
+        "masscredits"
+      ],
+      "source_sha256": "238a27741b45a8c6ef78c736664c74b0c2201494a224c34a586b4997f0385ca7",
+      "alias_text_key": "commands.keys.cmd_masscredits"
+    },
+    {
+      "class": "MassGiftCommand",
+      "permission": "cmd_massgift",
+      "aliases": [
+        "massgift"
+      ],
+      "source_sha256": "9297708f6d2e80ece9ca64e91ab8deb1654028ac5b98c501406988e25a4fc0d8",
+      "alias_text_key": "commands.keys.cmd_massgift"
+    },
+    {
+      "class": "MassPixelsCommand",
+      "permission": "cmd_massduckets",
+      "aliases": [
+        "mass_duckets",
+        "massduckets",
+        "mass_pixels",
+        "masspixels"
+      ],
+      "source_sha256": "d27b079f5c4e8595b106d91aa04e6538a8ea45ac4a08ad65fe6208282bcecf8e",
+      "alias_text_key": "commands.keys.cmd_massduckets"
+    },
+    {
+      "class": "MassPointsCommand",
+      "permission": "cmd_masspoints",
+      "aliases": [
+        "mass_points",
+        "masspoints"
+      ],
+      "source_sha256": "520f6dbc2a36e06e87c2b425b5d2b40d894b1fb55067f77728f60f20108b19f3",
+      "alias_text_key": "commands.keys.cmd_masspoints"
+    },
+    {
+      "class": "MimicCommand",
+      "permission": "cmd_mimic",
+      "aliases": [
+        "mimic",
+        "copy"
+      ],
+      "source_sha256": "26cce7ad1b38860ebabf3333e7ee5ed71d9434746f5c921b927d52979650afe3",
+      "alias_text_key": "commands.keys.cmd_mimic"
+    },
+    {
+      "class": "MoonwalkCommand",
+      "permission": "cmd_moonwalk",
+      "aliases": [
+        "moonwalk",
+        "mj",
+        "moon_walk"
+      ],
+      "source_sha256": "4a44ca1c77fde9ed487aa4987e243ef0db2ca54efb907ef21209fb93ca5a011d",
+      "alias_text_key": "commands.keys.cmd_moonwalk"
+    },
+    {
+      "class": "MultiCommand",
+      "permission": "cmd_multi",
+      "aliases": [
+        "multi"
+      ],
+      "source_sha256": "1177d827d8329fc2ae0ac061392f126bf59fb03f0cb1e1b3b772cdaf24626582",
+      "alias_text_key": "commands.keys.cmd_multi"
+    },
+    {
+      "class": "MuteBotsCommand",
+      "permission": null,
+      "aliases": [
+        "mutebots",
+        "ignorebots",
+        "mute_bots",
+        "ignore_bots"
+      ],
+      "source_sha256": "5392cc4b7dfa8c87a14d2c6cf801e36a8663a89e5f239acfb6c91fe505003fb4",
+      "alias_text_key": "commands.keys.cmd_mute_bots"
+    },
+    {
+      "class": "MuteCommand",
+      "permission": "cmd_mute",
+      "aliases": [
+        "mute",
+        "shutup"
+      ],
+      "source_sha256": "2ec9ee2b8244935ccc2a5ba8a755dfb0307350c8e59f39a91f7824c702243ee3",
+      "alias_text_key": "commands.keys.cmd_mute"
+    },
+    {
+      "class": "MutePetsCommand",
+      "permission": null,
+      "aliases": [
+        "mutepets",
+        "ignorepets",
+        "mute_pets",
+        "ignore_pets"
+      ],
+      "source_sha256": "1b8af7053a2eb625b22d1c69b5d2d0946c087a38c82caf7ef4794334c0eb2aaa",
+      "alias_text_key": "commands.keys.cmd_mute_pets"
+    },
+    {
+      "class": "PetInfoCommand",
+      "permission": "cmd_pet_info",
+      "aliases": [
+        "pet",
+        "pet_info",
+        "petinfo"
+      ],
+      "source_sha256": "b541ca2bf35f848a6f15210eb8a7cc246a0b7572b5179960a51d43e1b10c6d4f",
+      "alias_text_key": "commands.keys.cmd_pet_info"
+    },
+    {
+      "class": "PickallCommand",
+      "permission": "cmd_pickall",
+      "aliases": [
+        "pickall",
+        "pickupall"
+      ],
+      "source_sha256": "5340034a93ba8a7014d9ae25744d3cf8993ca06e26d6b60c500d753c07410e7d",
+      "alias_text_key": "commands.keys.cmd_pickall"
+    },
+    {
+      "class": "PixelCommand",
+      "permission": "cmd_duckets",
+      "aliases": [
+        "pixels",
+        "duckets"
+      ],
+      "source_sha256": "20c1813b772fae045d3426a507437b828652b413896d18f3b72f0c673d8b53e0",
+      "alias_text_key": "commands.keys.cmd_duckets"
+    },
+    {
+      "class": "PluginsCommand",
+      "permission": null,
+      "aliases": [
+        "plugins"
+      ],
+      "source_sha256": "2b79787def34e41195b3034ae9c8df4e2a017d8920c87a8ee2837b0cd8a0e4af",
+      "alias_text_key": "commands.keys.cmd_plugins"
+    },
+    {
+      "class": "PointsCommand",
+      "permission": "cmd_points",
+      "aliases": [
+        "diamonds",
+        "points"
+      ],
+      "source_sha256": "5fdc311ac574be370ec2d9c2b25ac063edfb3cf6c85d418b91c1e08346f5e5b9",
+      "alias_text_key": "commands.keys.cmd_points"
+    },
+    {
+      "class": "PromoteTargetOfferCommand",
+      "permission": "cmd_promote_offer",
+      "aliases": [
+        "promoteoffer",
+        "promotetargetoffer",
+        "promote_offer"
+      ],
+      "source_sha256": "16caafc5fa72961d215f531d9a5d4e88e1acd5e480ea244a95a130e3ece97cc9",
+      "alias_text_key": "commands.keys.cmd_promote_offer"
+    },
+    {
+      "class": "PullCommand",
+      "permission": "cmd_pull",
+      "aliases": [
+        "pull"
+      ],
+      "source_sha256": "9f45e2a2077f11738fd68a20b658e4055a8cfe4fda260e2599aae9d28ef84fcf",
+      "alias_text_key": "commands.keys.cmd_pull"
+    },
+    {
+      "class": "PushCommand",
+      "permission": "cmd_push",
+      "aliases": [
+        "push"
+      ],
+      "source_sha256": "4435187884fc2b496ec510557e6f6cd6cf775e51d4308639c55a1d9fc685b2ac",
+      "alias_text_key": "commands.keys.cmd_push"
+    },
+    {
+      "class": "RedeemCommand",
+      "permission": "cmd_redeem",
+      "aliases": [
+        "redeem",
+        "exchange"
+      ],
+      "source_sha256": "c48dc414ab19679988e2044c4f02fc6c376821f5bedd76a430f9b3fdf62f2cbd",
+      "alias_text_key": "commands.keys.cmd_redeem"
+    },
+    {
+      "class": "ReloadRoomCommand",
+      "permission": "cmd_reload_room",
+      "aliases": [
+        "reload_room",
+        "reload",
+        "reloadroom"
+      ],
+      "source_sha256": "3cefef37afcc0a07daa33ccdb8821cdb8a4d07b647355b931c8fb353c11ff392",
+      "alias_text_key": "commands.keys.cmd_reload_room"
+    },
+    {
+      "class": "RoomAlertCommand",
+      "permission": "cmd_roomalert",
+      "aliases": [
+        "roomalert",
+        "room_alert",
+        "ra"
+      ],
+      "source_sha256": "88395d4dc7b022e8eb008d44510439ea4de2435c6ac9e34fa9752d1663663638",
+      "alias_text_key": "commands.keys.cmd_roomalert"
+    },
+    {
+      "class": "RoomBundleCommand",
+      "permission": "cmd_bundle",
+      "aliases": [
+        "bundle",
+        "roombundle"
+      ],
+      "source_sha256": "177d6ae1344e48eabde3bf4d181e944085ad179e17f86d9aa4f1995cd8d0c836",
+      "alias_text_key": "commands.keys.cmd_bundle"
+    },
+    {
+      "class": "RoomCreditsCommand",
+      "permission": "cmd_roomcredits",
+      "aliases": [
+        "roomcredits",
+        "room_credits",
+        "roomcoins",
+        "room_coins"
+      ],
+      "source_sha256": "682e361c10bb1ff5193a43336831a739097f869fbc3febee7d13cc17341c6733",
+      "alias_text_key": "commands.keys.cmd_roomcredits"
+    },
+    {
+      "class": "RoomDanceCommand",
+      "permission": "cmd_danceall",
+      "aliases": [
+        "danceall",
+        "room_dance",
+        "roomdance"
+      ],
+      "source_sha256": "97fb6c58446f42654d830e4b603b74f5b382022f4588d3c193d5e74a7fab421a",
+      "alias_text_key": "commands.keys.cmd_danceall"
+    },
+    {
+      "class": "RoomEffectCommand",
+      "permission": "cmd_roomeffect",
+      "aliases": [
+        "roomeffect",
+        "room_effect"
+      ],
+      "source_sha256": "48ae707201f7ad201e82fd209e32a9e5a1b2cba9df18dc8a0321e525c7b39c95",
+      "alias_text_key": "commands.keys.cmd_roomeffect"
+    },
+    {
+      "class": "RoomItemCommand",
+      "permission": "cmd_roomitem",
+      "aliases": [
+        "roomitem",
+        "room_item"
+      ],
+      "source_sha256": "e0bb9b8beacb68f706506ece2f4127e23aa621ef412ec3298d58b7aac4923787",
+      "alias_text_key": "commands.keys.cmd_roomitem"
+    },
+    {
+      "class": "RoomKickCommand",
+      "permission": "cmd_kickall",
+      "aliases": [
+        "room_kick",
+        "kickall",
+        "roomkick",
+        "kick_all"
+      ],
+      "source_sha256": "11d88a0c23b390de1a4c70ac1e244d478340e6b36749f31a4eced98766be10cb",
+      "alias_text_key": "commands.keys.cmd_kickall"
+    },
+    {
+      "class": "RoomMuteCommand",
+      "permission": "cmd_roommute",
+      "aliases": [
+        "roommute",
+        "room_mute"
+      ],
+      "source_sha256": "3599b09e06fdd5984220ff8ba36d41accde0f84a6b52c7440d6e28d87261da4b",
+      "alias_text_key": "commands.keys.cmd_roommute"
+    },
+    {
+      "class": "RoomPixelsCommand",
+      "permission": "cmd_roompixels",
+      "aliases": [
+        "roompixels",
+        "room_pixels",
+        "roomduckets",
+        "room_duckets"
+      ],
+      "source_sha256": "d8e982c470a4e334c27425382cf8af262d3f9638743fc0531d101867df74587a",
+      "alias_text_key": "commands.keys.cmd_roompixels"
+    },
+    {
+      "class": "RoomPointsCommand",
+      "permission": "cmd_roompoints",
+      "aliases": [
+        "roompoints",
+        "room_points"
+      ],
+      "source_sha256": "fbc86cd6cd61c4fde634807e5b18aa4a0a053f0bacb7fafc67363c2e94902d6f",
+      "alias_text_key": "commands.keys.cmd_roompoints"
+    },
+    {
+      "class": "SayAllCommand",
+      "permission": "cmd_say_all",
+      "aliases": [
+        "sayall",
+        "say_all"
+      ],
+      "source_sha256": "dc61c0c35dd26f699990763e11eb740a849a6684232afc4fe066d35c6c51da10",
+      "alias_text_key": "commands.keys.cmd_say_all"
+    },
+    {
+      "class": "SayCommand",
+      "permission": "cmd_say",
+      "aliases": [
+        "say",
+        "makesay"
+      ],
+      "source_sha256": "e9b166242c85ec87768880867bf845240daa04af9716609b3b635b74267c30e0",
+      "alias_text_key": "commands.keys.cmd_say"
+    },
+    {
+      "class": "SetMaxCommand",
+      "permission": "cmd_setmax",
+      "aliases": [
+        "setmax",
+        "set_max"
+      ],
+      "source_sha256": "f9a17b34a90f9683827b407caaf4dfab78f137d01ba04917f7ed0b21f655bbeb",
+      "alias_text_key": "commands.keys.cmd_setmax"
+    },
+    {
+      "class": "SetPollCommand",
+      "permission": "cmd_set_poll",
+      "aliases": [
+        "setpoll",
+        "set_poll"
+      ],
+      "source_sha256": "1906e53758ee00696307ff63b661c3a5b486dbc9a33c63f3d5e687490af4516e",
+      "alias_text_key": "commands.keys.cmd_set_poll"
+    },
+    {
+      "class": "SetSpeedCommand",
+      "permission": "cmd_setspeed",
+      "aliases": [
+        "speed",
+        "setspeed"
+      ],
+      "source_sha256": "71f884c6b3fdd701600efbb11da0d86bab128d4ce02f334dd570aaf3902d4cfc",
+      "alias_text_key": "commands.keys.cmd_setspeed"
+    },
+    {
+      "class": "ShoutAllCommand",
+      "permission": "cmd_shout_all",
+      "aliases": [
+        "shoutall",
+        "shout_all",
+        "roomshout",
+        "room_shout"
+      ],
+      "source_sha256": "6497dd62215602a1af4f4fca6490225f87b60a01774e140809d0e84fd3bb1b11",
+      "alias_text_key": "commands.keys.cmd_shout_all"
+    },
+    {
+      "class": "ShoutCommand",
+      "permission": "cmd_shout",
+      "aliases": [
+        "makeshout"
+      ],
+      "source_sha256": "b8cf1c0f1be89454fb17d196cd1a2f2a1679ee77c3d68efca5584dc56b914a3b",
+      "alias_text_key": "commands.keys.cmd_shout"
+    },
+    {
+      "class": "ShutdownCommand",
+      "permission": "cmd_shutdown",
+      "aliases": [
+        "stop",
+        "shutdown"
+      ],
+      "source_sha256": "6425ab6ae690deb10010c04deeeccf149270502e81dfc3e8324e4c5f22789517",
+      "alias_text_key": "commands.keys.cmd_shutdown"
+    },
+    {
+      "class": "SitCommand",
+      "permission": null,
+      "aliases": [
+        "sit"
+      ],
+      "source_sha256": "2d046b046ab367a120c96ad5062d730333772a92f5afe24c87ae3be8ff35e48e",
+      "alias_text_key": "commands.keys.cmd_sit"
+    },
+    {
+      "class": "StandCommand",
+      "permission": null,
+      "aliases": [
+        "stand"
+      ],
+      "source_sha256": "1baed47742b4b158fb1e44bb838d7ced88b60a3b43417fbefe91e25449430685",
+      "alias_text_key": "commands.keys.cmd_stand"
+    },
+    {
+      "class": "SitDownCommand",
+      "permission": "cmd_sitdown",
+      "aliases": [
+        "sitall",
+        "sitdown"
+      ],
+      "source_sha256": "14ca58231bc707d0729906b54252cbcb011f8dee664ece637a3f1ee56f3b66bc",
+      "alias_text_key": "commands.keys.cmd_sitdown"
+    },
+    {
+      "class": "StaffAlertCommand",
+      "permission": "cmd_staffalert",
+      "aliases": [
+        "sa",
+        "staffalert"
+      ],
+      "source_sha256": "be32f7ca9fda883829d534ec2af482e0dd5c6ea80ba7992d8432b8e2a97d4a60",
+      "alias_text_key": "commands.keys.cmd_staffalert"
+    },
+    {
+      "class": "StaffOnlineCommand",
+      "permission": "cmd_staffonline",
+      "aliases": [
+        "staffonline",
+        "staffs"
+      ],
+      "source_sha256": "b041f67def8e47ae68110220afb55bb3c06a8cabaa4483163aea9f65ffb48062",
+      "alias_text_key": "commands.keys.cmd_staffonline"
+    },
+    {
+      "class": "StalkCommand",
+      "permission": "cmd_stalk",
+      "aliases": [
+        "suivre",
+        "follow"
+      ],
+      "source_sha256": "a6854c02e7e8f287ee5f19ad485fe57d335efe028fd09e090319104f36ceafbf",
+      "alias_text_key": "commands.keys.cmd_stalk"
+    },
+    {
+      "class": "SummonCommand",
+      "permission": "cmd_summon",
+      "aliases": [
+        "summon"
+      ],
+      "source_sha256": "044b6287e36929a1f4f1dd414c04b05fb5bb3748925d12c62b45012a56d7138f",
+      "alias_text_key": "commands.keys.cmd_summon"
+    },
+    {
+      "class": "SummonRankCommand",
+      "permission": "cmd_summonrank",
+      "aliases": [
+        "summonrank",
+        "summonall"
+      ],
+      "source_sha256": "472800bd8f71215333df6611d46dcfb4d1b9a0a0dcd1d934afc9981a0cfd5685",
+      "alias_text_key": "commands.keys.cmd_summonrank"
+    },
+    {
+      "class": "SuperbanCommand",
+      "permission": "cmd_super_ban",
+      "aliases": [
+        "superban",
+        "megaban"
+      ],
+      "source_sha256": "6d66c1cfe88bff34d9cc771a452799d2096047a4691513325a3d7a4ec7e391b2",
+      "alias_text_key": "commands.keys.cmd_super_ban"
+    },
+    {
+      "class": "SuperPullCommand",
+      "permission": "cmd_superpull",
+      "aliases": [
+        "spull",
+        "superpull"
+      ],
+      "source_sha256": "11f94ea11aa462fc76ee6ed18194a238a9e2614c8eefd5fc015d649ea5760009",
+      "alias_text_key": "commands.keys.cmd_superpull"
+    },
+    {
+      "class": "TakeBadgeCommand",
+      "permission": "cmd_take_badge",
+      "aliases": [
+        "takebadge",
+        "take_badge",
+        "remove_badge",
+        "removebadge"
+      ],
+      "source_sha256": "dda6e28aced03c8af8a83beddd2e54a370af7bf05c5369c4be15c2370bc00d42",
+      "alias_text_key": "commands.keys.cmd_take_badge"
+    },
+    {
+      "class": "TeleportCommand",
+      "permission": "cmd_teleport",
+      "aliases": [
+        "tele",
+        "teleport"
+      ],
+      "source_sha256": "c73803b89e3aa534064d34f948df8a5e50db4b30e0ce1cf7b075c590689bafe2",
+      "alias_text_key": "commands.keys.cmd_teleport"
+    },
+    {
+      "class": "TransformCommand",
+      "permission": "cmd_transform",
+      "aliases": [
+        "transform"
+      ],
+      "source_sha256": "f19cb5d7a9db5b01a1c3c9f829b86b5a9888a715fdc055e57945ddec72bc8cc2"
+    },
+    {
+      "class": "TrashCommand",
+      "permission": "cmd_trash",
+      "aliases": [
+        "trash",
+        "tornado",
+        "sharknado"
+      ],
+      "source_sha256": "76d431d78d4a62395ae92ca1c3b04f13faab3056c8eb14279ff4ddbe0e4cab6f",
+      "alias_text_key": "commands.keys.cmd_trash"
+    },
+    {
+      "class": "UnbanCommand",
+      "permission": "cmd_unban",
+      "aliases": [
+        "unban"
+      ],
+      "source_sha256": "a253663a5f066729744f42e2975814e229ef68d6de305af8e47e0796b7366bc9",
+      "alias_text_key": "commands.keys.cmd_unban"
+    },
+    {
+      "class": "UnloadRoomCommand",
+      "permission": "cmd_unload",
+      "aliases": [
+        "crash",
+        "unload"
+      ],
+      "source_sha256": "933bf769c4544145f0c407df47a24c0cda62c3f53a5279ce51611a2c72b04dd3",
+      "alias_text_key": "commands.keys.cmd_unload"
+    },
+    {
+      "class": "UnmuteCommand",
+      "permission": "cmd_unmute",
+      "aliases": [
+        "unmute"
+      ],
+      "source_sha256": "54009c8503dd245acd0c2d4bf9923867a0ec15d68ab54212163cebd9a8d17dda",
+      "alias_text_key": "commands.keys.cmd_unmute"
+    },
+    {
+      "class": "UpdateAchievements",
+      "permission": "cmd_update_achievements",
+      "aliases": [
+        "uach",
+        "update_achievements"
+      ],
+      "source_sha256": "98d5b066f8eded5967c34cd14ede7784b783294ad20ace73f89a526fc7b836de",
+      "alias_text_key": "commands.keys.cmd_update_achievements"
+    },
+    {
+      "class": "UpdateBotsCommand",
+      "permission": "cmd_update_bots",
+      "aliases": [
+        "update_bots",
+        "updatebots"
+      ],
+      "source_sha256": "3e62cd408627f60d93a277ec321cdc66c38f219a41f588bace276608866db90b",
+      "alias_text_key": "commands.keys.cmd_update_bots"
+    },
+    {
+      "class": "UpdateCalendarCommand",
+      "permission": "cmd_update_calendar",
+      "aliases": [
+        "update_calendar"
+      ],
+      "source_sha256": "d6590e3a3dae1e1b77ef46a90622bcd60892bfd09b5244717240b71b78965385",
+      "alias_text_key": "commands.keys.cmd_update_calendar"
+    },
+    {
+      "class": "UpdateCatalogCommand",
+      "permission": "cmd_update_catalogue",
+      "aliases": [
+        "reload_catalogue",
+        "reload_cata",
+        "update_catalogue",
+        "update_cata",
+        "update_catalog",
+        "update_shop"
+      ],
+      "source_sha256": "f96ab687d959d48ab5f77973282e4878a7f0232cdd92bd688c036cd581bc3802",
+      "alias_text_key": "commands.keys.cmd_update_catalogue"
+    },
+    {
+      "class": "UpdateConfigCommand",
+      "permission": "cmd_update_config",
+      "aliases": [
+        "update_config",
+        "update_configuration"
+      ],
+      "source_sha256": "1ecc7d20330235b5554d76a2bd88e43c027a394b3ee6a20a31f1929c24a8d391",
+      "alias_text_key": "commands.keys.cmd_update_config"
+    },
+    {
+      "class": "UpdateGuildPartsCommand",
+      "permission": "cmd_update_guildparts",
+      "aliases": [
+        "update_guildparts",
+        "update_guild_parts"
+      ],
+      "source_sha256": "d1aabeb5e2d2e7f62b62055c861685ede4a4bf89ea90ea646f587e1e3a3d04c3",
+      "alias_text_key": "commands.keys.cmd_update_guildparts"
+    },
+    {
+      "class": "UpdateHotelViewCommand",
+      "permission": "cmd_update_hotel_view",
+      "aliases": [
+        "update_view",
+        "update_hotel_view",
+        "update_hotelview"
+      ],
+      "source_sha256": "5f1a80e037065184dd7f1a19967a3b468c57894d5cebdb59a318b244b592bd49",
+      "alias_text_key": "commands.keys.cmd_update_hotel_view"
+    },
+    {
+      "class": "UpdateItemsCommand",
+      "permission": "cmd_update_items",
+      "aliases": [
+        "update_items",
+        "reload_items"
+      ],
+      "source_sha256": "79d2a86dbf0bfccb0b900602bdc3d9647e996a0d8d30167f32a51fab604d64e5",
+      "alias_text_key": "commands.keys.cmd_update_items"
+    },
+    {
+      "class": "UpdateNavigatorCommand",
+      "permission": "cmd_update_navigator",
+      "aliases": [
+        "update_navigator",
+        "update_nav"
+      ],
+      "source_sha256": "9cb74a56233d4c55561dd24bbe8c336ee2221d4c81d2dc080677e8bdfb49f384",
+      "alias_text_key": "commands.keys.cmd_update_navigator"
+    },
+    {
+      "class": "UpdatePermissionsCommand",
+      "permission": "cmd_update_permissions",
+      "aliases": [
+        "update_permissions",
+        "update_perms"
+      ],
+      "source_sha256": "081ce4a3e7e44e09e9071517341b7d2984551c00f48c6dd7335c1bc2dde4f7e5",
+      "alias_text_key": "commands.keys.cmd_update_permissions"
+    },
+    {
+      "class": "UpdatePetDataCommand",
+      "permission": "cmd_update_pet_data",
+      "aliases": [
+        "update_pet_data",
+        "update_petdata"
+      ],
+      "source_sha256": "81bd3c8d28acfe7a4142b50c4f36f5fd8afa5d37712239a45e6de001fbe2fce5",
+      "alias_text_key": "commands.keys.cmd_update_pet_data"
+    },
+    {
+      "class": "UpdatePluginsCommand",
+      "permission": "cmd_update_plugins",
+      "aliases": [
+        "update_plugins",
+        "updateplugins"
+      ],
+      "source_sha256": "e38002155fe6ed55e09643f6eb923dde33ac26b5d44107d710f85f870f1742a0",
+      "alias_text_key": "commands.keys.cmd_update_plugins"
+    },
+    {
+      "class": "UpdatePollsCommand",
+      "permission": "cmd_update_polls",
+      "aliases": [
+        "update_polls",
+        "reload_polls"
+      ],
+      "source_sha256": "42d8460ad69f3426802c64d1ff4c0ea353b335eae728e67260ac60b7cdf2b5f8",
+      "alias_text_key": "commands.keys.cmd_update_polls"
+    },
+    {
+      "class": "UpdateTextsCommand",
+      "permission": "cmd_update_texts",
+      "aliases": [
+        "update_texts",
+        "reload_texts"
+      ],
+      "source_sha256": "46f98cd13f3efa5dabf7be3c85aa856f30174afdebe56ac30e1d1e61f1bf0abe",
+      "alias_text_key": "commands.keys.cmd_update_texts"
+    },
+    {
+      "class": "UpdateWordFilterCommand",
+      "permission": "cmd_update_wordfilter",
+      "aliases": [
+        "update_wordfilter",
+        "update_filter",
+        "update_word_filter"
+      ],
+      "source_sha256": "3d1eacbd8e602081d7134f79aed312475354c2972928e456f3a89ea797a6774d",
+      "alias_text_key": "commands.keys.update_wordfilter"
+    },
+    {
+      "class": "UserInfoCommand",
+      "permission": "cmd_userinfo",
+      "aliases": [
+        "userinfo",
+        "user_info"
+      ],
+      "source_sha256": "e3506bfa6bffb2b603864f5f2d105b3f450346955ed5e0d1f1e00f63171744a7",
+      "alias_text_key": "commands.keys.cmd_userinfo"
+    },
+    {
+      "class": "WordQuizCommand",
+      "permission": "cmd_word_quiz",
+      "aliases": [
+        "wordquiz",
+        "quiz"
+      ],
+      "source_sha256": "966d449bd53982098068d163a85ea528eb38a176a9657e2953506fc90ab8e509",
+      "alias_text_key": "commands.keys.cmd_word_quiz"
+    },
+    {
+      "class": "UpdateYoutubePlaylistsCommand",
+      "permission": "cmd_update_youtube_playlists",
+      "aliases": [
+        "update_youtube",
+        "update_youtube_playlists"
+      ],
+      "source_sha256": "9852c4ff936964f3d655fa848e639bab083af3888a9e47e586a9aaed8c889a47",
+      "alias_text_key": "commands.keys.cmd_update_youtube_playlists"
+    },
+    {
+      "class": "AddYoutubePlaylistCommand",
+      "permission": "cmd_add_youtube_playlist",
+      "aliases": [
+        "add_youtube",
+        "add_playlist",
+        "add_youtube_playlist"
+      ],
+      "source_sha256": "13ae7e468d6f99185d1074668c72341f3efecf7bdc4e5a9dbd32db2572b0de69",
+      "alias_text_key": "commands.keys.cmd_add_youtube_playlist"
+    },
+    {
+      "class": "SoftKickCommand",
+      "permission": "cmd_softkick",
+      "aliases": [
+        "softkick"
+      ],
+      "source_sha256": "b4c833f43a391ff0fd43249152efdb889b1f08dda8ada5a5b7a9d24207d22fe3",
+      "alias_text_key": "commands.keys.cmd_softkick"
+    },
+    {
+      "class": "SubscriptionCommand",
+      "permission": "cmd_subscription",
+      "aliases": [
+        "subscription",
+        "sub"
+      ],
+      "source_sha256": "6bd77452fcbe5cadf52593c6519cb5c78ee24d4908afae7c7ccaf6f42adbde26",
+      "alias_text_key": "commands.keys.cmd_subscription"
+    },
+    {
+      "class": "UpdateChatBubblesCommand",
+      "permission": "cmd_update_chat_bubbles",
+      "aliases": [
+        "update_chat_bubbles"
+      ],
+      "source_sha256": "5c6a5cf356a28f732ba40b0994473d89cfc3d22c96f8b27d92af08e3fab78ccf",
+      "alias_text_key": "commands.keys.cmd_update_chat_bubbles"
+    },
+    {
+      "class": "TestCommand",
+      "permission": "acc_debug",
+      "aliases": [
+        "test"
+      ],
+      "source_sha256": "dba77e319c0e7ded5c94479f64bbae8593991978a0930bbafaa35bad2d962363"
+    }
+  ]
+}

@@ -1,0 +1,1624 @@
+{
+  "source_jars": {
+    "Habbo-3.5.4-jar-with-dependencies.jar": "e5a329a1509dbef290d4d305921b778d1c3ff8ad3797cdebfff7d4d9702ee2ab",
+    "CustomWired-1.0-PREVIEW.jar": "5c3f4e0741b14d81ca6f27d46d9ec892855e91dfcb1f4a7f351b50d5ee13ae08",
+    "DoubleClickFurniWiredTrigger.jar": "6ce5c633445986ff1a1e05089aea49cc52b9ca089d824d307b21f096b772acb8",
+    "UserExitsRoomWiredTrigger.jar": "2b4d67b220f27e51bfb2fcb13d872a8877b20188bbe754d50091c56849527217",
+    "PetDateDanceWired.jar": "09f431d46b69fcd78f03b29412cf92c8f78e1e1d10b861cb8e92b01539877b8a",
+    "FastWalkWired.jar": "aa4667d1441101146d7aaaf25eccbf5deb130b97ccfcf1e0c5099dfb6e438aa0",
+    "UserRotationWiredEffect.jar": "bb0e863fca9fe977648102d9e8148b2d39e1e39c14494533a35bd49a53a2921a",
+    "WalkToFurniWiredEffect.jar": "07e59c725368c15c921b64abdd740d3c8180cac38a05573ac08b3abdc615a1b1",
+    "ExecuteStackWiredEffect.jar": "cfeef59989ddd910838eea3fac1bff4710ff41189b5049e8e902df47d761cf50",
+    "CollisionAndTeamWired.jar": "9185583d9a22995c8837621bee22ad0908cc12ec96221e4d883b1683b7469cef"
+  },
+  "definitions": {
+    "wf_trg_walks_on_furni": {
+      "kind": "trigger",
+      "storage": "json",
+      "defaults": {
+        "itemIds": []
+      },
+      "parameters": [],
+      "text": "",
+      "selection": "itemIds"
+    },
+    "wf_trg_walks_off_furni": {
+      "kind": "trigger",
+      "storage": "json",
+      "defaults": {
+        "itemIds": []
+      },
+      "parameters": [],
+      "text": "",
+      "selection": "itemIds"
+    },
+    "wf_trg_enter_room": {
+      "kind": "trigger",
+      "storage": "json",
+      "defaults": {
+        "username": ""
+      },
+      "parameters": [],
+      "text": "username",
+      "selection": ""
+    },
+    "wf_trg_says_something": {
+      "kind": "trigger",
+      "storage": "json",
+      "defaults": {
+        "ownerOnly": false,
+        "key": ""
+      },
+      "parameters": [
+        "ownerOnly"
+      ],
+      "text": "key",
+      "selection": ""
+    },
+    "wf_trg_periodically": {
+      "kind": "trigger",
+      "storage": "json",
+      "defaults": {
+        "repeatTime": 5000
+      },
+      "parameters": [
+        "repeatTime"
+      ],
+      "text": "",
+      "selection": ""
+    },
+    "wf_trg_period_long": {
+      "kind": "trigger",
+      "storage": "json",
+      "defaults": {
+        "repeatTime": 50000
+      },
+      "parameters": [
+        "repeatTime"
+      ],
+      "text": "",
+      "selection": ""
+    },
+    "wf_trg_state_changed": {
+      "kind": "trigger",
+      "storage": "json",
+      "defaults": {
+        "itemIds": []
+      },
+      "parameters": [],
+      "text": "",
+      "selection": "itemIds"
+    },
+    "wf_trg_at_given_time": {
+      "kind": "trigger",
+      "storage": "json",
+      "defaults": {
+        "executeTime": 0
+      },
+      "parameters": [
+        "executeTime"
+      ],
+      "text": "",
+      "selection": ""
+    },
+    "wf_trg_at_time_long": {
+      "kind": "trigger",
+      "storage": "json",
+      "defaults": {
+        "executeTime": 0
+      },
+      "parameters": [
+        "executeTime"
+      ],
+      "text": "",
+      "selection": ""
+    },
+    "wf_trg_collision": {
+      "kind": "trigger",
+      "storage": "empty",
+      "defaults": {},
+      "parameters": [],
+      "text": "",
+      "selection": ""
+    },
+    "wf_trg_game_starts": {
+      "kind": "trigger",
+      "storage": "empty",
+      "defaults": {},
+      "parameters": [],
+      "text": "",
+      "selection": ""
+    },
+    "wf_trg_game_ends": {
+      "kind": "trigger",
+      "storage": "empty",
+      "defaults": {},
+      "parameters": [],
+      "text": "",
+      "selection": ""
+    },
+    "wf_trg_bot_reached_stf": {
+      "kind": "trigger",
+      "storage": "json",
+      "defaults": {
+        "botName": "",
+        "itemIds": []
+      },
+      "parameters": [],
+      "text": "botName",
+      "selection": "itemIds"
+    },
+    "wf_trg_bot_reached_avtr": {
+      "kind": "trigger",
+      "storage": "json",
+      "defaults": {
+        "botName": ""
+      },
+      "parameters": [],
+      "text": "botName",
+      "selection": ""
+    },
+    "wf_trg_score_achieved": {
+      "kind": "trigger",
+      "storage": "json",
+      "defaults": {
+        "score": 0
+      },
+      "parameters": [
+        "score"
+      ],
+      "text": "",
+      "selection": ""
+    },
+    "wf_trg_game_team_win": {
+      "kind": "trigger",
+      "storage": "empty",
+      "defaults": {},
+      "parameters": [],
+      "text": "",
+      "selection": ""
+    },
+    "wf_trg_game_team_lose": {
+      "kind": "trigger",
+      "storage": "empty",
+      "defaults": {},
+      "parameters": [],
+      "text": "",
+      "selection": ""
+    },
+    "wf_act_toggle_state": {
+      "kind": "effect",
+      "storage": "json",
+      "defaults": {
+        "delay": 0,
+        "itemIds": []
+      },
+      "parameters": [],
+      "text": "",
+      "selection": "itemIds"
+    },
+    "wf_act_reset_timers": {
+      "kind": "effect",
+      "storage": "json",
+      "defaults": {
+        "delay": 0
+      },
+      "parameters": [],
+      "text": "",
+      "selection": ""
+    },
+    "wf_act_match_to_sshot": {
+      "kind": "effect",
+      "storage": "json",
+      "defaults": {
+        "state": false,
+        "direction": false,
+        "position": false,
+        "delay": 0,
+        "settings": []
+      },
+      "parameters": [
+        "state",
+        "direction",
+        "position"
+      ],
+      "text": "",
+      "selection": "settings"
+    },
+    "wf_act_show_message": {
+      "kind": "effect",
+      "storage": "json",
+      "defaults": {
+        "message": "",
+        "delay": 0
+      },
+      "parameters": [],
+      "text": "message",
+      "selection": ""
+    },
+    "wf_act_teleport_to": {
+      "kind": "effect",
+      "storage": "json",
+      "defaults": {
+        "delay": 0,
+        "itemIds": []
+      },
+      "parameters": [],
+      "text": "",
+      "selection": "itemIds"
+    },
+    "wf_act_join_team": {
+      "kind": "effect",
+      "storage": "json",
+      "defaults": {
+        "delay": 0,
+        "teamColor": "RED"
+      },
+      "parameters": [
+        "teamColor"
+      ],
+      "text": "",
+      "selection": ""
+    },
+    "wf_act_leave_team": {
+      "kind": "effect",
+      "storage": "json",
+      "defaults": {
+        "delay": 0
+      },
+      "parameters": [],
+      "text": "",
+      "selection": ""
+    },
+    "wf_act_call_stacks": {
+      "kind": "effect",
+      "storage": "json",
+      "defaults": {
+        "delay": 0,
+        "itemIds": []
+      },
+      "parameters": [],
+      "text": "",
+      "selection": "itemIds"
+    },
+    "wf_act_alert": {
+      "kind": "effect",
+      "storage": "json",
+      "defaults": {
+        "message": "",
+        "delay": 0
+      },
+      "parameters": [],
+      "text": "message",
+      "selection": ""
+    },
+    "wf_act_give_handitem": {
+      "kind": "effect",
+      "storage": "json",
+      "defaults": {
+        "message": "",
+        "delay": 0
+      },
+      "parameters": [],
+      "text": "message",
+      "selection": ""
+    },
+    "wf_act_give_effect": {
+      "kind": "effect",
+      "storage": "json",
+      "defaults": {
+        "message": "",
+        "delay": 0
+      },
+      "parameters": [],
+      "text": "message",
+      "selection": ""
+    },
+    "wf_cnd_has_furni_on": {
+      "kind": "condition",
+      "storage": "json",
+      "defaults": {
+        "all": false,
+        "itemIds": []
+      },
+      "parameters": [
+        "all"
+      ],
+      "text": "",
+      "selection": "itemIds"
+    },
+    "wf_cnd_furnis_hv_avtrs": {
+      "kind": "condition",
+      "storage": "json",
+      "defaults": {
+        "itemIds": []
+      },
+      "parameters": [],
+      "text": "",
+      "selection": "itemIds"
+    },
+    "wf_cnd_stuff_is": {
+      "kind": "condition",
+      "storage": "json",
+      "defaults": {
+        "itemIds": []
+      },
+      "parameters": [],
+      "text": "",
+      "selection": "itemIds"
+    },
+    "wf_cnd_actor_in_group": {
+      "kind": "condition",
+      "storage": "empty",
+      "defaults": {},
+      "parameters": [],
+      "text": "",
+      "selection": ""
+    },
+    "wf_cnd_user_count_in": {
+      "kind": "condition",
+      "storage": "json",
+      "defaults": {
+        "lowerLimit": 0,
+        "upperLimit": 50
+      },
+      "parameters": [
+        "lowerLimit",
+        "upperLimit"
+      ],
+      "text": "",
+      "selection": ""
+    },
+    "wf_cnd_wearing_effect": {
+      "kind": "condition",
+      "storage": "json",
+      "defaults": {
+        "effectId": 0
+      },
+      "parameters": [
+        "effectId"
+      ],
+      "text": "",
+      "selection": ""
+    },
+    "wf_cnd_wearing_badge": {
+      "kind": "condition",
+      "storage": "json",
+      "defaults": {
+        "badge": ""
+      },
+      "parameters": [],
+      "text": "badge",
+      "selection": ""
+    },
+    "wf_cnd_time_less_than": {
+      "kind": "condition",
+      "storage": "json",
+      "defaults": {
+        "cycles": 0
+      },
+      "parameters": [
+        "cycles"
+      ],
+      "text": "",
+      "selection": ""
+    },
+    "wf_cnd_match_snapshot": {
+      "kind": "condition",
+      "storage": "json",
+      "defaults": {
+        "state": false,
+        "position": false,
+        "direction": false,
+        "settings": []
+      },
+      "parameters": [
+        "state",
+        "direction",
+        "position"
+      ],
+      "text": "",
+      "selection": "settings"
+    },
+    "wf_cnd_time_more_than": {
+      "kind": "condition",
+      "storage": "json",
+      "defaults": {
+        "cycles": 0
+      },
+      "parameters": [
+        "cycles"
+      ],
+      "text": "",
+      "selection": ""
+    },
+    "wf_cnd_not_furni_on": {
+      "kind": "condition",
+      "storage": "json",
+      "defaults": {
+        "all": false,
+        "itemIds": []
+      },
+      "parameters": [
+        "all"
+      ],
+      "text": "",
+      "selection": "itemIds"
+    },
+    "wf_cnd_not_hv_avtrs": {
+      "kind": "condition",
+      "storage": "json",
+      "defaults": {
+        "itemIds": []
+      },
+      "parameters": [],
+      "text": "",
+      "selection": "itemIds"
+    },
+    "wf_cnd_not_stuff_is": {
+      "kind": "condition",
+      "storage": "json",
+      "defaults": {
+        "itemIds": []
+      },
+      "parameters": [],
+      "text": "",
+      "selection": "itemIds"
+    },
+    "wf_cnd_not_user_count": {
+      "kind": "condition",
+      "storage": "json",
+      "defaults": {
+        "lowerLimit": 10,
+        "upperLimit": 20
+      },
+      "parameters": [
+        "lowerLimit",
+        "upperLimit"
+      ],
+      "text": "",
+      "selection": ""
+    },
+    "wf_cnd_not_wearing_fx": {
+      "kind": "condition",
+      "storage": "json",
+      "defaults": {
+        "effectId": 0
+      },
+      "parameters": [
+        "effectId"
+      ],
+      "text": "",
+      "selection": ""
+    },
+    "wf_cnd_not_wearing_b": {
+      "kind": "condition",
+      "storage": "json",
+      "defaults": {
+        "badge": ""
+      },
+      "parameters": [],
+      "text": "badge",
+      "selection": ""
+    },
+    "wf_cnd_not_in_group": {
+      "kind": "condition",
+      "storage": "empty",
+      "defaults": {},
+      "parameters": [],
+      "text": "",
+      "selection": ""
+    },
+    "wf_cnd_not_in_team": {
+      "kind": "condition",
+      "storage": "json",
+      "defaults": {
+        "teamColor": "RED"
+      },
+      "parameters": [
+        "teamColor"
+      ],
+      "text": "",
+      "selection": ""
+    },
+    "wf_cnd_not_match_snap": {
+      "kind": "condition",
+      "storage": "json",
+      "defaults": {
+        "state": false,
+        "position": false,
+        "direction": false,
+        "settings": []
+      },
+      "parameters": [
+        "state",
+        "direction",
+        "position"
+      ],
+      "text": "",
+      "selection": "settings"
+    },
+    "wf_cnd_not_trggrer_on": {
+      "kind": "condition",
+      "storage": "json",
+      "defaults": {
+        "itemIds": []
+      },
+      "parameters": [],
+      "text": "",
+      "selection": "itemIds"
+    },
+    "wf_cnd_actor_in_team": {
+      "kind": "condition",
+      "storage": "json",
+      "defaults": {
+        "teamColor": "RED"
+      },
+      "parameters": [
+        "teamColor"
+      ],
+      "text": "",
+      "selection": ""
+    },
+    "wf_cnd_trggrer_on_frn": {
+      "kind": "condition",
+      "storage": "json",
+      "defaults": {
+        "itemIds": []
+      },
+      "parameters": [],
+      "text": "",
+      "selection": "itemIds"
+    },
+    "wf_cnd_has_handitem": {
+      "kind": "condition",
+      "storage": "json",
+      "defaults": {
+        "handItem": 0
+      },
+      "parameters": [
+        "handItem"
+      ],
+      "text": "",
+      "selection": ""
+    },
+    "wf_cnd_date_rng_active": {
+      "kind": "condition",
+      "storage": "json",
+      "defaults": {
+        "startDate": 0,
+        "endDate": 0
+      },
+      "parameters": [
+        "startDate",
+        "endDate"
+      ],
+      "text": "",
+      "selection": ""
+    },
+    "wf_xtra_random": {
+      "kind": "extra",
+      "storage": "empty",
+      "defaults": {},
+      "parameters": [],
+      "text": "",
+      "selection": ""
+    },
+    "wf_xtra_unseen": {
+      "kind": "extra",
+      "storage": "empty",
+      "defaults": {},
+      "parameters": [],
+      "text": "",
+      "selection": ""
+    },
+    "wf_xtra_or_eval": {
+      "kind": "extra",
+      "storage": "empty",
+      "defaults": {},
+      "parameters": [],
+      "text": "",
+      "selection": ""
+    },
+    "wf_act_teleport_red": {
+      "kind": "effect",
+      "storage": "selection_tabs",
+      "defaults": {
+        "delay": 0,
+        "itemIds": []
+      },
+      "parameters": [],
+      "text": "",
+      "selection": "itemIds"
+    },
+    "wf_act_teleport_blue": {
+      "kind": "effect",
+      "storage": "selection_tabs",
+      "defaults": {
+        "delay": 0,
+        "itemIds": []
+      },
+      "parameters": [],
+      "text": "",
+      "selection": "itemIds"
+    },
+    "wf_act_teleport_green": {
+      "kind": "effect",
+      "storage": "selection_tabs",
+      "defaults": {
+        "delay": 0,
+        "itemIds": []
+      },
+      "parameters": [],
+      "text": "",
+      "selection": "itemIds"
+    },
+    "wf_act_teleport_yellow": {
+      "kind": "effect",
+      "storage": "selection_tabs",
+      "defaults": {
+        "delay": 0,
+        "itemIds": []
+      },
+      "parameters": [],
+      "text": "",
+      "selection": "itemIds"
+    },
+    "wf_cnd_not_battlebz": {
+      "kind": "condition",
+      "storage": "empty",
+      "defaults": {},
+      "parameters": [],
+      "text": "",
+      "selection": ""
+    },
+    "wf_cnd_motto_contains": {
+      "kind": "condition",
+      "storage": "raw_text",
+      "defaults": {
+        "motto": ""
+      },
+      "parameters": [],
+      "text": "motto",
+      "selection": ""
+    },
+    "wf_cnd_not_battlebanzai": {
+      "kind": "condition",
+      "storage": "empty",
+      "defaults": {},
+      "parameters": [],
+      "text": "",
+      "selection": ""
+    },
+    "wf_cnd_freeze": {
+      "kind": "condition",
+      "storage": "empty",
+      "defaults": {},
+      "parameters": [],
+      "text": "",
+      "selection": ""
+    },
+    "wf_cnd_not_freeze": {
+      "kind": "condition",
+      "storage": "empty",
+      "defaults": {},
+      "parameters": [],
+      "text": "",
+      "selection": ""
+    },
+    "wf_cnd_habbo_has_rank": {
+      "kind": "condition",
+      "storage": "json",
+      "defaults": {
+        "badge": ""
+      },
+      "parameters": [],
+      "text": "badge",
+      "selection": ""
+    },
+    "wf_cnd_habbo_not_rank": {
+      "kind": "condition",
+      "storage": "json",
+      "defaults": {
+        "badge": ""
+      },
+      "parameters": [],
+      "text": "badge",
+      "selection": ""
+    },
+    "wf_cnd_not_habbo_has_diamonds": {
+      "kind": "condition",
+      "storage": "json",
+      "defaults": {
+        "effectId": 0
+      },
+      "parameters": [
+        "effectId"
+      ],
+      "text": "",
+      "selection": ""
+    },
+    "wf_cnd_not_habbo_has_credits": {
+      "kind": "condition",
+      "storage": "json",
+      "defaults": {
+        "effectId": 0
+      },
+      "parameters": [
+        "effectId"
+      ],
+      "text": "",
+      "selection": ""
+    },
+    "wf_cnd_not_habbo_has_duckets": {
+      "kind": "condition",
+      "storage": "json",
+      "defaults": {
+        "effectId": 0
+      },
+      "parameters": [
+        "effectId"
+      ],
+      "text": "",
+      "selection": ""
+    },
+    "wf_cnd_habbo_owns_badge": {
+      "kind": "condition",
+      "storage": "json",
+      "defaults": {
+        "badge": ""
+      },
+      "parameters": [],
+      "text": "badge",
+      "selection": ""
+    },
+    "wf_cnd_not_habbo_owns_badge": {
+      "kind": "condition",
+      "storage": "json",
+      "defaults": {
+        "badge": ""
+      },
+      "parameters": [],
+      "text": "badge",
+      "selection": ""
+    },
+    "wf_cnd_habbo_is_dancing": {
+      "kind": "condition",
+      "storage": "empty",
+      "defaults": {},
+      "parameters": [],
+      "text": "",
+      "selection": ""
+    },
+    "wf_cnd_not_habbo_is_dancing": {
+      "kind": "condition",
+      "storage": "empty",
+      "defaults": {},
+      "parameters": [],
+      "text": "",
+      "selection": ""
+    },
+    "wf_cnd_habbo_not_owns_furni": {
+      "kind": "condition",
+      "storage": "raw_text",
+      "defaults": {
+        "furni": ""
+      },
+      "parameters": [],
+      "text": "furni",
+      "selection": ""
+    },
+    "wf_cnd_habbo_owns_furni": {
+      "kind": "condition",
+      "storage": "raw_text",
+      "defaults": {
+        "furni": ""
+      },
+      "parameters": [],
+      "text": "furni",
+      "selection": ""
+    },
+    "wf_act_freeze_habbo": {
+      "kind": "effect",
+      "storage": "json",
+      "defaults": {
+        "message": "",
+        "delay": 0
+      },
+      "parameters": [],
+      "text": "message",
+      "selection": ""
+    },
+    "wf_act_unfreeze_habbo": {
+      "kind": "effect",
+      "storage": "json",
+      "defaults": {
+        "message": "",
+        "delay": 0
+      },
+      "parameters": [],
+      "text": "message",
+      "selection": ""
+    },
+    "wf_trg_says_command": {
+      "kind": "trigger",
+      "storage": "command_tabs",
+      "defaults": {
+        "ownerOnly": false,
+        "key": ""
+      },
+      "parameters": [
+        "ownerOnly"
+      ],
+      "text": "key",
+      "selection": ""
+    },
+    "wf_trg_idles": {
+      "kind": "trigger",
+      "storage": "empty",
+      "defaults": {},
+      "parameters": [],
+      "text": "",
+      "selection": ""
+    },
+    "wf_trg_unidles": {
+      "kind": "trigger",
+      "storage": "empty",
+      "defaults": {},
+      "parameters": [],
+      "text": "",
+      "selection": ""
+    },
+    "wf_trg_starts_dancing": {
+      "kind": "trigger",
+      "storage": "empty",
+      "defaults": {},
+      "parameters": [],
+      "text": "",
+      "selection": ""
+    },
+    "wf_trg_stops_dancing": {
+      "kind": "trigger",
+      "storage": "empty",
+      "defaults": {},
+      "parameters": [],
+      "text": "",
+      "selection": ""
+    },
+    "wf_trg_plus_walks_on_furni": {
+      "kind": "trigger",
+      "storage": "selection_colons",
+      "defaults": {
+        "itemIds": [],
+        "delay": 0
+      },
+      "parameters": [],
+      "text": "",
+      "selection": "itemIds"
+    },
+    "wf_trg_double_click_furni": {
+      "kind": "trigger",
+      "storage": "json",
+      "defaults": {
+        "itemIds": []
+      },
+      "parameters": [],
+      "text": "",
+      "selection": "itemIds"
+    },
+    "wf_act_execute_stack_custom": {
+      "kind": "effect",
+      "storage": "selection_tabs",
+      "defaults": {
+        "delay": 0,
+        "itemIds": []
+      },
+      "parameters": [],
+      "text": "",
+      "selection": "itemIds"
+    },
+    "wf_act_make_fast_walk": {
+      "kind": "effect",
+      "storage": "message_tabs",
+      "defaults": {
+        "message": "",
+        "delay": 0
+      },
+      "parameters": [],
+      "text": "message",
+      "selection": ""
+    },
+    "wf_cnd_not_date_rng_active": {
+      "kind": "condition",
+      "storage": "date_tabs",
+      "defaults": {
+        "startDate": 0,
+        "endDate": 0
+      },
+      "parameters": [
+        "startDate",
+        "endDate"
+      ],
+      "text": "",
+      "selection": ""
+    },
+    "wf_trg_user_exits_room": {
+      "kind": "trigger",
+      "storage": "json",
+      "defaults": {
+        "username": ""
+      },
+      "parameters": [],
+      "text": "username",
+      "selection": ""
+    },
+    "wf_act_rotate_user": {
+      "kind": "effect",
+      "storage": "json",
+      "defaults": {
+        "message": "",
+        "delay": 0
+      },
+      "parameters": [],
+      "text": "message",
+      "selection": ""
+    },
+    "wf_act_walk_to_furni": {
+      "kind": "effect",
+      "storage": "json",
+      "defaults": {
+        "delay": 0,
+        "itemIds": []
+      },
+      "parameters": [],
+      "text": "",
+      "selection": "itemIds"
+    },
+    "wf_act_move_rotate": {
+      "kind": "effect",
+      "storage": "movement",
+      "defaults": {
+        "delay": 0,
+        "itemIds": [],
+        "direction": 0,
+        "rotation": 0
+      },
+      "parameters": [
+        "direction",
+        "rotation"
+      ],
+      "text": "",
+      "selection": "itemIds"
+    },
+    "wf_act_chase": {
+      "kind": "effect",
+      "storage": "movement",
+      "defaults": {
+        "delay": 0,
+        "itemIds": []
+      },
+      "parameters": [],
+      "text": "",
+      "selection": "itemIds"
+    },
+    "wf_act_flee": {
+      "kind": "effect",
+      "storage": "movement",
+      "defaults": {
+        "delay": 0,
+        "itemIds": []
+      },
+      "parameters": [],
+      "text": "",
+      "selection": "itemIds"
+    },
+    "wf_act_move_to_dir": {
+      "kind": "effect",
+      "storage": "movement",
+      "defaults": {
+        "start_direction": "NORTH",
+        "blocked_action": 0,
+        "items": [],
+        "delay": 0
+      },
+      "parameters": [
+        "start_direction",
+        "blocked_action"
+      ],
+      "text": "",
+      "selection": "items"
+    },
+    "wf_act_move_furni_to": {
+      "kind": "effect",
+      "storage": "movement",
+      "defaults": {
+        "delay": 0,
+        "itemIds": [],
+        "direction": 0,
+        "spacing": 1
+      },
+      "parameters": [
+        "direction",
+        "spacing"
+      ],
+      "text": "",
+      "selection": "itemIds"
+    },
+    "wf_act_dont_chase": {
+      "kind": "effect",
+      "storage": "movement",
+      "defaults": {
+        "delay": 0,
+        "itemIds": []
+      },
+      "parameters": [],
+      "text": "",
+      "selection": "itemIds"
+    },
+    "wf_act_dont_chase_top": {
+      "kind": "effect",
+      "storage": "movement",
+      "defaults": {
+        "delay": 0,
+        "itemIds": []
+      },
+      "parameters": [],
+      "text": "",
+      "selection": "itemIds"
+    },
+    "wf_act_move_furni_xyz": {
+      "kind": "effect",
+      "storage": "movement",
+      "defaults": {
+        "delay": 0,
+        "itemIds": [],
+        "message": ""
+      },
+      "parameters": [],
+      "text": "message",
+      "selection": "itemIds"
+    },
+    "wf_act_tp_furni_to_habbo": {
+      "kind": "effect",
+      "storage": "movement",
+      "defaults": {
+        "delay": 0,
+        "itemIds": []
+      },
+      "parameters": [],
+      "text": "",
+      "selection": "itemIds"
+    },
+    "wf_act_raise_furni": {
+      "kind": "effect",
+      "storage": "movement",
+      "defaults": {
+        "itemIds": [],
+        "offset": 0
+      },
+      "parameters": [],
+      "text": "",
+      "selection": "itemIds"
+    },
+    "wf_act_lower_furni": {
+      "kind": "effect",
+      "storage": "movement",
+      "defaults": {
+        "itemIds": [],
+        "offset": 0
+      },
+      "parameters": [],
+      "text": "",
+      "selection": "itemIds"
+    },
+    "wf_act_give_score": {
+      "kind": "effect",
+      "storage": "json",
+      "defaults": {
+        "delay": 0,
+        "score": 0,
+        "count": 0
+      },
+      "parameters": [
+        "score",
+        "count"
+      ],
+      "text": "",
+      "selection": ""
+    },
+    "wf_act_give_score_tm": {
+      "kind": "effect",
+      "storage": "json",
+      "defaults": {
+        "delay": 0,
+        "score": 0,
+        "count": 0,
+        "team": "RED"
+      },
+      "parameters": [
+        "score",
+        "count",
+        "team"
+      ],
+      "text": "",
+      "selection": ""
+    },
+    "wf_act_give_score_pp": {
+      "kind": "effect",
+      "storage": "message_tabs",
+      "defaults": {
+        "delay": 0,
+        "message": "0"
+      },
+      "parameters": [],
+      "text": "message",
+      "selection": ""
+    },
+    "wf_act_custom_addhighscore": {
+      "kind": "effect",
+      "storage": "json",
+      "defaults": {
+        "delay": 0,
+        "score": 0,
+        "count": 0
+      },
+      "parameters": [
+        "score",
+        "count"
+      ],
+      "text": "",
+      "selection": ""
+    },
+    "wf_act_reset_highscores": {
+      "kind": "effect",
+      "storage": "message_tabs",
+      "defaults": {
+        "delay": 0,
+        "message": ""
+      },
+      "parameters": [],
+      "text": "message",
+      "selection": ""
+    },
+    "wf_act_end_game": {
+      "kind": "effect",
+      "storage": "delay_int",
+      "defaults": {
+        "delay": 0
+      },
+      "parameters": [],
+      "text": "",
+      "selection": ""
+    },
+    "wf_act_stop_counter": {
+      "kind": "effect",
+      "storage": "selection_tabs",
+      "defaults": {
+        "delay": 0,
+        "itemIds": []
+      },
+      "parameters": [],
+      "text": "",
+      "selection": "itemIds"
+    },
+    "wf_act_give_reward": {
+      "kind": "effect",
+      "storage": "json",
+      "defaults": {
+        "delay": 0,
+        "limit": 0,
+        "given": 0,
+        "reward_time": 0,
+        "unique_rewards": false,
+        "limit_interval": 0,
+        "rewards": []
+      },
+      "parameters": [
+        "reward_time",
+        "unique_rewards",
+        "limit",
+        "limit_interval"
+      ],
+      "text": "rewards",
+      "selection": ""
+    },
+    "wf_act_bot_teleport": {
+      "kind": "effect",
+      "storage": "json",
+      "defaults": {
+        "botName": "",
+        "delay": 0,
+        "itemIds": []
+      },
+      "parameters": [],
+      "text": "botName",
+      "selection": "itemIds"
+    },
+    "wf_act_bot_move": {
+      "kind": "effect",
+      "storage": "json",
+      "defaults": {
+        "botName": "",
+        "delay": 0,
+        "itemIds": []
+      },
+      "parameters": [],
+      "text": "botName",
+      "selection": "itemIds"
+    },
+    "wf_act_bot_talk": {
+      "kind": "effect",
+      "storage": "json",
+      "defaults": {
+        "botName": "",
+        "delay": 0,
+        "mode": 0,
+        "message": ""
+      },
+      "parameters": [
+        "mode"
+      ],
+      "text": "botName",
+      "selection": ""
+    },
+    "wf_act_bot_give_handitem": {
+      "kind": "effect",
+      "storage": "json",
+      "defaults": {
+        "botName": "",
+        "delay": 0,
+        "handItem": 0
+      },
+      "parameters": [
+        "handItem"
+      ],
+      "text": "botName",
+      "selection": ""
+    },
+    "wf_act_bot_follow_avatar": {
+      "kind": "effect",
+      "storage": "json",
+      "defaults": {
+        "botName": "",
+        "delay": 0,
+        "mode": 0
+      },
+      "parameters": [
+        "mode"
+      ],
+      "text": "botName",
+      "selection": ""
+    },
+    "wf_act_bot_clothes": {
+      "kind": "effect",
+      "storage": "json",
+      "defaults": {
+        "botName": "",
+        "delay": 0,
+        "look": ""
+      },
+      "parameters": [],
+      "text": "botName",
+      "selection": ""
+    },
+    "wf_act_bot_talk_to_avatar": {
+      "kind": "effect",
+      "storage": "json",
+      "defaults": {
+        "botName": "",
+        "delay": 0,
+        "mode": 0,
+        "message": ""
+      },
+      "parameters": [
+        "mode"
+      ],
+      "text": "botName",
+      "selection": ""
+    },
+    "wf_act_make_pet": {
+      "kind": "effect",
+      "storage": "message_tabs",
+      "defaults": {
+        "message": "",
+        "delay": 0
+      },
+      "parameters": [],
+      "text": "message",
+      "selection": ""
+    },
+    "wf_act_give_credits": {
+      "kind": "effect",
+      "storage": "message_tabs",
+      "defaults": {
+        "delay": 0,
+        "message": "0"
+      },
+      "parameters": [],
+      "text": "message",
+      "selection": ""
+    },
+    "wf_act_give_duckets": {
+      "kind": "effect",
+      "storage": "message_tabs",
+      "defaults": {
+        "delay": 0,
+        "message": "0"
+      },
+      "parameters": [],
+      "text": "message",
+      "selection": ""
+    },
+    "wf_act_give_diamonds": {
+      "kind": "effect",
+      "storage": "message_tabs",
+      "defaults": {
+        "delay": 0,
+        "message": "0"
+      },
+      "parameters": [],
+      "text": "message",
+      "selection": ""
+    },
+    "wf_act_give_badge": {
+      "kind": "effect",
+      "storage": "message_tabs",
+      "defaults": {
+        "delay": 0,
+        "message": ""
+      },
+      "parameters": [],
+      "text": "message",
+      "selection": ""
+    },
+    "wf_act_remove_badge": {
+      "kind": "effect",
+      "storage": "message_tabs",
+      "defaults": {
+        "delay": 0,
+        "message": ""
+      },
+      "parameters": [],
+      "text": "message",
+      "selection": ""
+    },
+    "wf_act_remove_furni_inventory": {
+      "kind": "effect",
+      "storage": "message_tabs",
+      "defaults": {
+        "delay": 0,
+        "message": ""
+      },
+      "parameters": [],
+      "text": "message",
+      "selection": ""
+    },
+    "wf_act_give_achievement": {
+      "kind": "effect",
+      "storage": "message_tabs",
+      "defaults": {
+        "delay": 0,
+        "message": "ach_achievement:points <- Points are optional"
+      },
+      "parameters": [],
+      "text": "message",
+      "selection": ""
+    },
+    "wf_act_give_respect": {
+      "kind": "effect",
+      "storage": "json",
+      "defaults": {
+        "delay": 0,
+        "amount": 0
+      },
+      "parameters": [],
+      "text": "amount",
+      "numericText": true,
+      "selection": ""
+    },
+    "wf_act_kick_user": {
+      "kind": "effect",
+      "storage": "json",
+      "defaults": {
+        "delay": 0,
+        "message": ""
+      },
+      "parameters": [],
+      "text": "message",
+      "selection": ""
+    },
+    "wf_act_mute_triggerer": {
+      "kind": "effect",
+      "storage": "json",
+      "defaults": {
+        "delay": 0,
+        "length": 5,
+        "message": ""
+      },
+      "parameters": [
+        "length"
+      ],
+      "text": "message",
+      "selection": ""
+    },
+    "wf_act_toggle_to_rnd": {
+      "kind": "effect",
+      "storage": "json",
+      "defaults": {
+        "delay": 0,
+        "itemIds": []
+      },
+      "parameters": [],
+      "text": "",
+      "selection": "itemIds"
+    },
+    "wf_act_toggle_state_random": {
+      "kind": "effect",
+      "storage": "selection_tabs",
+      "defaults": {
+        "delay": 0,
+        "itemIds": []
+      },
+      "parameters": [],
+      "text": "",
+      "selection": "itemIds"
+    },
+    "wf_act_roller_speed": {
+      "kind": "effect",
+      "storage": "message_tabs",
+      "defaults": {
+        "delay": 0,
+        "message": "4"
+      },
+      "parameters": [],
+      "text": "message",
+      "selection": ""
+    },
+    "wf_act_forward_user": {
+      "kind": "effect",
+      "storage": "message_tabs",
+      "defaults": {
+        "delay": 0,
+        "message": ""
+      },
+      "parameters": [],
+      "text": "message",
+      "selection": ""
+    },
+    "wf_act_open_habbo_pages": {
+      "kind": "effect",
+      "storage": "message_tabs",
+      "defaults": {
+        "delay": 0,
+        "message": ""
+      },
+      "parameters": [],
+      "text": "message",
+      "selection": ""
+    },
+    "wf_act_send_bubble": {
+      "kind": "effect",
+      "storage": "message_tabs",
+      "defaults": {
+        "delay": 0,
+        "message": ""
+      },
+      "parameters": [],
+      "text": "message",
+      "selection": ""
+    },
+    "wf_act_toggle_moodlight": {
+      "kind": "effect",
+      "storage": "message_tabs",
+      "defaults": {
+        "delay": 0,
+        "message": ""
+      },
+      "parameters": [],
+      "text": "message",
+      "selection": ""
+    },
+    "wf_act_give_enable": {
+      "kind": "effect",
+      "storage": "message_tabs",
+      "defaults": {
+        "delay": 0,
+        "message": ""
+      },
+      "parameters": [],
+      "text": "message",
+      "selection": ""
+    },
+    "wf_act_make_dance": {
+      "kind": "effect",
+      "storage": "message_tabs",
+      "defaults": {
+        "delay": 0,
+        "message": ""
+      },
+      "parameters": [],
+      "text": "message",
+      "selection": ""
+    },
+    "wf_act_show_message_room": {
+      "kind": "effect",
+      "storage": "message_tabs",
+      "defaults": {
+        "delay": 0,
+        "message": ""
+      },
+      "parameters": [],
+      "text": "message",
+      "selection": ""
+    },
+    "wf_act_give_experience": {
+      "kind": "effect",
+      "storage": "message_tabs",
+      "defaults": {
+        "delay": 0,
+        "message": ""
+      },
+      "parameters": [],
+      "text": "message",
+      "selection": ""
+    },
+    "wf_act_roll_dice": {
+      "kind": "effect",
+      "storage": "selection_tabs",
+      "defaults": {
+        "delay": 0,
+        "itemIds": []
+      },
+      "parameters": [],
+      "text": "",
+      "selection": "itemIds"
+    },
+    "wf_act_plus_match_furni_state": {
+      "kind": "effect",
+      "storage": "snapshots_height",
+      "defaults": {
+        "delay": 0,
+        "state": false,
+        "direction": false,
+        "position": false,
+        "settings": []
+      },
+      "parameters": [
+        "state",
+        "direction",
+        "position"
+      ],
+      "text": "",
+      "selection": "settings"
+    },
+    "wf_act_match_to_sshot_height": {
+      "kind": "effect",
+      "storage": "snapshots_height",
+      "defaults": {
+        "delay": 0,
+        "state": false,
+        "direction": false,
+        "position": false,
+        "settings": []
+      },
+      "parameters": [
+        "state",
+        "direction",
+        "position"
+      ],
+      "text": "",
+      "selection": "settings"
+    },
+    "wf_act_close_dice": {
+      "kind": "effect",
+      "storage": "selection_tabs",
+      "defaults": {
+        "delay": 0,
+        "itemIds": []
+      },
+      "parameters": [],
+      "text": "",
+      "selection": "itemIds"
+    }
+  }
+}

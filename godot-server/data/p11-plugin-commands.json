@@ -1,0 +1,922 @@
+[
+  {
+    "id": "Bank",
+    "name": "Bank",
+    "author": "ArpyAge",
+    "commands": [
+      {
+        "class": "BankDepositCommand",
+        "qualified_class": "com.furnibuilder.bank.commands.BankDepositCommand",
+        "permission": "cmd_bank_deposit",
+        "aliases": [
+          "bankdeposit"
+        ],
+        "text_key": "bank.cmd_bank_deposit.keys"
+      },
+      {
+        "class": "BankWithdrawCommand",
+        "qualified_class": "com.furnibuilder.bank.commands.BankWithdrawCommand",
+        "permission": "cmd_bank_withdraw",
+        "aliases": [
+          "bankwithdraw"
+        ],
+        "text_key": "bank.cmd_bank_withdraw.keys"
+      },
+      {
+        "class": "BankBalanceCommand",
+        "qualified_class": "com.furnibuilder.bank.commands.BankBalanceCommand",
+        "permission": "cmd_bank_balance",
+        "aliases": [
+          "bankbalance"
+        ],
+        "text_key": "bank.cmd_bank_balance.keys"
+      }
+    ]
+  },
+  {
+    "id": "BuildHeight",
+    "name": "BuildHeight Command",
+    "author": "ArpyAge",
+    "commands": [
+      {
+        "class": "BuildHeightCommand",
+        "qualified_class": "com.furnibuilder.buildheight.commands.BuildHeightCommand",
+        "permission": "cmd_buildheight",
+        "aliases": [
+          "buildheight",
+          "bh"
+        ],
+        "text_key": "building.cmd_buildheight.keys"
+      }
+    ]
+  },
+  {
+    "id": "Carpet",
+    "name": "Carpet Command",
+    "author": "ArpyAge#0397",
+    "commands": [
+      {
+        "class": "CarpetCommand",
+        "qualified_class": "com.furnibuilder.carpet.commands.CarpetCommand",
+        "permission": "cmd_carpet",
+        "aliases": [
+          "carpet"
+        ],
+        "text_key": "carpet.cmd_carpet.keys"
+      }
+    ]
+  },
+  {
+    "id": "CataloguePage",
+    "name": "Catalogue Page Command",
+    "author": "ArpyAge",
+    "commands": [
+      {
+        "class": "CataloguePageCommand",
+        "qualified_class": "com.furnibuilder.cataloguepage.commands.CataloguePageCommand",
+        "permission": "cmd_catapage",
+        "aliases": [
+          "catapage"
+        ],
+        "text_key": "cata.cmd_catapage.keys"
+      }
+    ]
+  },
+  {
+    "id": "CloseRoom",
+    "name": "Close/Open Room Command",
+    "author": "ArpyAge",
+    "commands": [
+      {
+        "class": "CloseRoomCommand",
+        "qualified_class": "com.furnibuilder.closeroom.commands.CloseRoomCommand",
+        "permission": "cmd_closeroom",
+        "aliases": [
+          "closeroom"
+        ],
+        "text_key": "closeroom.cmd_closeroom.keys"
+      },
+      {
+        "class": "OpenRoomCommand",
+        "qualified_class": "com.furnibuilder.closeroom.commands.OpenRoomCommand",
+        "permission": "cmd_openroom",
+        "aliases": [
+          "openroom"
+        ],
+        "text_key": "closeroom.cmd_openroom.keys"
+      }
+    ]
+  },
+  {
+    "id": "CommandBuilder",
+    "name": "Command Builder",
+    "author": "ArpyAge",
+    "commands": [
+      {
+        "class": "UpdateCommandsCommand",
+        "qualified_class": "com.furnibuilder.commandbuilder.commands.UpdateCommandsCommand",
+        "permission": "cmd_update_commands",
+        "aliases": [
+          "update_commands"
+        ],
+        "text_key": "custom.commands.cmd_update_commands.keys"
+      }
+    ]
+  },
+  {
+    "id": "Commands",
+    "name": "Commands",
+    "author": "ArpyAge",
+    "commands": [
+      {
+        "class": "CommandsCommand",
+        "qualified_class": "com.furnibuilder.commands.commands.CommandsCommand",
+        "permission": "cmd_commands_alpha",
+        "aliases": [
+          "commandes"
+        ],
+        "text_key": "commands.cmd_commands_alpha.keys"
+      }
+    ]
+  },
+  {
+    "id": "ConvertDuckets",
+    "name": "Convert Command",
+    "author": "ArpyAge",
+    "commands": [
+      {
+        "class": "ConvertCommand",
+        "qualified_class": "com.furnibuilder.convertduckets.commands.ConvertCommand",
+        "permission": "cmd_convert",
+        "aliases": [
+          "convert",
+          "convertduckets"
+        ],
+        "text_key": "convert.cmd_convert.keys"
+      }
+    ]
+  },
+  {
+    "id": "CurrencyCommands",
+    "name": "Currency Commands",
+    "author": "ArpyAge",
+    "commands": [
+      {
+        "class": "Currency1Command",
+        "qualified_class": "com.furnibuilder.currencycommands.commands.Currency1Command",
+        "permission": "cmd_points_type1",
+        "aliases": [
+          "pointsgaming"
+        ],
+        "text_key": "currency.cmd_points_type1.keys"
+      },
+      {
+        "class": "Currency2Command",
+        "qualified_class": "com.furnibuilder.currencycommands.commands.Currency2Command",
+        "permission": "cmd_points_type2",
+        "aliases": [
+          "nuage"
+        ],
+        "text_key": "currency.cmd_points_type2.keys"
+      }
+    ]
+  },
+  {
+    "id": "CustomChats",
+    "name": "Off/In Command",
+    "author": "ArpyAge",
+    "commands": [
+      {
+        "class": "InCommand",
+        "qualified_class": "com.furnibuilder.customchats.commands.InCommand",
+        "permission": "cmd_in",
+        "aliases": [
+          "bleu"
+        ],
+        "text_key": "chats.cmd_in.keys"
+      },
+      {
+        "class": "OffCommand",
+        "qualified_class": "com.furnibuilder.customchats.commands.OffCommand",
+        "permission": "cmd_off",
+        "aliases": [
+          "jaune"
+        ],
+        "text_key": "chats.cmd_off.keys"
+      }
+    ]
+  },
+  {
+    "id": "Dice",
+    "name": "Dice Commands",
+    "author": "ArpyAge",
+    "commands": [
+      {
+        "class": "CloseDiceCommand",
+        "qualified_class": "com.furnibuilder.dice.commands.CloseDiceCommand",
+        "permission": "cmd_closedice",
+        "aliases": [
+          "closedice",
+          "cd"
+        ],
+        "text_key": "dice.cmd_closedice.keys"
+      },
+      {
+        "class": "CloseAllDiceCommand",
+        "qualified_class": "com.furnibuilder.dice.commands.CloseAllDiceCommand",
+        "permission": "cmd_closealldice",
+        "aliases": [
+          "closealldice",
+          "cad"
+        ],
+        "text_key": "dice.cmd_closealldice.keys"
+      },
+      {
+        "class": "RollDiceCommand",
+        "qualified_class": "com.furnibuilder.dice.commands.RollDiceCommand",
+        "permission": "cmd_rolldice",
+        "aliases": [
+          "rolldice",
+          "rd"
+        ],
+        "text_key": "dice.cmd_rolldice.keys"
+      },
+      {
+        "class": "RollAllDiceCommand",
+        "qualified_class": "com.furnibuilder.dice.commands.RollAllDiceCommand",
+        "permission": "cmd_rollalldice",
+        "aliases": [
+          "rollalldice",
+          "rad"
+        ],
+        "text_key": "dice.cmd_rollalldice.keys"
+      }
+    ]
+  },
+  {
+    "id": "DiscordLink",
+    "name": "Discord Command",
+    "author": "ArpyAge",
+    "commands": [
+      {
+        "class": "DiscordCommand",
+        "qualified_class": "com.furnibuilder.discordlink.commands.DiscordCommand",
+        "permission": "cmd_discord_link",
+        "aliases": [
+          "discord"
+        ],
+        "text_key": "discord.cmd_discord_link.keys"
+      }
+    ]
+  },
+  {
+    "id": "FindFurni",
+    "name": "FindFurni (ArpyAge#0397 Discord for Custom Plugins)",
+    "author": "ArpyAge",
+    "commands": [
+      {
+        "class": "FindFurniCommand",
+        "qualified_class": "com.furnibuilder.findfurni.commands.FindFurniCommand",
+        "permission": "cmd_findfurni",
+        "aliases": [
+          "findfurni"
+        ],
+        "text_key": "findfurni.cmd_findfurni.keys"
+      }
+    ]
+  },
+  {
+    "id": "ForceName",
+    "name": "Force Name Command",
+    "author": "ArpyAge",
+    "commands": [
+      {
+        "class": "ForceNameCommand",
+        "qualified_class": "com.furnibuilder.forcename.commands.ForceNameCommand",
+        "permission": "cmd_forcename",
+        "aliases": [
+          "forcename"
+        ],
+        "text_key": "name.cmd_forcename.keys"
+      }
+    ]
+  },
+  {
+    "id": "fun-commands-1",
+    "name": "Fun Commands",
+    "author": "Krews.org",
+    "commands": [
+      {
+        "class": "AfkCommand",
+        "qualified_class": "com.eu.habbo.funcommands.commands.AfkCommand",
+        "permission": "cmd_afk",
+        "aliases": [
+          "brb",
+          "afk",
+          ""
+        ],
+        "text_key": "fun.cmd_afk.keys"
+      }
+    ]
+  },
+  {
+    "id": "FurniData",
+    "name": "Furnidata Command",
+    "author": "ArpyAge",
+    "commands": [
+      {
+        "class": "FurniDataCommand",
+        "qualified_class": "eu.furnibuilder.furnidata.FurniDataCommand",
+        "permission": "cmd_furnidata",
+        "aliases": [
+          "furnidata"
+        ],
+        "text_key": "furnidata.cmd_furnidata.keys"
+      }
+    ]
+  },
+  {
+    "id": "game-command-1",
+    "name": "Game Command for DenwerX",
+    "author": "Harmonic from Krews.org",
+    "commands": [
+      {
+        "class": "GameCommand",
+        "qualified_class": "com.eu.habbo.gamecommand.commands.GameCommand",
+        "permission": "cmd_game",
+        "aliases": [
+          "game"
+        ],
+        "text_key": "commands.keys.cmd_game"
+      }
+    ]
+  },
+  {
+    "id": "GiveInventory",
+    "name": "Give Inventory Command",
+    "author": "ArpyAge",
+    "commands": [
+      {
+        "class": "GiveInventoryCommand",
+        "qualified_class": "com.furnibuilder.giveinventory.commands.GiveInventoryCommand",
+        "permission": "cmd_give_inventory",
+        "aliases": [
+          "giveinventory"
+        ],
+        "text_key": "inventory.cmd_give_inventory.keys"
+      }
+    ]
+  },
+  {
+    "id": "GroupWhisper",
+    "name": "Group Whisper",
+    "author": "ArpyAge",
+    "commands": [
+      {
+        "class": "AddWhisperCommand",
+        "qualified_class": "com.furnibuilder.groupwhisper.commands.AddWhisperCommand",
+        "permission": "cmd_addwhisper",
+        "aliases": [
+          "addwhisper"
+        ],
+        "text_key": "group.cmd_addwhisper.keys"
+      },
+      {
+        "class": "DelWhisperCommand",
+        "qualified_class": "com.furnibuilder.groupwhisper.commands.DelWhisperCommand",
+        "permission": "cmd_delwhisper",
+        "aliases": [
+          "delwhisper"
+        ],
+        "text_key": "group.cmd_delwhisper.keys"
+      },
+      {
+        "class": "GroupWhisperCommand",
+        "qualified_class": "com.furnibuilder.groupwhisper.commands.GroupWhisperCommand",
+        "permission": "cmd_groupwhisper",
+        "aliases": [
+          "groupwhisper"
+        ],
+        "text_key": "group.cmd_groupwhisper.keys"
+      }
+    ]
+  },
+  {
+    "id": "Invite",
+    "name": "Invite Command",
+    "author": "ArpyAge",
+    "commands": [
+      {
+        "class": "InviteCommand",
+        "qualified_class": "com.furnibuilder.invite.commands.InviteCommand",
+        "permission": "cmd_invite",
+        "aliases": [
+          "invite"
+        ],
+        "text_key": "invite.cmd_invite.keys"
+      }
+    ]
+  },
+  {
+    "id": "Javascript-Plugin-1.0-SNAPSHOT",
+    "name": "Javascript Plugin",
+    "author": "skeletor",
+    "commands": [
+      {
+        "class": "CmdCommand",
+        "qualified_class": "com.skeletor.plugin.javascript.commands.CmdCommand",
+        "permission": "cmd_commands",
+        "aliases": [
+          "cmd",
+          "command",
+          "cmds",
+          "commands"
+        ],
+        "text_key": null
+      }
+    ]
+  },
+  {
+    "id": "JavascriptMention",
+    "name": "Javascript Mention",
+    "author": "ArpyAge#0397",
+    "commands": [
+      {
+        "class": "DisableMentionsCommand",
+        "qualified_class": "com.furnibuilder.javascriptmention.commands.DisableMentionsCommand",
+        "permission": "cmd_disablementions",
+        "aliases": [
+          "disablementions"
+        ],
+        "text_key": "usersettings.cmd_disablementions.keys"
+      },
+      {
+        "class": "MentionsCommand",
+        "qualified_class": "com.furnibuilder.javascriptmention.commands.MentionsCommand",
+        "permission": "cmd_mentions",
+        "aliases": [
+          "mentions"
+        ],
+        "text_key": null
+      }
+    ]
+  },
+  {
+    "id": "JavascriptSellRoom",
+    "name": "Javascript Sell Room",
+    "author": "ArpyAge#0397",
+    "commands": [
+      {
+        "class": "SellRoomCommand",
+        "qualified_class": "com.furnibuilder.javascriptsellroom.commands.SellRoomCommand",
+        "permission": "cmd_sellroom",
+        "aliases": [
+          "vendre"
+        ],
+        "text_key": "sellroom.cmd_sellroom.keys"
+      },
+      {
+        "class": "BuyRoomCommand",
+        "qualified_class": "com.furnibuilder.javascriptsellroom.commands.BuyRoomCommand",
+        "permission": "cmd_buyroom",
+        "aliases": [
+          "acheter"
+        ],
+        "text_key": "sellroom.cmd_buyroom.keys"
+      },
+      {
+        "class": "StopSellingCommand",
+        "qualified_class": "com.furnibuilder.javascriptsellroom.commands.StopSellingCommand",
+        "permission": "cmd_stopselling",
+        "aliases": [
+          "stopvendre"
+        ],
+        "text_key": "sellroom.cmd_stopselling.keys"
+      }
+    ]
+  },
+  {
+    "id": "KickCommand",
+    "name": "Kick Command",
+    "author": "ArpyAge",
+    "commands": [
+      {
+        "class": "RealKickCommand",
+        "qualified_class": "com.furnibuilder.kickcommand.commands.RealKickCommand",
+        "permission": "cmd_kicking",
+        "aliases": [
+          "exclure"
+        ],
+        "text_key": "kick.cmd_kicking.keys"
+      }
+    ]
+  },
+  {
+    "id": "LevelSystem",
+    "name": "Levelsystem for habboworld.be",
+    "author": "ArpyAge#0397",
+    "commands": [
+      {
+        "class": "UpdateRewardsCommand",
+        "qualified_class": "com.furnibuilder.levelsystem.commands.UpdateRewardsCommand",
+        "permission": "cmd_update_ls_rewards",
+        "aliases": [
+          "update_rewards"
+        ],
+        "text_key": "ls.cmd_update_ls_rewards.keys"
+      },
+      {
+        "class": "UpdateNameColorsCommand",
+        "qualified_class": "com.furnibuilder.levelsystem.commands.UpdateNameColorsCommand",
+        "permission": "cmd_update_ls_name_colors",
+        "aliases": [
+          "update_name_colors"
+        ],
+        "text_key": "ls.cmd_update_ls_name_colors.keys"
+      },
+      {
+        "class": "UpdatePrefixesCommand",
+        "qualified_class": "com.furnibuilder.levelsystem.commands.UpdatePrefixesCommand",
+        "permission": "cmd_update_ls_prefixes",
+        "aliases": [
+          "update_prefixes"
+        ],
+        "text_key": "ls.cmd_update_ls_prefixes.keys"
+      },
+      {
+        "class": "ToggleLevelCommand",
+        "qualified_class": "com.furnibuilder.levelsystem.commands.ToggleLevelCommand",
+        "permission": "cmd_ls_toggle_level",
+        "aliases": [
+          "togglelevel"
+        ],
+        "text_key": "ls.cmd_ls_toggle_level.keys"
+      },
+      {
+        "class": "NameColorCommand",
+        "qualified_class": "com.furnibuilder.levelsystem.commands.NameColorCommand",
+        "permission": "cmd_ls_name_color",
+        "aliases": [
+          "namecolor"
+        ],
+        "text_key": "ls.cmd_ls_name_color.keys"
+      },
+      {
+        "class": "PrefixCommand",
+        "qualified_class": "com.furnibuilder.levelsystem.commands.PrefixCommand",
+        "permission": "cmd_ls_prefix",
+        "aliases": [
+          "prefix"
+        ],
+        "text_key": "ls.cmd_ls_prefix.keys"
+      },
+      {
+        "class": "NameColorsCommand",
+        "qualified_class": "com.furnibuilder.levelsystem.commands.NameColorsCommand",
+        "permission": "cmd_ls_name_colors",
+        "aliases": [
+          "namecolors"
+        ],
+        "text_key": "ls.cmd_ls_name_colors.keys"
+      },
+      {
+        "class": "PrefixesCommand",
+        "qualified_class": "com.furnibuilder.levelsystem.commands.PrefixesCommand",
+        "permission": "cmd_ls_prefixes",
+        "aliases": [
+          "prefixes"
+        ],
+        "text_key": "ls.cmd_ls_prefixes.keys"
+      },
+      {
+        "class": "GiveExperienceCommand",
+        "qualified_class": "com.furnibuilder.levelsystem.commands.GiveExperienceCommand",
+        "permission": "cmd_ls_give_experience",
+        "aliases": [
+          "give_xp",
+          "give_experience"
+        ],
+        "text_key": "ls.cmd_ls_give_experience.keys"
+      },
+      {
+        "class": "GiveNameColorCommand",
+        "qualified_class": "com.furnibuilder.levelsystem.commands.GiveNameColorCommand",
+        "permission": "cmd_ls_give_name_color",
+        "aliases": [
+          "give_namecolor"
+        ],
+        "text_key": "ls.cmd_ls_give_name_color.keys"
+      },
+      {
+        "class": "GivePrefixCommand",
+        "qualified_class": "com.furnibuilder.levelsystem.commands.GivePrefixCommand",
+        "permission": "cmd_ls_give_prefix",
+        "aliases": [
+          "give_prefix"
+        ],
+        "text_key": "ls.cmd_ls_give_prefix.keys"
+      },
+      {
+        "class": "MassExperienceCommand",
+        "qualified_class": "com.furnibuilder.levelsystem.commands.MassExperienceCommand",
+        "permission": "cmd_ls_mass_experience",
+        "aliases": [
+          "mass_xp",
+          "mass_experience"
+        ],
+        "text_key": "ls.cmd_ls_mass_experience.keys"
+      }
+    ]
+  },
+  {
+    "id": "ModTag",
+    "name": "Moderator Tagging",
+    "author": "ArpyAge",
+    "commands": [
+      {
+        "class": "EnableModAlertCommand",
+        "qualified_class": "com.furnibuilder.modtag.commands.EnableModAlertCommand",
+        "permission": "cmd_enable_mod_alert",
+        "aliases": [
+          "enablemodalert"
+        ],
+        "text_key": "modtag.cmd_enable_mod_alert.keys"
+      },
+      {
+        "class": "DisableModAlertCommand",
+        "qualified_class": "com.furnibuilder.modtag.commands.DisableModAlertCommand",
+        "permission": "cmd_disable_mod_alert",
+        "aliases": [
+          "disablemodalert"
+        ],
+        "text_key": "modtag.cmd_disable_mod_alert.keys"
+      }
+    ]
+  },
+  {
+    "id": "IpShadowBan",
+    "name": "Ip Shadow Ban",
+    "author": "ArpyAge",
+    "commands": [
+      {
+        "class": "ShadowBanCommand",
+        "qualified_class": "com.furnibuilder.ipshadowban.commands.ShadowBanCommand",
+        "permission": "cmd_shadowban",
+        "aliases": ["ipshadowban"],
+        "text_key": "shadowban.cmd_shadowban.keys"
+      },
+      {
+        "class": "IpShadowBanCommand",
+        "qualified_class": "com.furnibuilder.ipshadowban.commands.IpShadowBanCommand",
+        "permission": "cmd_ipshadowban",
+        "aliases": ["ipshadowban"],
+        "text_key": "shadowban.cmd_ipshadowban.keys"
+      },
+      {
+        "class": "UnShadowBanCommand",
+        "qualified_class": "com.furnibuilder.ipshadowban.commands.UnShadowBanCommand",
+        "permission": "cmd_unshadowban",
+        "aliases": ["unshadowban"],
+        "text_key": "shadowban.cmd_unshadowban.keys"
+      }
+    ]
+  },
+  {
+    "id": "TicketAlert",
+    "name": "Ticket Alert",
+    "author": "ArpyAge",
+    "commands": []
+  },
+  {
+    "id": "Packs",
+    "name": "Packs",
+    "author": "ArpyAge",
+    "commands": [
+      {
+        "class": "GivePackCommand",
+        "qualified_class": "com.furnibuilder.packs.commands.GivePackCommand",
+        "permission": "cmd_give_pack",
+        "aliases": [
+          "givepack"
+        ],
+        "text_key": "packs.cmd_give_pack.keys"
+      },
+      {
+        "class": "UpdatePacksCommand",
+        "qualified_class": "com.furnibuilder.packs.commands.UpdatePacksCommand",
+        "permission": "cmd_update_packs",
+        "aliases": [
+          "update_packs"
+        ],
+        "text_key": "packs.cmd_update_packs.keys"
+      }
+    ]
+  },
+  {
+    "id": "Pickup",
+    "name": "Pickup Command",
+    "author": "ArpyAge",
+    "commands": [
+      {
+        "class": "PickupCommand",
+        "qualified_class": "com.furnibuilder.pickup.commands.PickupCommand",
+        "permission": "cmd_pickup",
+        "aliases": [
+          "pickup"
+        ],
+        "text_key": "pickup.cmd_pickup.keys"
+      }
+    ]
+  },
+  {
+    "id": "Points",
+    "name": "1 Point Command",
+    "author": "ArpyAge",
+    "commands": [
+      {
+        "class": "PointsCommand",
+        "qualified_class": "com.furnibuilder.points.commands.PointsCommand",
+        "permission": "cmd_points1",
+        "aliases": [
+          "gaming"
+        ],
+        "text_key": "points.cmd_points1.keys"
+      }
+    ]
+  },
+  {
+    "id": "PrivateLogs",
+    "name": "Privatelogs Command",
+    "author": "ArpyAge",
+    "commands": [
+      {
+        "class": "PrivateLogsCommand",
+        "qualified_class": "com.furnibuilder.privatelogs.commands.PrivateLogsCommand",
+        "permission": "cmd_privatelogs",
+        "aliases": [
+          "privatelogs"
+        ],
+        "text_key": "privatelogs.cmd_privatelogs.keys"
+      }
+    ]
+  },
+  {
+    "id": "Pyramid",
+    "name": "Pyramid Command",
+    "author": "ArpyAge",
+    "commands": [
+      {
+        "class": "PyramidCommand",
+        "qualified_class": "com.furnibuilder.pyramid.commands.PyramidCommand",
+        "permission": "cmd_pyramid",
+        "aliases": [
+          "pyramid"
+        ],
+        "text_key": "pyramid.cmd_pyramid.keys"
+      }
+    ]
+  },
+  {
+    "id": "RedeemItems",
+    "name": "Redeem Items Command",
+    "author": "ArpyAge",
+    "commands": [
+      {
+        "class": "RedeemItemsCommand",
+        "qualified_class": "com.furnibuilder.redeemitems.commands.RedeemItemsCommand",
+        "permission": "cmd_redeemitems",
+        "aliases": [
+          "redeemitems"
+        ],
+        "text_key": "redeeming.cmd_redeemitems.keys"
+      }
+    ]
+  },
+  {
+    "id": "Rigging",
+    "name": "Rigging Command",
+    "author": "ArpyAge",
+    "commands": [
+      {
+        "class": "RigCommand",
+        "qualified_class": "com.furnibuilder.rigging.commands.RigCommand",
+        "permission": "cmd_rig",
+        "aliases": [
+          "rig",
+          "roll"
+        ],
+        "text_key": "rigging.cmd_rig.keys"
+      }
+    ]
+  },
+  {
+    "id": "SetRotation",
+    "name": "Set Rotation Command",
+    "author": "ArpyAge",
+    "commands": [
+      {
+        "class": "SetRotationCommand",
+        "qualified_class": "com.furnibuilder.setrotation.commands.SetRotationCommand",
+        "permission": "cmd_setrotation",
+        "aliases": [
+          "setrotation",
+          "sr"
+        ],
+        "text_key": "building.cmd_setrotation.keys"
+      }
+    ]
+  },
+  {
+    "id": "SetState",
+    "name": "SetState Command",
+    "author": "ArpyAge",
+    "commands": [
+      {
+        "class": "SetStateCommand",
+        "qualified_class": "com.furnibuilder.setstate.SetStateCommand",
+        "permission": "cmd_setstate",
+        "aliases": [
+          "setstate"
+        ],
+        "text_key": "setstate.cmd_setstate.keys"
+      }
+    ]
+  },
+  {
+    "id": "TpToMe",
+    "name": "Teleport to me command",
+    "author": "ArpyAge",
+    "commands": [
+      {
+        "class": "TpToMeCommand",
+        "qualified_class": "eu.furnibuilder.tptome.TpToMeCommand",
+        "permission": "cmd_tptome",
+        "aliases": [
+          "tptome",
+          "warp"
+        ],
+        "text_key": "tptome.cmd_tptome.keys"
+      }
+    ]
+  },
+  {
+    "id": "fun-commands-1",
+    "name": "Fun Commands",
+    "author": "fun-commands-1",
+    "commands": [
+      {
+        "class": "HugCommand",
+        "qualified_class": "com.eu.habbo.funcommands.commands.HugCommand",
+        "permission": "cmd_hug",
+        "aliases": ["groscalin"],
+        "text_key": "fun.cmd_hug.keys"
+      },
+      {
+        "class": "SlimeCommand",
+        "qualified_class": "com.eu.habbo.funcommands.commands.SlimeCommand",
+        "permission": "cmd_slime",
+        "aliases": ["slime", "slimed", "goop", "nickelodeon"],
+        "text_key": "fun.cmd_slime.keys"
+      },
+      {
+        "class": "TeleportToMeCommand",
+        "qualified_class": "com.eu.habbo.funcommands.commands.TeleportToMeCommand",
+        "permission": "cmd_tptome",
+        "aliases": ["tptome", "tp"],
+        "text_key": "fun.cmd_tptome.keys"
+      }
+    ]
+  },
+  {
+    "id": "WallsToggle",
+    "name": "Walls Command",
+    "author": "ArpyAge#0397",
+    "commands": [
+      {
+        "class": "WallsCommand",
+        "qualified_class": "com.furnibuilder.wallstoggle.commands.WallsCommand",
+        "permission": "cmd_walls",
+        "aliases": [
+          "walls"
+        ],
+        "text_key": "walls.cmd_walls.keys"
+      }
+    ]
+  },
+  {
+    "id": "WarpDoor",
+    "name": "Warpdoor Command",
+    "author": "ArpyAge",
+    "commands": [
+      {
+        "class": "WarpDoorCommand",
+        "qualified_class": "com.furnibuilder.warpdoor.commands.WarpDoorCommand",
+        "permission": "cmd_warpdoor",
+        "aliases": [
+          "warpdoor"
+        ],
+        "text_key": "warp.cmd_warpdoor.keys"
+      }
+    ]
+  }
+]

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+<defs><linearGradient id="metal" x2="0" y2="1"><stop stop-color="#a9becb"/><stop offset=".12" stop-color="#6b8395"/><stop offset=".46" stop-color="#354c60"/><stop offset=".9" stop-color="#10202e"/><stop offset="1" stop-color="#6b8395"/></linearGradient><linearGradient id="inside" x2="0" y2="1"><stop stop-color="#273846"/><stop offset=".3" stop-color="#182531"/><stop offset="1" stop-color="#101921"/></linearGradient></defs>
+<path d="M5 0H91L96 5V91L91 96H5L0 91V5Z" fill="#03090d"/><path d="M6 2H90L94 6V90L90 94H6L2 90V6Z" fill="#10202e"/><path d="M7 3H89L93 7V89L89 93H7L3 89V7Z" fill="url(#metal)" stroke="#a9becb" stroke-width="1"/><path d="M9 7H87L89 9V87L87 89H9L7 87V9Z" fill="#071017" stroke="#10202e" stroke-width="2"/><path d="M11 9H85L87 11V85L85 87H11L9 85V11Z" fill="url(#inside)" stroke="#536d80" stroke-width="1"/>
+<path d="M7 4H89M4 7V89" fill="none" stroke="#a9becb" stroke-width="1"/><path d="M9 92H87M92 9V87" fill="none" stroke="#060c12" stroke-width="2"/>
+</svg>
