@@ -15,7 +15,8 @@ func _ready() -> void: backend.event_received.connect(receive)
 
 func reset() -> void:
 	generation += 1; sequence = 0; pending_purchase.clear(); pending_owner = 0; buying = false; refreshing = false; clock = 0.0
-	game.hud.balances = ["",""]; game.hud.queue_redraw()
+	game.hud.balances = ["",""]
+	game.services.refresh_catalog_wallet()
 	game.equipment.reset()
 	game.services.native_catalog_generation += 1; game.services.native_offer_generation += 1; game.services.native_offer_cursor = 0
 	game.services.catalog_pages.clear(); game.services.offers.clear(); game.services.catalog_page = -1
@@ -85,7 +86,7 @@ func accept_wallet(data: Dictionary) -> void:
 	if not game.native_room.enabled or int(data.get("userId",0)) != game.self_id or int(data.get("sequence",0)) < sequence: return
 	sequence = int(data.sequence)
 	game.hud.balances[0] = str(int(data.credits)); game.hud.balances[1] = str(int(data.currencies.get("5",0)))
-	game.hud.queue_redraw()
+	game.services.refresh_catalog_wallet()
 
 func refresh() -> Dictionary:
 	var token := generation

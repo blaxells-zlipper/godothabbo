@@ -18,6 +18,7 @@ signal furniture_crossing(room: Dictionary, actor: Dictionary, item_id: int, ent
 signal stepped(room: Dictionary, actor: Dictionary, previous: Vector2i)
 var rooms: Dictionary = {}
 var membership: Dictionary = {}
+var player_step_deadlines: Dictionary = {}
 var next_membership := 0
 var interactions
 var surface_entry: Callable
@@ -165,6 +166,7 @@ func leave(uid: int, peer := -1) -> Dictionary:
 	if not membership.has(uid) or (peer != -1 and int(membership[uid].peer) != peer): return {}
 	var id := int(membership[uid].room); var room: Dictionary = rooms[id]
 	if room.actors.has(uid):departing.emit(room,room.actors[uid])
+	player_step_deadlines.erase(uid)
 	membership.erase(uid); room.actors.erase(uid); refresh_occupancy(room)
 	emit_room(id,"rooms.left",{"userId":uid})
 	return {"left":true,"roomId":id}
@@ -189,7 +191,7 @@ func snapshot(uid: int, peer: int, include_furniture := true) -> Dictionary:
 static func coordinate(value: Variant) -> bool:
 	return (value is int or value is float) and is_finite(float(value)) and float(value) == floorf(float(value)) and float(value) >= 0 and float(value) <= 32767
 
-func walk(uid: int, peer: int, params: Dictionary) -> Dictionary:
+func walk(uid: int, peer: int, params: Dictionary, start_now := false) -> Dictionary:
 	if not membership.has(uid) or int(membership[uid].peer) != peer: return {"error":"room_session_required"}
 	if not coordinate(params.get("x")) or not coordinate(params.get("y")): return {"error":"invalid_tile"}
 	var room: Dictionary = rooms[int(membership[uid].room)]; var actor: Dictionary = room.actors[uid]
@@ -201,7 +203,32 @@ func walk(uid: int, peer: int, params: Dictionary) -> Dictionary:
 	actor.goal = target; actor.route = [] if route == null else route
 	if not actor.route.is_empty():actor.tiles_walked = 0;actor.walk_counter_goal = target
 	if not actor.route.is_empty(): actor.ground_sit = false
-	return {"accepted":route != null,"steps":actor.route.size(),"roomId":int(membership[uid].room)}
+	var steps: int = actor.route.size()
+	if start_now and steps > 0 and not actor.moving and not player_step_deadlines.has(uid) and not uses_mount_clock(actor):
+		var now := Time.get_ticks_msec()/1000.0
+		player_step_deadlines[uid] = now
+		step_player_walk(uid,now)
+	return {"accepted":route != null,"steps":steps,"roomId":int(room.id)}
+
+static func uses_mount_clock(actor: Dictionary) -> bool:
+	return actor.get("mount_managed",false) or actor.get("ordinary_ridden",false) or actor.has("ordinary_mount")
+
+func step_player_walk(uid: int, now: float) -> void:
+	var room: Dictionary = rooms.get(int(membership.get(uid,{}).get("room",0)),{})
+	var actor: Dictionary = room.get("actors",{}).get(uid,{})
+	if actor.is_empty() or uses_mount_clock(actor):
+		player_step_deadlines.erase(uid)
+		return
+	if room.get("mutating",false):return
+	refresh_occupancy(room,now)
+	var update := step_actor(room,actor)
+	if not update.is_empty():emit_room(int(room.id),"rooms.moved",{"units":[update],"stepSeconds":STEP_SECONDS})
+	if actor.moving or not actor.route.is_empty():
+		# The first step has its own phase. Later steps keep the normal cadence.
+		player_step_deadlines[uid] = now+STEP_SECONDS
+	else:
+		player_step_deadlines.erase(uid)
+	refresh_pressure(room,now)
 
 func teleport(uid: int, peer: int, target: Vector2i) -> Dictionary:
 	# Internal trusted portal operation. The service stages and authorizes the
@@ -211,6 +238,7 @@ func teleport(uid: int, peer: int, target: Vector2i) -> Dictionary:
 	var tile: Dictionary = room.geometry.tiles.get(target,{})
 	if tile.is_empty() or int(tile.state) in [Geometry.State.BLOCKED,Geometry.State.INVALID]: return {"error":"world_arrival_not_ready"}
 	var actor: Dictionary = room.actors[uid]; var previous: Vector2i = actor.at
+	player_step_deadlines.erase(uid)
 	actor.at = target; actor.z = float(tile.stack); actor.route.clear(); actor.goal = target; actor.moving = false; actor.posture = "stand"; actor.posture_height = 0.0; actor.ground_sit = false
 	refresh_occupancy(room)
 	return movement(actor,previous,false)
@@ -232,7 +260,7 @@ func tick(now: float) -> void:
 		refresh_occupancy(room,now)
 		var updates: Array = []
 		for actor in room.actors.values()+room.inhabitants.values():
-			if actor.get("mount_managed",false) or actor.get("ordinary_ridden",false) or actor.has("ordinary_mount"): continue
+			if uses_mount_clock(actor) or player_step_deadlines.has(int(actor.id)): continue
 			var previous: Vector2i = actor.at
 			if actor.get("bot_managed",false): bot_cycle.emit(room,actor,now)
 			var update := step_actor(room,actor)
@@ -244,6 +272,8 @@ func tick(now: float) -> void:
 			if not update.is_empty(): updates.append(update)
 		if not updates.is_empty(): emit_room(int(id),"rooms.moved",{"units":updates,"stepSeconds":STEP_SECONDS})
 		refresh_pressure(room,now)
+	for uid in player_step_deadlines.keys():
+		if now >= float(player_step_deadlines[uid]):step_player_walk(int(uid),now)
 
 func step_actor(room: Dictionary, actor: Dictionary) -> Dictionary:
 	if actor.get("walk_counter_goal",actor.goal) != actor.goal:actor.tiles_walked = 0;actor.walk_counter_goal = actor.goal

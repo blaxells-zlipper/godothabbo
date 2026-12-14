@@ -161,7 +161,7 @@ func execute(uid: int, peer: int, method: String, params: Dictionary) -> Diction
 				if not actor.is_empty() and not actor.get("transport_access_ready",false):
 					var access: Dictionary = await transports.prepare_actor(live,actor)
 					if access.has("error"):return access
-			return runtime.walk(uid,peer,params)
+			return runtime.walk(uid,peer,params,true)
 		"rooms.state": return runtime.snapshot(uid,peer)
 		"rooms.leave": return await companions.simulation.depart(uid,peer)
 		"rooms.use": return await use_item(uid,peer,params)

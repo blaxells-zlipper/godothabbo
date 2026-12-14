@@ -36,16 +36,12 @@ var interpolation := 1.0
 var step_seconds := .5
 var step_age := 0.0
 const WALK_PACKET_GRACE := .12
-const WALK_PREVIEW_TIMEOUT := .9
 const WALK_CORRECTION_TIME := .10
-var walk_preview := false
-var preview_start := Vector3.ZERO
-var preview_direction := 0
-var preview_head := 0
 var walk_correction := 0.0
 var stride := 0.0
 var drawn_layers: Array = []
 var is_local := false
+var head_only := false
 var dance := 0
 var sign_id := -1
 var sign_until := 0.0
@@ -157,34 +153,14 @@ func prepare_walk_frame(dir: int,phase: int) -> void:
 	head_direction = previous_head
 	effect_state = previous_effect
 
-func preview_walk(next: Vector3, dir: int) -> void:
-	if walk_preview:return
-	preview_start = tile
-	preview_direction = direction
-	preview_head = head_direction
-	walk_preview = true
-	update_position(tile,next,dir,true)
-	head_direction = direction
-
-func cancel_walk_preview() -> void:
-	if not walk_preview:return
-	head_direction = preview_head
-	confirm_walk(preview_start,preview_start,preview_direction,false)
-
 func confirm_walk(value: Vector3, next: Vector3, dir: int, moving: bool) -> void:
-	var was_preview := walk_preview
-	var finishing := walking or walk_correction > 0.0
-	walk_preview = false
+	var finishes_step := next.is_equal_approx(target) and (walking or walk_correction > 0.0)
 	var drawn := tile
-	if moving and was_preview and value.distance_to(preview_start) < .05:
-		# Position and gait continue from the displayed step at confirmation.
-		origin = drawn; target = next; step_age = 0.0; interpolation = 0.0
-		walk_correction = 0.0; walking = true; direction = posmod(dir,8); queue_redraw()
-	else:
-		var finishes_route := next.is_equal_approx(target)
-		update_position(value,next,dir,moving)
-		if not moving and (was_preview or finishing and finishes_route) and drawn.distance_to(next) < .7 and not drawn.is_equal_approx(next):
-			origin = drawn; tile = drawn; walk_correction = WALK_CORRECTION_TIME
+	update_position(value,next,dir,moving)
+	if not moving and finishes_step and drawn.distance_to(next) < .7 and not drawn.is_equal_approx(next):
+		origin = drawn
+		tile = drawn
+		walk_correction = WALK_CORRECTION_TIME
 
 func render_tile() -> Vector3:
 	# Original status parser adds sit/absolute-lay height for presentation only.
@@ -195,8 +171,7 @@ func _process(delta: float) -> void:
 	var previous := tile
 	advance_step(delta)
 	if walking:
-		# The step fraction is rebased at every server acknowledgement. The
-		# animation follows distance already shown, so its phase stays continuous.
+		# Keep the gait in phase with the actual rendered displacement.
 		stride = fposmod(stride+maxf(absf(tile.x-previous.x),absf(tile.y-previous.y)),1.0)
 	var frame := mini(3,int(stride*4)) if walking else 0
 	if dance > 0 or not expression.is_empty(): frame = int(clock*8)%64
@@ -225,13 +200,6 @@ func advance_step(delta: float) -> void:
 	if not walking:return
 	step_age += delta
 	var duration := maxf(.05,step_seconds)
-	if walk_preview:
-		if step_age > WALK_PREVIEW_TIMEOUT:
-			cancel_walk_preview()
-			return
-		interpolation = .32*(1.0-exp(-3.0*step_age/duration))
-		tile = origin.lerp(target,interpolation)
-		return
 	interpolation = minf(1.0,step_age/duration)
 	tile = origin.lerp(target,interpolation)
 	# Keep the terminal stride visible across the short network interval until
@@ -354,6 +322,7 @@ func render_layers(dir: int, moving: bool, phase: int, pose := "std") -> Array:
 	if not effect_state.choreography.is_empty(): choreography = effect_state.choreography
 	groups.sort_custom(func(a,b):return distance(a,angle) > distance(b,angle))
 	for group in groups:
+		if head_only and group.id != "head":continue
 		var dance_part := {}
 		for body_part in choreography:
 			if body_part.id == group.id: dance_part = body_part
@@ -505,6 +474,10 @@ func _draw() -> void:
 	if assets == null: return
 	var layers := render_layers(direction,walking,maxi(0,last_frame),posture)
 	drawn_layers = layers
+	if head_only:
+		for layer in layers:draw_layer(layer)
+		draw_set_transform(Vector2.ZERO)
+		return
 	var horse_layers := []
 	var horse_offset := Vector2.ZERO
 	if mounted and is_instance_valid(riding_pet):

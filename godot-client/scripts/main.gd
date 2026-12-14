@@ -60,6 +60,8 @@ var height_levels: Array[float] = [0.0]
 var navigation := AStarGrid2D.new()
 var local_route: Array[Vector2i] = []
 var follow_camera := true
+var camera_center := Vector2(0,200)
+var camera_goal := Vector2(0,200)
 var drag := false
 var selected_object
 var offline := true
@@ -130,7 +132,7 @@ func reset_session() -> void:
 	if companions != null: companions.reset()
 	if equipment != null: equipment.reset()
 	if services != null: services.reset_session()
-	hud.level = ""; hud.balances = ["",""]; hud.clear_notices()
+	hud.balances = ["",""]; hud.set_room_chat(false); hud.clear_notices()
 	if use_access_home():
 		clear_room()
 		current_room = 0
@@ -173,6 +175,32 @@ func set_camera_follow(enabled: bool) -> void:
 	preferences.set_value("camera","follow_avatar",enabled)
 	preferences.save("user://classic-preferences.cfg")
 
+func center_room_camera(point: Vector2) -> void:
+	camera_center = point
+	camera_goal = point
+	apply_room_camera()
+
+func apply_room_camera() -> void:
+	# Align the shared camera translation in physical pixels, with zoom and
+	# stretch included. Static floor and furniture then shift together.
+	var viewport := get_viewport()
+	var stretch := viewport.get_stretch_transform().get_scale()
+	var screen_center := get_viewport_rect().size*.5
+	var screen_origin := stretch*(screen_center-camera_center*camera.zoom)
+	var aligned := camera_center+(screen_origin-screen_origin.round())/(stretch*camera.zoom)
+	if not camera.position.is_equal_approx(aligned):
+		camera.position = aligned
+		camera.force_update_scroll()
+
+func update_room_camera(delta: float) -> void:
+	if follow_camera and is_instance_valid(local_avatar):
+		var safe := get_viewport_rect().size*Vector2(.28,.24)/camera.zoom
+		var point := iso(local_avatar.render_tile())
+		if absf(point.x-camera_goal.x) > safe.x:camera_goal.x = point.x
+		if absf(point.y-camera_goal.y) > safe.y:camera_goal.y = point.y
+		camera_center = camera_center.lerp(camera_goal,1-exp(-delta*12))
+	apply_room_camera()
+
 func _ready() -> void:
 	var preferences := ConfigFile.new()
 	if preferences.load("user://classic-preferences.cfg") == OK:
@@ -198,7 +226,7 @@ func _ready() -> void:
 	world.add_child(actor_layer)
 	actor_layer.y_sort_enabled = false
 	add_child(camera)
-	camera.position = Vector2(0,200)
+	camera.position = camera_center
 	camera.zoom = Vector2(0.85,0.85)
 	add_child(net)
 	add_child(cms)
@@ -288,6 +316,7 @@ func build_ui() -> void:
 	ui.add_child(title);title.hide()
 	ui.add_child(hud)
 	chat = hud.chat
+	hud.set_room_chat(false)
 	status.text = "Vista local · cambios sin guardar"
 	hud.action.connect(on_hud_action)
 	hud.message_edited.connect(func(text):
@@ -603,7 +632,7 @@ func load_reference(reference: Dictionary) -> void:
 	clear_room()
 	room = reference
 	current_room = int(room.id)
-	hud.layout()
+	hud.set_room_chat(true)
 	title.text = str(room.name)+"   /   Vista local"
 	parse_heightmap(room.heightmap,int(room.get("origin_x",0)),int(room.get("origin_y",0)))
 	for item in room.items: spawn_furniture(item)
@@ -614,7 +643,7 @@ func load_reference(reference: Dictionary) -> void:
 		x = first.x; y = first.y
 	spawn_unit({"index":0,"id":0,"name":"Vista local","x":x,"y":y,"z":0,"direction":2,"type":1},true)
 	build_navigation()
-	camera.position = iso(local_avatar.tile)
+	center_room_camera(iso(local_avatar.tile))
 	status.text = "Vista local · %d furnis de la sala original · cambios sin guardar" % objects.size()
 	floor_layer.queue_redraw()
 
@@ -779,6 +808,7 @@ func spawn_unit(unit: Dictionary, local := false) -> void:
 	# Authored plant postures are read from the figure's loaded pet bundle.
 	# Applying grw/rip before the figure silently drops the initial action.
 	if avatar.unit_type == 2: avatar.set_pet_gesture(str(unit.get("petGesture",""))); avatar.set_pet_action(str(unit.get("petAction","")))
+	avatar.process_priority = -10
 	actor_layer.add_child(avatar)
 	units[index] = avatar
 	if avatar.is_local:
@@ -788,9 +818,10 @@ func adopt_local_avatar(avatar, index: int) -> void:
 	avatar.is_local = true; local_avatar = avatar; self_index = index
 	hud.player_name = avatar.actor_name
 	var portrait = Avatar.new()
-	portrait.configure(bank,metadata); portrait.set_figure(str(avatar.get_meta("unit",{}).get("humanFigure",avatar.figure))); portrait.direction = 2
+	portrait.configure(bank,metadata); portrait.head_only = true; portrait.direction = 4
+	apply_figure(portrait,str(avatar.get_meta("unit",{}).get("humanFigure",avatar.figure)))
 	hud.set_portrait(portrait)
-	camera.position = iso(avatar.tile)
+	center_room_camera(iso(avatar.tile))
 
 func walk(point: Vector2i) -> void:
 	if performance_trace.active():performance_trace.action("walk",current_room,"%d,%d" % [point.x,point.y])
@@ -867,7 +898,9 @@ func _process(delta: float) -> void:
 		status.position = Vector2((status_width-feedback_width)/2,24)
 	apply_pending_effects()
 	if drag and not Input.is_mouse_button_pressed(MOUSE_BUTTON_MIDDLE): drag = false
-	if is_instance_valid(local_avatar) and is_instance_valid(hud.portrait) and hud.portrait.figure != local_avatar.figure: apply_figure(hud.portrait,local_avatar.figure)
+	if is_instance_valid(local_avatar) and is_instance_valid(hud.portrait):
+		var figure := str(local_avatar.get_meta("unit",{}).get("humanFigure",local_avatar.figure))
+		if hud.portrait.wanted_figure != figure:apply_figure(hud.portrait,figure)
 	warm_local_walking_art()
 	process_pending_furniture()
 	for avatar in units.values(): avatar.position = iso(avatar.tile if avatar.unit_type == 2 else avatar.render_tile())
@@ -895,9 +928,8 @@ func _process(delta: float) -> void:
 		if pet.unit_type == 2 and is_instance_valid(pet.rider) and not posed_pets.has(pet):
 			pet.sync_rider(null)
 	if is_instance_valid(local_avatar):
-		if follow_camera:
-			camera.position = camera.position.lerp(iso(local_avatar.tile),1-exp(-delta*15))
 		if offline:advance_local_walk()
+	update_room_camera(delta)
 	var point = from_screen(get_global_mouse_position())
 	if point != hover and get_viewport().gui_get_hovered_control() == null:
 		hover = point
@@ -983,8 +1015,10 @@ func _unhandled_input(event: InputEvent) -> void:
 					chat.insert_text_at_caret(character)
 				get_viewport().set_input_as_handled()
 				return
-		if event.keycode == KEY_SPACE: set_camera_follow(true)
-		elif event.keycode == KEY_ENTER: chat.grab_focus()
+		if event.keycode == KEY_SPACE:
+			set_camera_follow(true)
+			if is_instance_valid(local_avatar):camera_goal = iso(local_avatar.render_tile())
+		elif event.keycode == KEY_ENTER and chat.visible: chat.grab_focus()
 		elif event.keycode == KEY_ESCAPE: services.cancel_placement()
 		elif event.keycode == KEY_R and not services.placement.is_empty() and str(services.placement.get("type","")).to_upper() != "I": services.placement.rotation = (int(services.placement.rotation)+2)%8
 	elif event is InputEventMouseButton:
@@ -998,7 +1032,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			room_click(get_canvas_transform().affine_inverse()*event.position,event.double_click)
 	elif event is InputEventMouseMotion and drag:
 		set_camera_follow(false)
-		camera.position -= event.relative / camera.zoom
+		center_room_camera(camera_center-event.relative/camera.zoom)
 
 func room_click(point: Vector2, double_click := false) -> void:
 	var tile := from_screen(point)
@@ -1085,7 +1119,7 @@ func _on_packet(header: int, r) -> void:
 			clear_room()
 			current_room = id
 			connected_room = id
-			hud.layout()
+			hud.set_room_chat(true)
 			room = {"model":model,"items":[]}
 			for reference in rooms:
 				if int(reference.id) == id: room = reference.duplicate(); break

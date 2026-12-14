@@ -963,6 +963,22 @@ func show_catalog() -> void:
 	game.net.send(1195,["NORMAL"])
 	refresh_catalog()
 
+func refresh_catalog_wallet() -> void:
+	var wallet = views.get("catalog_wallet")
+	if not Ui.current(wallet):return
+	for index in 2:
+		var amount: Label = wallet.get_node(["credits","diamond"][index])
+		var digits := str(game.hud.balances[index])
+		if digits.is_empty():
+			amount.text = "—"
+			continue
+		var groups := PackedStringArray()
+		while digits.length() > 3:
+			groups.insert(0,digits.right(3))
+			digits = digits.left(digits.length()-3)
+		groups.insert(0,digits)
+		amount.text = ",".join(groups)
+
 func show_native_catalog() -> void:
 	native_catalog_generation += 1; var token := native_catalog_generation
 	native_offer_loading_page = -1
@@ -974,6 +990,23 @@ func show_native_catalog() -> void:
 	var message := note(content,"Cargando catálogo…")
 	var columns := row(content); columns.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	var categories := VBoxContainer.new();categories.custom_minimum_size.x = 166;columns.add_child(categories)
+	var wallet := row(categories)
+	wallet.alignment = BoxContainer.ALIGNMENT_CENTER
+	wallet.custom_minimum_size.y = 30
+	for currency in [["Créditos","credits"],["Diamantes","diamond"]]:
+		var icon := TextureRect.new()
+		icon.texture = load("res://assets/hud/classic/"+currency[1]+".png")
+		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		icon.custom_minimum_size = Vector2(16,20)
+		icon.tooltip_text = currency[0]
+		wallet.add_child(icon)
+		var amount := Label.new()
+		amount.name = currency[1]
+		amount.tooltip_text = currency[0]
+		wallet.add_child(amount)
+	views.catalog_wallet = wallet
+	refresh_catalog_wallet()
 	var search := input(categories,"Buscar sección")
 	var sections := list(categories)
 	views.catalog_filter = search
@@ -1635,10 +1668,14 @@ func show_native_room_preferences() -> void:
 	content.get_window().close_requested.connect(commit)
 	for entry in [["oldChat","old_chat","Preferir chat clásico"],["blockRoomInvites","block_roominvites","Ignorar invitaciones a salas"],["blockCameraFollow","block_camera_follow","Desactivar seguimiento de cámara"]]:
 		var control := CheckBox.new();control.text = entry[2]
-		control.button_pressed = str(values.get(entry[1],"0")) == "1"
+		var camera_option: bool = entry[0] == "blockCameraFollow"
+		control.button_pressed = not game.follow_camera if camera_option else str(values.get(entry[1],"0")) == "1"
 		style_hotel_checkbox(control)
 		content.add_child(control)
-		control.toggled.connect(func(enabled):pending[entry[0]] = enabled;timer.start())
+		control.toggled.connect(func(enabled):
+			if camera_option:game.set_camera_follow(not enabled)
+			pending[entry[0]] = enabled
+			timer.start())
 	for entry in [["placeMultiple","Colocar varios objetos"],["skipConfirmation","Saltar confirmación de compra"]]:
 		var control := CheckBox.new()
 		control.text = entry[1]
@@ -1923,13 +1960,13 @@ func on_packet(header: int, r) -> void:
 				r.s(); r.s()
 				var staff_only: bool = r.boolean()
 				if data.visible and not staff_only: categories.append(data)
-		3475: game.hud.balances[0] = str(int(r.s().to_float())); game.hud.queue_redraw()
+		3475: game.hud.balances[0] = str(int(r.s().to_float())); refresh_catalog_wallet()
 		2018:
 			for n in range(r.count(100)):
 				var currency: int = r.i()
 				var amount: int = r.i()
 				if currency == 5: game.hud.balances[1] = str(amount)
-			game.hud.queue_redraw()
+			refresh_catalog_wallet()
 		3130:
 			r.i()
 			if r.i() == 0: friends.clear()

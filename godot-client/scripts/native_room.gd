@@ -22,14 +22,11 @@ var bot_transfers := false
 var loss_session := -1
 const WALK_DIRECTIONS := [Vector2i(0,-1),Vector2i(1,-1),Vector2i(1,0),Vector2i(1,1),Vector2i(0,1),Vector2i(-1,1),Vector2i(-1,0),Vector2i(-1,-1)]
 var walk_sequence := 0
-var walk_obstacles: Dictionary = {}
-var walk_footprints: Dictionary = {}
 
 func _ready() -> void:
 	backend.event_received.connect(receive)
 
 func reset() -> void:
-	clear_walk_obstacles()
 	loss_session = -1
 	special_owner = 0;special_requests.clear()
 	pickup_mode = false
@@ -99,17 +96,15 @@ func apply_open(result: Dictionary) -> void:
 	game.native_trade.reset(true)
 	game.current_room = room_id; game.connected_room = room_id
 	game.room = {"id":room_id,"name":result.name,"items":result.furniture,"heightmap":result.heightmap}
-	game.hud.layout()
+	game.hud.set_room_chat(true)
 	game.floor_layer.floor_id = str(result.floor); game.floor_layer.wall_id = str(result.wall)
 	game.floor_layer.landscape_id = str(result.get("landscape","default"))
 	for item in result.furniture:
 		if str(item.get("interaction_type",""))=="dimmer":show_moodlight(str(item.extra_data));break
 	game.floor_layer.hide_walls = bool(result.hideWalls); game.floor_layer.wall_height = 3.6+maxi(0,int(result.wallHeight))
 	game.parse_heightmap(str(result.heightmap))
-	clear_walk_obstacles()
 	for item in result.furniture:
 		game.pending_furniture[int(item.id)] = item
-		track_walk_obstacle(item)
 	for unit in result.units:
 		game.spawn_unit(unit)
 		game.units[int(unit.id)].posture = {"stand":"std","sit":"sit","lay":"lay"}.get(str(unit.posture),"std")
@@ -159,72 +154,12 @@ static func message(error: String) -> String:
 	if error == "database_commit_uncertain": return "No se confirmó el guardado. Actualiza la lista de salas para comprobar el resultado antes de repetirlo."
 	return {"room_owner_required":"Solo el propietario puede gestionar esta sala.","room_limit_reached":"Has alcanzado el máximo de salas de tu cuenta.","room_password_required":"Escribe una contraseña para cerrar la sala.","room_staff_tags_forbidden":"Una etiqueta está reservada para el equipo del hotel.","room_text_rejected":"Revisa el nombre, la descripción y las etiquetas.","home_room_cannot_be_deleted":"No puedes eliminar tu sala de inicio.","invalid_room_details":"Revisa los datos de la sala."}.get(error,"No se pudo completar la operación de la sala.")
 
-func clear_walk_obstacles() -> void:
-	walk_obstacles.clear()
-	walk_footprints.clear()
-
-func untrack_walk_obstacle(id: int) -> void:
-	if not walk_footprints.has(id):return
-	var area: Rect2i = walk_footprints[id]
-	for y in range(area.position.y,area.end.y):
-		for x in range(area.position.x,area.end.x):
-			var at := Vector2i(x,y)
-			if int(walk_obstacles[at]) == 1:walk_obstacles.erase(at)
-			else:walk_obstacles[at] -= 1
-	walk_footprints.erase(id)
-
-func track_walk_obstacle(item: Dictionary) -> void:
-	var id := int(item.id)
-	if item.has("wall_position") or (str(item.get("allow_walk","0")) == "1" and float(item.get("stack_height",0)) <= .05 and float(item.get("z",0)) <= .05):
-		untrack_walk_obstacle(id)
-		return
-	var size := Vector2i(maxi(1,int(item.get("width",1))),maxi(1,int(item.get("length",1))))
-	if int(item.get("rot",0)) in [2,6]:size = Vector2i(size.y,size.x)
-	var area := Rect2i(Vector2i(int(item.get("x",0)),int(item.get("y",0))),size)
-	if walk_footprints.get(id) == area:return
-	untrack_walk_obstacle(id)
-	walk_footprints[id] = area
-	for y in range(area.position.y,area.end.y):
-		for x in range(area.position.x,area.end.x):
-			var at := Vector2i(x,y)
-			walk_obstacles[at] = int(walk_obstacles.get(at,0))+1
-
-func preview_cell_open(at: Vector2i, height: float, occupied: Dictionary) -> bool:
-	return game.heights.has(at) and absf(float(game.heights[at])-height) < .05 and not walk_obstacles.has(at) and not occupied.has(at)
-
-func preview_walk(aim: Vector2i) -> void:
-	var avatar = game.local_avatar
-	if not is_instance_valid(avatar) or avatar.posture != "std" or avatar.walk_correction > 0 or avatar.walking or avatar.interpolation < 1.0:return
-	var start: Vector3 = avatar.tile
-	var at := Vector2i(roundi(start.x),roundi(start.y))
-	if at == aim or not game.heights.has(at) or not game.heights.has(aim) or walk_obstacles.has(aim):return
-	var height := float(game.heights[at])
-	var occupied := {}
-	for unit in game.units.values():
-		var details: Dictionary = unit.get_meta("unit",{})
-		if unit == avatar or (unit.unit_type == 2 and int(details.get("riderId",-1)) == game.self_id):continue
-		var cell := Vector2i(roundi(unit.target.x),roundi(unit.target.y))
-		if absi(cell.x-at.x) <= 1 and absi(cell.y-at.y) <= 1:occupied[cell] = true
-	var best := at
-	var facing := 0
-	var distance := Vector2(at-aim).length()
-	for index in range(WALK_DIRECTIONS.size()):
-		var offset: Vector2i = WALK_DIRECTIONS[index]
-		var next := at+offset
-		if not preview_cell_open(next,height,occupied):continue
-		if offset.x != 0 and offset.y != 0 and (not preview_cell_open(at+Vector2i(offset.x,0),height,occupied) or not preview_cell_open(at+Vector2i(0,offset.y),height,occupied)):continue
-		var score := Vector2(next-aim).length()
-		if score < distance: best = next; facing = index; distance = score
-	if best != at:avatar.preview_walk(Vector3(best.x,best.y,start.z),facing)
-
 func walk(at: Vector2i) -> Dictionary:
 	var token := generation
 	walk_sequence += 1
 	var sequence := walk_sequence
-	preview_walk(at)
 	var result: Dictionary = await backend.request("rooms.walk",{"x":at.x,"y":at.y})
 	if token == generation and sequence == walk_sequence and (result.has("error") or not result.get("accepted",false) or int(result.get("steps",0)) == 0):
-		if is_instance_valid(game.local_avatar):game.local_avatar.cancel_walk_preview()
 		if game.last_walk == at:game.last_walk = Vector2i(-999,-999)
 	return result
 
@@ -425,7 +360,7 @@ func hotel_view(message: String) -> void:
 	generation += 1; inventory_generation += 1; active = false; room_id = 0; revision = 0
 	game.native_chat.reset(); game.native_trade.reset(true)
 	game.offline = true; game.clear_room(); game.current_room = 0; game.connected_room = 0
-	game.hud.layout()
+	game.hud.set_room_chat(false)
 	game.status.text = message; game.services.show_native_rooms()
 
 func open_wired_page(destination: String) -> void:
@@ -590,7 +525,6 @@ func receive(topic: String, data: Dictionary) -> void:
 				game.native_chat.append_history(actor.actor_name+": "+str(data.message))
 		"rooms.body":
 			for item in data.items:
-				track_walk_obstacle(item)
 				var id := int(item.id); game.pending_furniture[id] = item
 				for index in range(game.room.get("items",[]).size()):
 					if int(game.room.items[index].id) == id: game.room.items[index] = item; break
@@ -625,7 +559,6 @@ func receive(topic: String, data: Dictionary) -> void:
 		"rooms.item":
 			var id := int(data.itemId)
 			if bool(data.removed):
-				untrack_walk_obstacle(id)
 				if game.companions.pet_item_target == id: game.companions.pet_item_target = 0
 				game.pending_furniture.erase(id)
 				if game.objects.has(id):
@@ -633,16 +566,14 @@ func receive(topic: String, data: Dictionary) -> void:
 					game.objects[id].queue_free(); game.objects.erase(id)
 				if int(data.get("ownerId",0)) == game.self_id and game.services.windows.has("inventory") and is_instance_valid(game.services.windows.inventory): load_inventory()
 			else:
-				track_walk_obstacle(data.item)
 				game.pending_furniture[id] = data.item
 				if int(data.ownerId) == game.self_id: game.services.inventory.erase(id); game.services.refresh_inventory()
 		"rooms.wired_visibility":
 			for value in data.get("itemIds",[]):
-				var id := int(value);game.pending_furniture.erase(id);untrack_walk_obstacle(id)
+				var id := int(value);game.pending_furniture.erase(id)
 				if game.objects.has(id):game.objects[id].queue_free();game.objects.erase(id)
 			if not data.get("hidden",false):
 				for item in data.get("items",[]):
-					track_walk_obstacle(item)
 					game.pending_furniture[int(item.id)] = item
 		"rooms.inventory_award":
 			inventory_generation += 1
@@ -664,14 +595,12 @@ func receive(topic: String, data: Dictionary) -> void:
 		"rooms.furniture_roll":
 			var id := int(data.itemId)
 			if data.get("removed",false):
-				untrack_walk_obstacle(id)
 				game.pending_furniture.erase(id)
 				if game.objects.has(id):
 					if game.selected_object == game.objects[id]:game.selected_object = null
 					game.objects[id].queue_free();game.objects.erase(id)
 				return
 			var item: Dictionary = data.item
-			track_walk_obstacle(item)
 			if game.pending_furniture.has(id) and not game.objects.has(id):game.pending_furniture[id] = item;return
 			game.pending_furniture.erase(id)
 			if not game.objects.has(id):
